@@ -459,6 +459,8 @@ textarea {
     flex: 1;
     flex-direction: column;
     justify-content: space-between;
+    /* Nudge the icon column toward the left edge, using the spare margin on wide screens. */
+    transform: translateX(calc(-1 * clamp(0px, (100vw - 1200px) / 2 - 24px, 64px)));
   }
 }
 .social-icons {
