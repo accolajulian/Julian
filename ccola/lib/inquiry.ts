@@ -29,6 +29,33 @@ export const TIMELINE_OPTIONS = [
   "Not sure yet",
 ] as const;
 
+export const MUSIC_VIDEO_BUDGET_OPTIONS = [
+  "Under $500",
+  "$500 – $1,000",
+  "$1,000 – $2,500",
+  "$2,500 – $5,000",
+  "$5,000+",
+  "Not sure yet",
+] as const;
+
+/** What the client would invest in CCOLA's own work (production + ad management). */
+export const MARKETING_FEE_OPTIONS = [
+  "Under $500 / month",
+  "$500 – $1,000 / month",
+  "$1,000 – $2,500 / month",
+  "$2,500+ / month",
+  "Not sure yet",
+] as const;
+
+/** Money the client pays Meta directly for the ads to run. */
+export const AD_SPEND_OPTIONS = [
+  "Under $300 / month",
+  "$300 – $1,000 / month",
+  "$1,000 – $3,000 / month",
+  "$3,000+ / month",
+  "Not sure yet",
+] as const;
+
 export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef[] }> = {
   "music-video": {
     title: "Music Video Inquiry",
@@ -60,7 +87,14 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
         required: true,
         options: TIMELINE_OPTIONS,
         maxLength: 60,
-        wide: true,
+      },
+      {
+        name: "budget",
+        label: "Budget",
+        kind: "select",
+        required: true,
+        options: MUSIC_VIDEO_BUDGET_OPTIONS,
+        maxLength: 60,
       },
     ],
   },
@@ -94,6 +128,24 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
         required: true,
         placeholder: "e.g. restaurant, salon, real estate, e-commerce",
         maxLength: 160,
+      },
+      {
+        name: "budget",
+        label: "Monthly budget for our services",
+        kind: "select",
+        required: true,
+        options: MARKETING_FEE_OPTIONS,
+        hint: "Video production and ad management.",
+        maxLength: 60,
+      },
+      {
+        name: "adSpend",
+        label: "Monthly ad budget",
+        kind: "select",
+        required: true,
+        options: AD_SPEND_OPTIONS,
+        hint: "Paid directly to Meta for your ads to run — separate from our fee.",
+        maxLength: 60,
       },
       {
         name: "goals",

@@ -30,6 +30,8 @@ The header (logo + navigation) and footer appear on every page.
 | What | File |
 | --- | --- |
 | Social links (Instagram, TikTok, YouTube), site name, tagline, description | `site.config.ts` |
+| Starting prices shown on the service pages (empty = hidden) | `site.config.ts` → `startingPrices` |
+| Budget ranges in the inquiry forms | `lib/inquiry.ts` |
 | Portfolio items | `content/portfolio.ts` (thumbnails go in `public/portfolio/`) |
 | Page wording | `app/**/page.tsx` |
 | Form fields and validation | `lib/inquiry.ts` |
