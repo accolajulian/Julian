@@ -459,8 +459,10 @@ textarea {
     flex: 1;
     flex-direction: column;
     justify-content: space-between;
-    /* Nudge the icon column toward the left edge, using the spare margin on wide screens. */
-    transform: translateX(calc(-1 * clamp(0px, (100vw - 1200px) / 2 - 24px, 64px)));
+    /* Center the icons between the left edge of the screen and the left edge of the
+       service boxes. The container's left edge is max((100vw - 1200px) / 2, gutter);
+       the gap to the boxes matches .home-main's column gap. */
+    transform: translateX(calc((clamp(32px, 4vw, 64px) - max((100vw - 1200px) / 2, var(--gutter))) / 2));
   }
 }
 .social-icons {
