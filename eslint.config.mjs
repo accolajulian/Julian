@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Separate Vite app with its own config
     "neighborhood-pulse/**",
+    // Standalone CCOLA site with its own config
+    "ccola/**",
   ]),
 ]);
 
