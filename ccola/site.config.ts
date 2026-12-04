@@ -10,7 +10,7 @@ export const siteConfig = {
   shortName: "CCOLA",
   tagline: "Creative that makes an impression.",
   description:
-    "CCOLA Creative & Marketing is a creative studio offering music video production for artists and video-led marketing and advertising for businesses.",
+    "CCOLA Creative & Marketing is a creative studio offering video-led marketing and advertising for businesses, and music video production for artists.",
 
   logo: {
     src: "/ccola-logo.webp",

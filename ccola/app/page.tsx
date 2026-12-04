@@ -5,15 +5,15 @@ import { siteConfig } from "@/site.config";
 const SERVICES = [
   {
     num: "01",
-    title: "Music Video Production",
-    desc: "For artists and musicians — concept, filming and edit.",
-    href: "/music-videos",
-  },
-  {
-    num: "02",
     title: "Marketing & Advertising",
     desc: "For businesses — video-led ads on Facebook and Instagram.",
     href: "/marketing",
+  },
+  {
+    num: "02",
+    title: "Music Video Production",
+    desc: "For artists and musicians — concept, filming and edit.",
+    href: "/music-videos",
   },
 ] as const;
 
@@ -27,8 +27,8 @@ export default function HomePage() {
             Creative that makes an impression<span className="dot">.</span>
           </h1>
           <p className="home-hero__lead reveal reveal--2">
-            CCOLA is a creative studio offering creative production and marketing services — music videos for artists,
-            and video-led advertising for businesses.
+            CCOLA is a creative studio offering marketing and creative production services — video-led advertising for
+            businesses, and music videos for artists.
           </p>
         </div>
       </section>

@@ -36,7 +36,7 @@ export default function MusicVideosPage() {
   return (
     <>
       <PageIntro
-        eyebrow="01 — Music Video Production"
+        eyebrow="02 — Music Video Production"
         title="Music videos, made with intent."
         lead="For recording artists, musicians and creative clients. CCOLA takes your song from the first idea to the final cut — concept, filming, and edit, handled by one team."
       >

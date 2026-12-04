@@ -66,7 +66,7 @@ export default function MarketingPage() {
   return (
     <>
       <PageIntro
-        eyebrow="02 — Marketing & Advertising"
+        eyebrow="01 — Marketing & Advertising"
         title="Advertising worth watching."
         lead="For business owners who want to improve their advertising and online presence. CCOLA produces your video content and runs your Facebook and Instagram campaigns — so the creative and the strategy work together."
       >

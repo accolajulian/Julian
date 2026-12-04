@@ -489,6 +489,7 @@ textarea {
 }
 
 .service-link__arrow {
+  position: relative;
   display: grid;
   place-items: center;
   width: 56px;
@@ -496,14 +497,34 @@ textarea {
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   transition:
-    background-color 0.35s var(--ease),
     border-color 0.35s var(--ease),
     color 0.35s var(--ease);
 }
-.service-link:hover .service-link__arrow {
-  background: var(--ink);
-  border-color: var(--ink);
+/* On hover the circle fills with CCOLA's red ball. */
+.service-link__arrow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: url("/red-dot.webp") center / cover no-repeat;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.35s var(--ease),
+    transform 0.5s var(--ease);
+}
+.service-link__arrow svg {
+  position: relative;
+}
+.service-link:hover .service-link__arrow,
+.service-link:focus-visible .service-link__arrow {
+  border-color: transparent;
   color: #fff;
+}
+.service-link:hover .service-link__arrow::before,
+.service-link:focus-visible .service-link__arrow::before {
+  opacity: 1;
+  transform: scale(1);
 }
 
 @media (max-width: 720px) {
