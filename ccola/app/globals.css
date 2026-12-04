@@ -1152,8 +1152,7 @@ textarea {
 }
 
 .field input,
-.field textarea,
-.field select {
+.field textarea {
   display: block;
   width: 100%;
   margin-top: 8px;
@@ -1179,13 +1178,11 @@ textarea {
   color: #a3a3a0;
 }
 .field input:hover,
-.field textarea:hover,
-.field select:hover {
+.field textarea:hover {
   border-color: var(--muted);
 }
 .field input:focus,
-.field textarea:focus,
-.field select:focus {
+.field textarea:focus {
   outline: none;
   border-color: var(--ink);
   box-shadow: 0 1px 0 0 var(--ink);
@@ -1194,31 +1191,114 @@ textarea {
   box-shadow: inset 0 0 0 1px var(--ink);
 }
 
-.field__select {
+/* Custom dropdown (components/CustomSelect.tsx) */
+.select {
   position: relative;
 }
-.field__select::after {
-  content: "";
-  position: absolute;
-  right: 4px;
-  top: 50%;
-  width: 8px;
-  height: 8px;
-  margin-top: -2px;
-  border-right: 1.5px solid var(--ink);
-  border-bottom: 1.5px solid var(--ink);
-  transform: translateY(-50%) rotate(45deg);
-  pointer-events: none;
-}
-.field select {
-  padding-right: 28px;
+.select__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px 4px 14px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink);
+  text-align: left;
   cursor: pointer;
+  transition: border-color 0.25s var(--ease);
 }
-.field select:invalid {
+.select__button.is-placeholder {
   color: #a3a3a0;
 }
-.field select option {
+.select__button:hover {
+  border-color: var(--muted);
+}
+.select__button:focus-visible,
+.select.is-open .select__button {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 1px 0 0 var(--ink);
+}
+.select__chevron {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-right: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  transform: rotate(45deg);
+  transition: transform 0.25s var(--ease), margin 0.25s var(--ease);
+}
+.select.is-open .select__chevron {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+.select__list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  max-height: 288px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px -8px rgba(0, 0, 0, 0.14);
+  animation: select-in 0.18s var(--ease);
+}
+.select__list:focus {
+  outline: none;
+}
+@keyframes select-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .select__list {
+    animation: none;
+  }
+}
+.select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
   color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+}
+.select__option.is-active {
+  background: var(--bg-soft);
+}
+.select__option.is-selected {
+  font-weight: 500;
+}
+.select__option.is-selected::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .field__hint {
@@ -1229,11 +1309,12 @@ textarea {
 
 .field.has-error input,
 .field.has-error textarea,
-.field.has-error select {
+.field.has-error .select__button {
   border-color: var(--error);
 }
 .field.has-error input:focus,
-.field.has-error select:focus {
+.field.has-error .select__button:focus-visible,
+.field.has-error .select.is-open .select__button {
   box-shadow: 0 1px 0 0 var(--error);
 }
 .field.has-error textarea:focus {
