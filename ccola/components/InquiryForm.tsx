@@ -1,6 +1,5 @@
 "use client";
 
-import { RedDot } from "@/components/RedDot";
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -120,10 +119,14 @@ export function InquiryForm({ type, successNote }: { type: InquiryType; successN
   if (status.kind === "success") {
     return (
       <div className="form-success" role="status" aria-live="polite">
-        <span className="form-success__mark" aria-hidden="true" />
         <h2 ref={successRef} tabIndex={-1}>
-          <RedDot text="Thank you. Your inquiry has been sent." />
+          Thank you. Your inquiry has been sent.
         </h2>
+        <span className="form-success__check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
         <p>{successNote}</p>
         <Link href="/" className="text-link">
           Back to home

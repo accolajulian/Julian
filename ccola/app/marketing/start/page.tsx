@@ -14,14 +14,8 @@ export default function BusinessInquiryPage() {
       type="business"
       backHref="/marketing"
       backLabel="Marketing & Advertising"
-      eyebrow="Business inquiry"
-      title="Grow your business."
-      lead="Tell us about your business and what you want to achieve. We’ll use this to prepare for our first conversation."
-      steps={[
-        "Send us your inquiry.",
-        "We review your business and goals.",
-        "We follow up to discuss the right approach.",
-      ]}
+      title="Business inquiry"
+      lead="Tell us a little about your business. We’ll get back to you by email."
       successNote="We’ve received your inquiry and will follow up by email to discuss your goals."
     />
   );

@@ -13,14 +13,8 @@ export default function MusicVideoInquiryPage() {
       type="music-video"
       backHref="/music-videos"
       backLabel="Music Video Production"
-      eyebrow="Music video inquiry"
-      title="Start a project."
-      lead="Share a few details about you and your song. The more you tell us about your vision, the better we can shape the concept."
-      steps={[
-        "Send us your inquiry.",
-        "We review it and reach out to talk through ideas.",
-        "We shape the concept and plan the shoot together.",
-      ]}
+      title="Music video inquiry"
+      lead="Tell us a little about you and your song. We’ll get back to you by email."
       successNote="We’ve received your project details and will be in touch by email to talk through your ideas."
     />
   );
