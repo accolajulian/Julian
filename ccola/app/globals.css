@@ -277,6 +277,7 @@ textarea {
     --cl: max((100vw - 1200px) / 2, var(--gutter));
     --icons-center: calc((var(--cl) + 50px + clamp(32px, 4vw, 64px)) / 2);
     --logo-w: clamp(120px, calc(2 * (var(--icons-center) - 16px)), 184px);
+    justify-content: flex-start;
   }
   .site-header__logo {
     margin-left: calc(var(--icons-center) - var(--logo-w) / 2 - var(--cl));
@@ -284,10 +285,15 @@ textarea {
   .site-header__logo img {
     width: var(--logo-w);
   }
+  /* Links start at the left edge of the service boxes (in line with "01"). */
   .site-nav {
-    margin-right: 48px;
+    margin-left: calc(var(--cl) + 50px + clamp(32px, 4vw, 64px) - var(--icons-center) - var(--logo-w) / 2 - 24px);
+  }
+  .site-nav ul {
+    gap: clamp(28px, 3vw, 44px);
   }
   .site-nav__link {
+    font-size: 16px;
     white-space: nowrap;
   }
 }

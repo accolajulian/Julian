@@ -31,8 +31,8 @@ const ICONS = {
 } as const;
 
 const ORDER = [
-  { key: "instagram", label: "Instagram" },
   { key: "youtube", label: "YouTube" },
+  { key: "instagram", label: "Instagram" },
   { key: "tiktok", label: "TikTok" },
 ] as const;
 
