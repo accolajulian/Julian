@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const SERVICES = [
   {
     title: "Commercial video production",
-    text: "Short-form and long-form video for your brand, products and services — shot for the platforms where your customers are.",
+    text: "Short-form and long-form video for your brand, products and services, shot for the platforms where your customers are.",
   },
   {
     title: "Facebook & Instagram advertising",
@@ -44,7 +44,7 @@ const SERVICES = [
 const VALUE = [
   {
     title: "Creative built for the campaign",
-    text: "Because we plan the ads and shoot the video, the content is made for how it will run — the right length, format and message.",
+    text: "Because we plan the ads and shoot the video, the content is made for how it will run, with the right length, format and message.",
   },
   {
     title: "One team, one direction",
@@ -52,7 +52,7 @@ const VALUE = [
   },
   {
     title: "Easier to improve",
-    text: "When results come in, we can refine both the targeting and the creative itself — not just one or the other.",
+    text: "When results come in, we can refine both the targeting and the creative itself, not just one or the other.",
   },
 ];
 
@@ -69,9 +69,9 @@ export default function MarketingPage() {
     <>
       <PageIntro
         note={price ? `Marketing packages typically start at ${price}, plus your ad budget paid directly to Meta.` : undefined}
-        eyebrow="01 — Marketing & Advertising"
+        eyebrow="01 / Marketing & Advertising"
         title="Advertising worth watching."
-        lead="For business owners who want to improve their advertising and online presence. CCOLA produces your video content and runs your Facebook and Instagram campaigns — so the creative and the strategy work together."
+        lead="For business owners who want to improve their advertising and online presence. CCOLA produces your video content and runs your Facebook and Instagram campaigns, so the creative and the strategy work together."
       >
         <ButtonLink href="/marketing/start">Grow Your Business</ButtonLink>
       </PageIntro>
