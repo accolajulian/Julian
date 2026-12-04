@@ -419,9 +419,26 @@ textarea {
   padding-top: clamp(32px, 6vh, 72px);
   padding-bottom: 28px;
 }
-/* Spread across the page: left, middle, right. */
+/* Phones: spread across the page (left, middle, right). */
 .home-social .social-icons {
   justify-content: space-between;
+}
+/* Computers: a vertical column to the left of the two services. */
+@media (min-width: 901px) {
+  .home-main {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 64px);
+    padding-top: clamp(32px, 6vh, 72px);
+  }
+  .home-social {
+    padding: clamp(28px, 3vw, 44px) 0 0;
+  }
+  .home-social .social-icons {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 22px;
+  }
 }
 .social-icons {
   display: flex;
