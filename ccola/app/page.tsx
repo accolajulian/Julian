@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ArrowIcon";
+import { SocialIcons } from "@/components/SocialIcons";
 import { siteConfig } from "@/site.config";
 
 const SERVICES = [
@@ -21,6 +22,10 @@ export default function HomePage() {
   return (
     <>
       <h1 className="visually-hidden">{siteConfig.name}</h1>
+
+      <div className="container home-social reveal">
+        <SocialIcons />
+      </div>
 
       <nav className="services-nav" aria-label="Services">
         <div className="container">
