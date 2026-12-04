@@ -1531,3 +1531,15 @@ textarea {
 .nowrap {
   white-space: nowrap;
 }
+
+/* On larger screens the confirmation is one centered block. */
+@media (min-width: 768px) {
+  .form-success {
+    text-align: center;
+  }
+  .form-success p {
+    margin-left: auto;
+    margin-right: auto;
+    text-wrap: balance;
+  }
+}
