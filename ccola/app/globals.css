@@ -196,10 +196,18 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 50;
+  border-bottom: 1px solid var(--line);
+}
+/* The frosted background lives on a pseudo-element: a backdrop-filter on the
+   header itself would trap the fixed mobile menu inside the header's height. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
-  border-bottom: 1px solid var(--line);
 }
 
 .site-header__inner {
@@ -260,13 +268,60 @@ textarea {
   display: none;
 }
 
+/* Computers: logo centered above the homepage's social-icon column (between the
+   screen edge and the service boxes), links pulled in a little from the right.
+   --cl is the container's left edge; the icon column is 50px wide plus the
+   .home-main column gap. The logo shrinks a little if that space is narrow. */
+@media (min-width: 1280px) {
+  .site-header__inner {
+    --cl: max((100vw - 1200px) / 2, var(--gutter));
+    --icons-center: calc((var(--cl) + 50px + clamp(32px, 4vw, 64px)) / 2);
+    --logo-w: clamp(120px, calc(2 * (var(--icons-center) - 16px)), 184px);
+    justify-content: flex-start;
+  }
+  .site-header__logo {
+    margin-left: calc(var(--icons-center) - var(--logo-w) / 2 - var(--cl));
+  }
+  .site-header__logo img {
+    width: var(--logo-w);
+  }
+  /* Links are centered over the service boxes: the nav spans from the boxes'
+     left edge to the container's right edge (the boxes' right edge). */
+  .site-nav {
+    flex: 1;
+    margin-left: calc(var(--cl) + 50px + clamp(32px, 4vw, 64px) - var(--icons-center) - var(--logo-w) / 2 - 24px);
+  }
+  .site-nav ul {
+    justify-content: center;
+    gap: clamp(28px, 3vw, 44px);
+  }
+  .site-nav__link {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+}
+
+
 @media (max-width: 900px) {
   :root {
     --header-h: 64px;
   }
 
+  .site-header__inner {
+    position: relative;
+  }
+  /* Logo sits in the top middle on phones and tablets. */
+  .site-header__logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-left: 0;
+  }
   .site-header__logo img {
     width: 140px;
+  }
+  .site-header__toggle {
+    margin-left: auto;
   }
 
   .site-header__toggle {
@@ -397,6 +452,50 @@ textarea {
 .home-social {
   padding-top: clamp(32px, 6vh, 72px);
   padding-bottom: 28px;
+}
+/* Phones: spread across the page (left, middle, right). */
+.home-social .social-icons {
+  justify-content: space-between;
+}
+/* Phones: YouTube in the middle (Instagram, YouTube, TikTok). The markup order is
+   YouTube, Instagram, TikTok, which computers keep for the vertical column. */
+@media (max-width: 900px) {
+  .home-social .social-icons > li:nth-child(1) {
+    order: 2;
+  }
+  .home-social .social-icons > li:nth-child(2) {
+    order: 1;
+  }
+  .home-social .social-icons > li:nth-child(3) {
+    order: 3;
+  }
+}
+/* Computers: a vertical column to the left of the two services. */
+@media (min-width: 901px) {
+  .home-main {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 64px);
+    padding-top: clamp(32px, 6vh, 72px);
+    padding-bottom: clamp(72px, 12vh, 140px);
+  }
+  .home-main .services-nav {
+    padding-bottom: 0;
+  }
+  /* Icons run from the top of the service boxes to the bottom. */
+  .home-social {
+    display: flex;
+    padding: clamp(28px, 3vw, 44px) 0 clamp(32px, 3.5vw, 52px);
+  }
+  .home-social .social-icons {
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Center the icons between the left edge of the screen and the left edge of the
+       service boxes. The container's left edge is max((100vw - 1200px) / 2, gutter);
+       the gap to the boxes matches .home-main's column gap. */
+    transform: translateX(calc((clamp(32px, 4vw, 64px) - max((100vw - 1200px) / 2, var(--gutter))) / 2));
+  }
 }
 .social-icons {
   display: flex;

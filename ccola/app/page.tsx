@@ -24,12 +24,12 @@ export default function HomePage() {
     <>
       <h1 className="visually-hidden">{siteConfig.name}</h1>
 
-      <div className="container home-social reveal">
-        <SocialIcons />
-      </div>
+      <div className="container home-main">
+        <div className="home-social reveal">
+          <SocialIcons />
+        </div>
 
-      <nav className="services-nav" aria-label="Services">
-        <div className="container">
+        <nav className="services-nav" aria-label="Services">
           <ul className="services-nav__list">
             {SERVICES.map((s, i) => (
               <li key={s.href} className={`reveal reveal--${i + 1}`}>
@@ -46,8 +46,8 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-        </div>
-      </nav>
+        </nav>
+      </div>
 
       <section className="home-about" aria-labelledby="about-heading">
         <div className="container home-about__grid">
