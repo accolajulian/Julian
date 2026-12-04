@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { CustomSelect } from "@/components/CustomSelect";
 import { inquiryForms, validateField, validateInquiry, type FieldDef, type InquiryType } from "@/lib/inquiry";
 
 type Status =
@@ -158,7 +159,7 @@ export function InquiryForm({ type, successNote }: { type: InquiryType; successN
 
           return (
             <div key={field.name} className={`field${field.wide ? " field--wide" : ""}${error ? " has-error" : ""}`}>
-              <label htmlFor={id} className="field__label">
+              <label id={`${id}-label`} htmlFor={id} className="field__label">
                 {field.label}
                 {field.required ? (
                   <span className="field__req" aria-hidden="true">
@@ -177,18 +178,17 @@ export function InquiryForm({ type, successNote }: { type: InquiryType; successN
                   onChange={(e) => update(field, e.target.value)}
                 />
               ) : field.kind === "select" ? (
-                <div className="field__select">
-                  <select {...common} onChange={(e) => update(field, e.target.value)}>
-                    <option value="" disabled>
-                      Select an option
-                    </option>
-                    {field.options?.map((o) => (
-                      <option key={o} value={o}>
-                        {o}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <CustomSelect
+                  id={id}
+                  labelId={`${id}-label`}
+                  name={field.name}
+                  value={values[field.name]}
+                  options={field.options ?? []}
+                  invalid={Boolean(error)}
+                  describedBy={describedBy || undefined}
+                  onChange={(v) => update(field, v)}
+                  onBlur={() => blur(field)}
+                />
               ) : (
                 <input
                   {...common}
