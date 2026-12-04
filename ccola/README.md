@@ -16,7 +16,7 @@ Production build: `npm run build && npm start`.
 
 | URL | Page |
 | --- | --- |
-| `/` | Homepage: logo, headline, and the two service buttons |
+| `/` | Homepage: logo, the two service buttons, and a short About section |
 | `/music-videos` | Music Video Production: services, portfolio, "Start a Project" |
 | `/music-videos/start` | Music video inquiry form |
 | `/marketing` | Marketing & Advertising: services, value, process, portfolio, "Grow Your Business" |
@@ -34,7 +34,7 @@ The header (logo + navigation) and footer appear on every page.
 | Page wording | `app/**/page.tsx` |
 | Form fields and validation | `lib/inquiry.ts` |
 | Colors, fonts, spacing | `app/globals.css` (the variables at the top) |
-| Logo | `public/ccola-logo.webp` (header) and `public/ccola-logo.png` (social previews) |
+| Logo | `public/ccola-logo-transparent.webp` (header) and `public/ccola-logo.png` (social previews) |
 
 ### Social links
 

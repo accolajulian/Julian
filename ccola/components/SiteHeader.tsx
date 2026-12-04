@@ -41,7 +41,7 @@ export function SiteHeader() {
             height={siteConfig.logo.height}
             alt={siteConfig.logo.alt}
             priority
-            sizes="(max-width: 900px) 140px, 184px"
+            unoptimized
           />
         </Link>
 

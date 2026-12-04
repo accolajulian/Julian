@@ -20,24 +20,13 @@ const SERVICES = [
 export default function HomePage() {
   return (
     <>
-      <section className="home-hero" aria-labelledby="home-title">
-        <div className="container">
-          <p className="eyebrow reveal">{siteConfig.name}</p>
-          <h1 id="home-title" className="home-hero__title reveal reveal--1">
-            Creative that makes an impression<span className="dot">.</span>
-          </h1>
-          <p className="home-hero__lead reveal reveal--2">
-            CCOLA is a creative studio offering marketing and creative production services — video-led advertising for
-            businesses, and music videos for artists.
-          </p>
-        </div>
-      </section>
+      <h1 className="visually-hidden">{siteConfig.name}</h1>
 
       <nav className="services-nav" aria-label="Services">
         <div className="container">
-          <ul className="services-nav__list reveal reveal--3">
-            {SERVICES.map((s) => (
-              <li key={s.href}>
+          <ul className="services-nav__list">
+            {SERVICES.map((s, i) => (
+              <li key={s.href} className={`reveal reveal--${i + 1}`}>
                 <Link href={s.href} className="service-link">
                   <span className="service-link__num">{s.num} —</span>
                   <span className="service-link__text">
@@ -53,6 +42,21 @@ export default function HomePage() {
           </ul>
         </div>
       </nav>
+
+      <section className="home-about" aria-labelledby="about-heading">
+        <div className="container home-about__grid">
+          <h2 id="about-heading" className="section__label">
+            About
+          </h2>
+          <div className="home-about__body">
+            <p className="home-about__tagline">{siteConfig.tagline}</p>
+            <p>
+              {siteConfig.name} is a creative studio offering marketing and creative production services —
+              video-led advertising for businesses, and music videos for artists.
+            </p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
