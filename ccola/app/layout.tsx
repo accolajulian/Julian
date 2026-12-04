@@ -11,8 +11,8 @@ const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-display-f
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
-    template: `%s — ${siteConfig.name}`,
+    default: `${siteConfig.name} | ${siteConfig.tagline}`,
+    template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,

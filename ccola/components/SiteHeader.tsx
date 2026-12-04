@@ -34,7 +34,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link href="/" className="site-header__logo" aria-label={`${siteConfig.name} — home`}>
+        <Link href="/" className="site-header__logo" aria-label={`${siteConfig.name} home`}>
           <Image
             src={siteConfig.logo.src}
             width={siteConfig.logo.width}

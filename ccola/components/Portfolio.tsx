@@ -54,7 +54,7 @@ export function Portfolio({ items, emptyText }: { items: PortfolioItem[]; emptyT
                   {[item.subtitle, item.year].filter(Boolean).join(" · ")}
                 </span>
               </span>
-              <span className="visually-hidden">— play video</span>
+              <span className="visually-hidden">(play video)</span>
             </button>
           </li>
         ))}
@@ -76,7 +76,7 @@ export function Portfolio({ items, emptyText }: { items: PortfolioItem[]; emptyT
               <div className="video-dialog__frame">
                 <iframe
                   src={embed}
-                  title={`${active.title}${active.subtitle ? ` — ${active.subtitle}` : ""}`}
+                  title={`${active.title}${active.subtitle ? ` by ${active.subtitle}` : ""}`}
                   allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
                   allowFullScreen
                 />

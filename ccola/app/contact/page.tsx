@@ -39,7 +39,7 @@ export default function ContactPage() {
           <div className="contact-options__grid">
             {OPTIONS.map((o) => (
               <Link key={o.href} href={o.href} className="contact-card">
-                <span className="contact-card__num">{o.num} —</span>
+                <span className="contact-card__num">{o.num}</span>
                 <span className="contact-card__title">{o.title}</span>
                 <span className="contact-card__text">{o.text}</span>
                 <span className="contact-card__go">

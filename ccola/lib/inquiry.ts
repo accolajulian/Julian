@@ -24,16 +24,16 @@ export type FieldDef = {
 export const TIMELINE_OPTIONS = [
   "As soon as possible",
   "Within 1 month",
-  "1–3 months",
+  "1-3 months",
   "3+ months",
   "Not sure yet",
 ] as const;
 
 export const MUSIC_VIDEO_BUDGET_OPTIONS = [
   "Under $500",
-  "$500 – $1,000",
-  "$1,000 – $2,500",
-  "$2,500 – $5,000",
+  "$500-$1,000",
+  "$1,000-$2,500",
+  "$2,500-$5,000",
   "$5,000+",
   "Not sure yet",
 ] as const;
@@ -41,8 +41,8 @@ export const MUSIC_VIDEO_BUDGET_OPTIONS = [
 /** What the client would invest in CCOLA's own work (production + ad management). */
 export const MARKETING_FEE_OPTIONS = [
   "Under $500 / month",
-  "$500 – $1,000 / month",
-  "$1,000 – $2,500 / month",
+  "$500-$1,000 / month",
+  "$1,000-$2,500 / month",
   "$2,500+ / month",
   "Not sure yet",
 ] as const;
@@ -50,8 +50,8 @@ export const MARKETING_FEE_OPTIONS = [
 /** Money the client pays Meta directly for the ads to run. */
 export const AD_SPEND_OPTIONS = [
   "Under $300 / month",
-  "$300 – $1,000 / month",
-  "$1,000 – $3,000 / month",
+  "$300-$1,000 / month",
+  "$1,000-$3,000 / month",
   "$3,000+ / month",
   "Not sure yet",
 ] as const;
@@ -144,7 +144,7 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
         kind: "select",
         required: true,
         options: AD_SPEND_OPTIONS,
-        hint: "Paid directly to Meta for your ads to run — separate from our fee.",
+        hint: "Paid directly to Meta to run your ads. This is separate from our fee.",
         maxLength: 60,
       },
       {

@@ -7,13 +7,13 @@ const SERVICES = [
   {
     num: "01",
     title: "Marketing & Advertising",
-    desc: "For businesses — video-led ads on Facebook and Instagram.",
+    desc: "Video-led ads on Facebook and Instagram for businesses.",
     href: "/marketing",
   },
   {
     num: "02",
     title: "Music Video Production",
-    desc: "For artists and musicians — concept, filming and edit.",
+    desc: "Concept, filming and edit for artists and musicians.",
     href: "/music-videos",
   },
 ] as const;
@@ -33,7 +33,7 @@ export default function HomePage() {
             {SERVICES.map((s, i) => (
               <li key={s.href} className={`reveal reveal--${i + 1}`}>
                 <Link href={s.href} className="service-link">
-                  <span className="service-link__num">{s.num} —</span>
+                  <span className="service-link__num">{s.num}</span>
                   <span className="service-link__text">
                     <span className="service-link__title">{s.title}</span>
                     <span className="service-link__desc">{s.desc}</span>
@@ -56,8 +56,8 @@ export default function HomePage() {
           <div className="home-about__body">
             <p className="home-about__tagline">{siteConfig.tagline}</p>
             <p>
-              {siteConfig.name} is a creative studio offering marketing and creative production services —
-              video-led advertising for businesses, and music videos for artists.
+              {siteConfig.name} is a creative studio offering marketing and creative production services.
+              We make video-led advertising for businesses and music videos for artists.
             </p>
           </div>
         </div>

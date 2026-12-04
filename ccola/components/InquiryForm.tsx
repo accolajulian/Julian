@@ -120,7 +120,7 @@ export function InquiryForm({ type, successNote }: { type: InquiryType; successN
       <div className="form-success" role="status" aria-live="polite">
         <span className="form-success__mark" aria-hidden="true" />
         <h2 ref={successRef} tabIndex={-1}>
-          Thank you — your inquiry has been sent.
+          Thank you. Your inquiry has been sent.
         </h2>
         <p>{successNote}</p>
         <Link href="/" className="text-link">

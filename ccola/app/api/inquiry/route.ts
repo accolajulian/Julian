@@ -31,13 +31,13 @@ async function sendWithResend(type: InquiryType, values: Record<string, string>)
   const form = inquiryForms[type];
   const rows = form.fields
     .map((f) => {
-      const v = values[f.name] || "—";
+      const v = values[f.name] || "(blank)";
       return `<tr><td style="padding:8px 16px 8px 0;vertical-align:top;color:#666;white-space:nowrap">${escapeHtml(
         f.label,
       )}</td><td style="padding:8px 0;white-space:pre-wrap">${escapeHtml(v)}</td></tr>`;
     })
     .join("");
-  const text = form.fields.map((f) => `${f.label}: ${values[f.name] || "—"}`).join("\n\n");
+  const text = form.fields.map((f) => `${f.label}: ${values[f.name] || "(blank)"}`).join("\n\n");
   const who = type === "business" ? values.businessName : values.artistName;
 
   const res = await fetch("https://api.resend.com/emails", {
@@ -103,7 +103,7 @@ export async function POST(request: Request) {
 
   const delivery = configuredDelivery();
   if (!delivery.resend && !delivery.webhook) {
-    console.warn("[inquiry] No delivery configured — set RESEND_* or INQUIRY_WEBHOOK_URL. Submission was not sent.");
+    console.warn("[inquiry] No delivery configured. Set RESEND_* or INQUIRY_WEBHOOK_URL. Submission was not sent.");
     return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
   }
 

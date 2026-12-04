@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const SERVICES = [
   {
     title: "Music video production",
-    text: "Full production from pre-production planning through the shoot — built around your song and your budget.",
+    text: "Full production from pre-production planning through the shoot, built around your song and your budget.",
   },
   {
     title: "Cinematography & filming",
@@ -25,7 +25,7 @@ const SERVICES = [
   },
   {
     title: "Creative direction & concept",
-    text: "We develop the idea with you — story, mood, locations and visual references — before anything is filmed.",
+    text: "Before anything is filmed, we develop the idea with you: story, mood, locations and visual references.",
   },
   {
     title: "Editing & post-production",
@@ -39,9 +39,9 @@ export default function MusicVideosPage() {
     <>
       <PageIntro
         note={price ? `Music videos typically start at ${price}. Every project is quoted to fit its scope.` : undefined}
-        eyebrow="02 — Music Video Production"
+        eyebrow="02 / Music Video Production"
         title="Music videos, made with intent."
-        lead="For recording artists, musicians and creative clients. CCOLA takes your song from the first idea to the final cut — concept, filming, and edit, handled by one team."
+        lead="For recording artists, musicians and creative clients. CCOLA takes your song from the first idea to the final cut. Concept, filming and edit, all handled by one team."
       >
         <ButtonLink href="/music-videos/start">Start a Project</ButtonLink>
       </PageIntro>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { InquiryPage } from "@/components/InquiryPage";
 
 export const metadata: Metadata = {
-  title: "Grow Your Business — Inquiry",
+  title: "Grow Your Business",
   description:
     "Tell CCOLA about your business and goals. Start a marketing and advertising inquiry for video production and Meta ads.",
   alternates: { canonical: "/marketing/start" },
