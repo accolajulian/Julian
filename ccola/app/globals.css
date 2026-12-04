@@ -268,11 +268,21 @@ textarea {
   display: none;
 }
 
-/* Computers: logo lined up with the left edge of the service boxes,
-   links pulled in a little from the right edge. */
+/* Computers: logo centered above the homepage's social-icon column (between the
+   screen edge and the service boxes), links pulled in a little from the right.
+   --cl is the container's left edge; the icon column is 50px wide plus the
+   .home-main column gap. The logo shrinks a little if that space is narrow. */
 @media (min-width: 1280px) {
+  .site-header__inner {
+    --cl: max((100vw - 1200px) / 2, var(--gutter));
+    --icons-center: calc((var(--cl) + 50px + clamp(32px, 4vw, 64px)) / 2);
+    --logo-w: clamp(120px, calc(2 * (var(--icons-center) - 16px)), 184px);
+  }
   .site-header__logo {
-    margin-left: calc(50px + clamp(32px, 4vw, 64px));
+    margin-left: calc(var(--icons-center) - var(--logo-w) / 2 - var(--cl));
+  }
+  .site-header__logo img {
+    width: var(--logo-w);
   }
   .site-nav {
     margin-right: 48px;
