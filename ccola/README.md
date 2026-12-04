@@ -69,6 +69,8 @@ Set the environment variables in `.env.local` (locally) or in your hosting provi
 
 **Option A: email (recommended).** Uses [Resend](https://resend.com):
 
+> **Status:** set up on the live site (Vercel → ccola → Settings → Environment Variables). After changing any of these values, redeploy for them to take effect.
+
 ```
 RESEND_API_KEY=re_...
 INQUIRY_TO_EMAIL=you@yourdomain.com
