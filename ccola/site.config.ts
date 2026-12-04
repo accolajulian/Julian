@@ -13,9 +13,9 @@ export const siteConfig = {
     "CCOLA Creative & Marketing is a creative studio offering video-led marketing and advertising for businesses, and music video production for artists.",
 
   logo: {
-    src: "/ccola-logo.webp",
-    width: 775,
-    height: 196,
+    src: "/ccola-logo-transparent.webp",
+    width: 767,
+    height: 188,
     alt: "CCOLA",
   },
 
