@@ -393,8 +393,56 @@ textarea {
    Home
    ========================================================================== */
 
+/* Social icons above the homepage services */
+.home-social {
+  padding-top: clamp(32px, 6vh, 72px);
+  padding-bottom: 28px;
+}
+.social-icons {
+  display: flex;
+  gap: 12px;
+}
+.social-icons a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink);
+  transition:
+    border-color 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+.social-icons a::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: url("/red-dot.webp") center / cover no-repeat;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.35s var(--ease),
+    transform 0.5s var(--ease);
+}
+.social-icons svg {
+  position: relative;
+}
+.social-icons a:hover,
+.social-icons a:focus-visible {
+  border-color: transparent;
+  color: #fff;
+}
+.social-icons a:hover::before,
+.social-icons a:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
 .services-nav {
-  padding-top: clamp(48px, 9vh, 112px);
+  padding-top: 0;
   padding-bottom: clamp(72px, 12vh, 140px);
 }
 

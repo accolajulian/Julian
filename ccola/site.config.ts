@@ -26,11 +26,14 @@ export const siteConfig = {
   },
 } as const;
 
+/** The site's public address. NEXT_PUBLIC_SITE_URL overrides it if set. */
+export const SITE_URL = "https://ccolastudio.com";
+
 export function getSiteUrl(): URL {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const raw = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL;
   try {
     return new URL(raw);
   } catch {
-    return new URL("http://localhost:3000");
+    return new URL(SITE_URL);
   }
 }

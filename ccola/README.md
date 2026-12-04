@@ -83,7 +83,7 @@ INQUIRY_WEBHOOK_URL=https://hook.make.com/...
 
 You can set both. Each payload includes `type` (`music-video` or `business`), the form name, a timestamp, and every field.
 
-Also set `NEXT_PUBLIC_SITE_URL` to your live domain so search engines and social previews use the right URLs.
+The site's public address (`https://ccolastudio.com`) is set in `site.config.ts` and used for search engines and social previews.
 
 ## Deploying on Vercel
 
