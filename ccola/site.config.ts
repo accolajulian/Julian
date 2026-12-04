@@ -2,15 +2,15 @@
  * Site-wide settings. Edit the values here — every page reads from this file.
  *
  * Social links: paste your full profile URLs between the quotes.
- * Any link left empty is shown in the footer as plain text (not clickable)
- * so the site never contains a broken or made-up link.
+ * Any link left empty is left out of the icon rows, so the site never
+ * contains a broken or made-up link.
  */
 export const siteConfig = {
-  name: "CCOLA Creative & Marketing",
+  name: "CCOLA Studio",
   shortName: "CCOLA",
   tagline: "Creative that makes an impression.",
   description:
-    "CCOLA Creative & Marketing is a creative studio offering video-led marketing and advertising for businesses, and music video production for artists.",
+    "CCOLA Studio offers video-led marketing and advertising for businesses, and music video production for artists.",
 
   logo: {
     src: "/ccola-logo-transparent.webp",

@@ -5,7 +5,7 @@ import { PageIntro } from "@/components/PageIntro";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with CCOLA Creative & Marketing about a marketing and advertising project or a music video.",
+  description: "Get in touch with CCOLA Studio about a marketing and advertising project or a music video.",
   alternates: { canonical: "/contact" },
 };
 

@@ -1,4 +1,4 @@
-# CCOLA Creative & Marketing — Website
+# CCOLA Studio: Website
 
 A standalone Next.js site for CCOLA. It is separate from the LeadEmm app in the rest of this repository and deploys as its own project.
 
