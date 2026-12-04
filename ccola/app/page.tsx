@@ -1,3 +1,4 @@
+import { RedDot } from "@/components/RedDot";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { SocialIcons } from "@/components/SocialIcons";
@@ -54,7 +55,7 @@ export default function HomePage() {
             About
           </h2>
           <div className="home-about__body">
-            <p className="home-about__tagline">{siteConfig.tagline}</p>
+            <p className="home-about__tagline"><RedDot text={siteConfig.tagline} /></p>
             <p>
               {siteConfig.name} is a creative studio offering marketing and creative production services.
               We make video-led advertising for businesses and music videos for artists.

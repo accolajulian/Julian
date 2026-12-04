@@ -1,3 +1,4 @@
+import { RedDot } from "@/components/RedDot";
 import Link from "next/link";
 import type { InquiryType } from "@/lib/inquiry";
 import { ArrowIcon } from "./ArrowIcon";
@@ -33,7 +34,7 @@ export function InquiryPage({
           <p className="eyebrow reveal" style={{ marginTop: 40 }}>
             {eyebrow}
           </p>
-          <h1 className="inquiry__title reveal reveal--1">{title}</h1>
+          <h1 className="inquiry__title reveal reveal--1"><RedDot text={title} /></h1>
           <p className="inquiry__lead reveal reveal--2">{lead}</p>
           <ol className="inquiry__steps reveal reveal--3" aria-label="What happens next">
             {steps.map((s, i) => (

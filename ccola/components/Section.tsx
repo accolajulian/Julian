@@ -1,3 +1,5 @@
+import { RedDot } from "@/components/RedDot";
+
 export function Section({
   id,
   label,
@@ -20,7 +22,7 @@ export function Section({
         </div>
         <div className="section__body">
           <h2 className="section__title" id={headingId}>
-            {title}
+            <RedDot text={title} />
           </h2>
           {intro ? <div className="section__intro">{intro}</div> : null}
           {children}
