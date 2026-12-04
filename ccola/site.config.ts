@@ -20,9 +20,9 @@ export const siteConfig = {
   },
 
   social: {
-    instagram: "", // e.g. "https://www.instagram.com/yourhandle"
-    tiktok: "", // e.g. "https://www.tiktok.com/@yourhandle"
-    youtube: "", // e.g. "https://www.youtube.com/@yourchannel"
+    instagram: "https://www.instagram.com/cco1la/",
+    tiktok: "https://www.tiktok.com/@cco1la",
+    youtube: "https://www.youtube.com/@cc-o-la",
   },
 } as const;
 
