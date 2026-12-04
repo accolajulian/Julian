@@ -1,5 +1,7 @@
 "use client";
 
+import { RedDot } from "@/components/RedDot";
+
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CustomSelect } from "@/components/CustomSelect";
@@ -120,7 +122,7 @@ export function InquiryForm({ type, successNote }: { type: InquiryType; successN
       <div className="form-success" role="status" aria-live="polite">
         <span className="form-success__mark" aria-hidden="true" />
         <h2 ref={successRef} tabIndex={-1}>
-          Thank you. Your inquiry has been sent.
+          <RedDot text="Thank you. Your inquiry has been sent." />
         </h2>
         <p>{successNote}</p>
         <Link href="/" className="text-link">

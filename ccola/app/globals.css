@@ -1526,3 +1526,18 @@ textarea {
   margin-bottom: 36px;
   color: var(--ink-2);
 }
+
+/* Headings end with CCOLA's red ball instead of a plain period (components/RedDot.tsx). */
+.red-period {
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-left: 0.035em;
+  border-radius: 50%;
+  background: url("/red-dot.webp") center / cover no-repeat;
+  color: transparent;
+  overflow: hidden;
+  line-height: 0;
+  vertical-align: baseline;
+  user-select: text;
+}
