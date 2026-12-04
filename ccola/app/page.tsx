@@ -57,7 +57,7 @@ export default function HomePage() {
           <div className="home-about__body">
             <p className="home-about__tagline"><RedDot text={siteConfig.tagline} /></p>
             <p>
-              {siteConfig.name} is a creative studio offering marketing and creative production services.
+              {siteConfig.name} offers marketing and creative production services.
               We make video-led advertising for businesses and music videos for artists.
             </p>
           </div>

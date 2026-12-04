@@ -1,4 +1,4 @@
-# CCOLA Creative & Marketing — Website
+# CCOLA Studio: Website
 
 A standalone Next.js site for CCOLA. It is separate from the LeadEmm app in the rest of this repository and deploys as its own project.
 
@@ -40,7 +40,7 @@ The header (logo + navigation) and footer appear on every page.
 
 ### Social links
 
-Paste your full profile URLs into `site.config.ts` → `social`. While a link is empty, its name shows in the footer as grey text that can't be clicked, so the site never contains a dead link.
+Paste your full profile URLs into `site.config.ts` → `social`. They appear as round icons on the homepage and in the footer. While a link is empty, its icon is left out, so the site never contains a dead link.
 
 ### Adding portfolio work
 

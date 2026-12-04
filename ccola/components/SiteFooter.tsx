@@ -1,11 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/site.config";
-
-const SOCIALS = [
-  { key: "instagram", label: "Instagram" },
-  { key: "tiktok", label: "TikTok" },
-  { key: "youtube", label: "YouTube" },
-] as const;
+import { SocialIcons } from "./SocialIcons";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -17,24 +12,7 @@ export function SiteFooter() {
           <p>{siteConfig.tagline}</p>
         </div>
 
-        <ul className="site-footer__social" aria-label="Social media">
-          {SOCIALS.map(({ key, label }) => {
-            const url = siteConfig.social[key];
-            return (
-              <li key={key}>
-                {url ? (
-                  <a href={url} target="_blank" rel="noopener noreferrer">
-                    {label}
-                  </a>
-                ) : (
-                  <span className="is-pending" title={`${label} link coming soon`}>
-                    {label}
-                  </span>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        <SocialIcons className="social-icons--footer" />
 
         <p className="site-footer__legal">
           © {year} {siteConfig.name}. All rights reserved.
