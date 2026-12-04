@@ -196,10 +196,18 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 50;
+  border-bottom: 1px solid var(--line);
+}
+/* The frosted background lives on a pseudo-element: a backdrop-filter on the
+   header itself would trap the fixed mobile menu inside the header's height. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
-  border-bottom: 1px solid var(--line);
 }
 
 .site-header__inner {
@@ -265,8 +273,21 @@ textarea {
     --header-h: 64px;
   }
 
+  .site-header__inner {
+    position: relative;
+  }
+  /* Logo sits in the top middle on phones and tablets. */
+  .site-header__logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-left: 0;
+  }
   .site-header__logo img {
     width: 140px;
+  }
+  .site-header__toggle {
+    margin-left: auto;
   }
 
   .site-header__toggle {
@@ -397,6 +418,10 @@ textarea {
 .home-social {
   padding-top: clamp(32px, 6vh, 72px);
   padding-bottom: 28px;
+}
+/* Spread across the page: left, middle, right. */
+.home-social .social-icons {
+  justify-content: space-between;
 }
 .social-icons {
   display: flex;
