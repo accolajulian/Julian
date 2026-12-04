@@ -268,29 +268,22 @@ textarea {
   display: none;
 }
 
-/* Computers: logo centered in the header, links on the right. */
+/* Computers: logo lined up with the left edge of the service boxes,
+   links pulled in a little from the right edge. */
 @media (min-width: 1280px) {
-  .site-header__inner {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-  }
   .site-header__logo {
-    grid-column: 2;
-    margin-left: 0;
+    margin-left: calc(50px + clamp(32px, 4vw, 64px));
   }
   .site-nav {
-    grid-column: 3;
-    justify-self: end;
-  }
-  .site-nav ul {
-    gap: 22px;
+    margin-right: 48px;
   }
   .site-nav__link {
     white-space: nowrap;
   }
 }
 
-@media (max-width: 1279px) {
+
+@media (max-width: 900px) {
   :root {
     --header-h: 64px;
   }
