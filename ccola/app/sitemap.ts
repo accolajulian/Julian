@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/site.config";
 
-const ROUTES = ["/", "/music-videos", "/music-videos/start", "/marketing", "/marketing/start", "/contact"];
+const ROUTES = ["/", "/marketing", "/marketing/start", "/music-videos", "/music-videos/start", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();

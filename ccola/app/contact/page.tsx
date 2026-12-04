@@ -5,24 +5,24 @@ import { PageIntro } from "@/components/PageIntro";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with CCOLA Creative & Marketing about a music video or a marketing and advertising project.",
+  description: "Get in touch with CCOLA Creative & Marketing about a marketing and advertising project or a music video.",
   alternates: { canonical: "/contact" },
 };
 
 const OPTIONS = [
   {
     num: "01",
-    title: "Music video inquiry",
-    text: "For artists, musicians and creative clients planning a music video.",
-    href: "/music-videos/start",
-    cta: "Start a Project",
-  },
-  {
-    num: "02",
     title: "Business inquiry",
     text: "For businesses looking for video production and Facebook & Instagram advertising.",
     href: "/marketing/start",
     cta: "Grow Your Business",
+  },
+  {
+    num: "02",
+    title: "Music video inquiry",
+    text: "For artists, musicians and creative clients planning a music video.",
+    href: "/music-videos/start",
+    cta: "Start a Project",
   },
 ] as const;
 

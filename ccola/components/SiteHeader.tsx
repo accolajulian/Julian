@@ -8,8 +8,8 @@ import { siteConfig } from "@/site.config";
 
 const NAV = [
   { href: "/", label: "Home" },
-  { href: "/music-videos", label: "Music Video Production" },
   { href: "/marketing", label: "Marketing & Advertising" },
+  { href: "/music-videos", label: "Music Video Production" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
