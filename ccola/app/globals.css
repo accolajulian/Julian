@@ -285,11 +285,14 @@ textarea {
   .site-header__logo img {
     width: var(--logo-w);
   }
-  /* Links start at the left edge of the service boxes (in line with "01"). */
+  /* Links are centered over the service boxes: the nav spans from the boxes'
+     left edge to the container's right edge (the boxes' right edge). */
   .site-nav {
+    flex: 1;
     margin-left: calc(var(--cl) + 50px + clamp(32px, 4vw, 64px) - var(--icons-center) - var(--logo-w) / 2 - 24px);
   }
   .site-nav ul {
+    justify-content: center;
     gap: clamp(28px, 3vw, 44px);
   }
   .site-nav__link {
@@ -453,6 +456,19 @@ textarea {
 /* Phones: spread across the page (left, middle, right). */
 .home-social .social-icons {
   justify-content: space-between;
+}
+/* Phones: YouTube in the middle (Instagram, YouTube, TikTok). The markup order is
+   YouTube, Instagram, TikTok, which computers keep for the vertical column. */
+@media (max-width: 900px) {
+  .home-social .social-icons > li:nth-child(1) {
+    order: 2;
+  }
+  .home-social .social-icons > li:nth-child(2) {
+    order: 1;
+  }
+  .home-social .social-icons > li:nth-child(3) {
+    order: 3;
+  }
 }
 /* Computers: a vertical column to the left of the two services. */
 @media (min-width: 901px) {
