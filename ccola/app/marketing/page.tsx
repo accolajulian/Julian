@@ -5,6 +5,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { Portfolio } from "@/components/Portfolio";
 import { Section } from "@/components/Section";
 import { marketingPortfolio } from "@/content/portfolio";
+import { siteConfig } from "@/site.config";
 
 export const metadata: Metadata = {
   title: "Marketing & Advertising",
@@ -63,9 +64,11 @@ const PROCESS = [
 ];
 
 export default function MarketingPage() {
+  const price = siteConfig.startingPrices.marketing;
   return (
     <>
       <PageIntro
+        note={price ? `Marketing packages typically start at ${price}, plus your ad budget paid directly to Meta.` : undefined}
         eyebrow="01 — Marketing & Advertising"
         title="Advertising worth watching."
         lead="For business owners who want to improve their advertising and online presence. CCOLA produces your video content and runs your Facebook and Instagram campaigns — so the creative and the strategy work together."

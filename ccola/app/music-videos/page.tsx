@@ -5,6 +5,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { Portfolio } from "@/components/Portfolio";
 import { Section } from "@/components/Section";
 import { musicVideoPortfolio } from "@/content/portfolio";
+import { siteConfig } from "@/site.config";
 
 export const metadata: Metadata = {
   title: "Music Video Production",
@@ -33,9 +34,11 @@ const SERVICES = [
 ];
 
 export default function MusicVideosPage() {
+  const price = siteConfig.startingPrices.musicVideo;
   return (
     <>
       <PageIntro
+        note={price ? `Music videos typically start at ${price}. Every project is quoted to fit its scope.` : undefined}
         eyebrow="02 — Music Video Production"
         title="Music videos, made with intent."
         lead="For recording artists, musicians and creative clients. CCOLA takes your song from the first idea to the final cut — concept, filming, and edit, handled by one team."

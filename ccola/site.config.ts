@@ -19,6 +19,15 @@ export const siteConfig = {
     alt: "CCOLA",
   },
 
+  /**
+   * Starting prices shown on each service page, e.g. "$1,500" or "$800/month".
+   * Leave a value empty ("") to hide that line entirely.
+   */
+  startingPrices: {
+    musicVideo: "",
+    marketing: "",
+  },
+
   social: {
     instagram: "https://www.instagram.com/cco1la/",
     tiktok: "https://www.tiktok.com/@cco1la",

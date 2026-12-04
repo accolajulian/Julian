@@ -663,6 +663,24 @@ textarea {
   color: var(--ink-2);
 }
 
+.page-intro__note {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.page-intro__note::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 .page-intro__actions {
   margin-top: 40px;
   display: flex;
