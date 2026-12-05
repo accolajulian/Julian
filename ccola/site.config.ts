@@ -8,7 +8,7 @@
 export const siteConfig = {
   name: "CCOLA Studio",
   shortName: "CCOLA",
-  tagline: "Creative that makes an impression.",
+  tagline: "Stories that stay with people.",
   description:
     "CCOLA Studio offers video-led marketing and advertising for businesses, and music video production for artists.",
 
