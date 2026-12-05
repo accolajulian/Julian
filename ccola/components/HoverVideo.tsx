@@ -3,12 +3,13 @@
 import { useEffect, useRef } from "react";
 
 /**
- * A short looping clip that stays on its first frame until someone interacts:
- * it plays while the mouse is over it (computers) or while a thumb is on it,
- * including while scrolling (phones), and pauses again afterwards.
+ * A short looping clip.
+ * - Computers (mouse): still until the mouse is over it, then plays; pauses when it leaves.
+ * - Phones and tablets (touch): loops on its own while it is on screen, pauses off screen.
+ * - still: never plays; shows the first frame as an image.
  *
- * `scope` widens the area that starts it: "parent" uses the nearest element
- * marked data-play-scope (e.g. a whole service box), otherwise just the clip.
+ * `scope` widens the hover area: "parent" uses the nearest element marked
+ * data-play-scope (e.g. a whole service box), otherwise just the clip.
  */
 export function HoverVideo({
   src,
@@ -16,46 +17,54 @@ export function HoverVideo({
   label,
   className,
   scope = "self",
+  still = false,
 }: {
   src: string;
   poster: string;
   label: string;
   className?: string;
   scope?: "self" | "parent";
+  still?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    const area: HTMLElement =
-      (scope === "parent" && video.closest<HTMLElement>("[data-play-scope]")) || video;
-
     const play = () => {
       video.play().catch(() => {});
     };
     const pause = () => video.pause();
 
-    const onEnter = (e: PointerEvent) => {
-      if (e.pointerType === "mouse") play();
-    };
-    const onLeave = (e: PointerEvent) => {
-      if (e.pointerType === "mouse") pause();
-    };
+    // Touch screens: play while visible.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const io = new IntersectionObserver(
+        ([entry]) => (entry.isIntersecting ? play() : pause()),
+        { threshold: 0.25 },
+      );
+      io.observe(video);
+      return () => io.disconnect();
+    }
 
-    area.addEventListener("pointerenter", onEnter);
-    area.addEventListener("pointerleave", onLeave);
-    area.addEventListener("touchstart", play, { passive: true });
-    area.addEventListener("touchend", pause, { passive: true });
-    area.addEventListener("touchcancel", pause, { passive: true });
+    // Mouse: play while hovered.
+    const area: HTMLElement =
+      (scope === "parent" && video.closest<HTMLElement>("[data-play-scope]")) || video;
+    area.addEventListener("pointerenter", play);
+    area.addEventListener("pointerleave", pause);
     return () => {
-      area.removeEventListener("pointerenter", onEnter);
-      area.removeEventListener("pointerleave", onLeave);
-      area.removeEventListener("touchstart", play);
-      area.removeEventListener("touchend", pause);
-      area.removeEventListener("touchcancel", pause);
+      area.removeEventListener("pointerenter", play);
+      area.removeEventListener("pointerleave", pause);
     };
-  }, [scope]);
+  }, [scope, still]);
+
+  if (still) {
+    return (
+      <span className={`hover-video${className ? ` ${className}` : ""}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={poster} alt={label} />
+      </span>
+    );
+  }
 
   return (
     <span className={`hover-video${className ? ` ${className}` : ""}`}>

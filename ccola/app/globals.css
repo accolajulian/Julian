@@ -685,7 +685,8 @@ textarea {
   overflow: hidden;
   background: #fbeeee;
 }
-.hover-video video {
+.hover-video video,
+.hover-video img {
   display: block;
   width: 100%;
   height: 100%;
