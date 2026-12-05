@@ -31,7 +31,8 @@ export default function HomePage() {
 
         <div className="home-story reveal">
           <p className="home-story__title">
-            <RedDot text="Every brand has a story. Every song has one too." />
+            <RedDot text="Every brand has a story." />{" "}
+            <RedDot text="Every song has one too." />
           </p>
           <p className="home-story__lead">
             We find it, film it, and put it in front of the people who need to see it.
