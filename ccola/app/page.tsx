@@ -1,6 +1,7 @@
 import { RedDot } from "@/components/RedDot";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ArrowIcon";
+import { HoverVideo } from "@/components/HoverVideo";
 import { SocialIcons } from "@/components/SocialIcons";
 import { siteConfig } from "@/site.config";
 
@@ -10,12 +11,16 @@ const SERVICES = [
     title: "Marketing & Advertising",
     desc: "Your business’s story, told in ads people actually watch.",
     href: "/marketing",
+    media: "marketing",
+    label: "Behind the scenes of a CCOLA shoot",
   },
   {
     num: "02",
     title: "Music Video Production",
     desc: "Your song’s story, told in pictures.",
     href: "/music-videos",
+    media: "music-video",
+    label: "Behind the scenes of a CCOLA music video",
   },
 ] as const;
 
@@ -43,8 +48,15 @@ export default function HomePage() {
           <ul className="services-nav__list">
             {SERVICES.map((s, i) => (
               <li key={s.href} className={`reveal reveal--${i + 1}`}>
-                <Link href={s.href} className="service-link">
+                <Link href={s.href} className="service-link" data-play-scope>
                   <span className="service-link__num">{s.num}</span>
+                  <HoverVideo
+                    src={`/media/${s.media}.mp4`}
+                    poster={`/media/${s.media}.webp`}
+                    label={s.label}
+                    className="service-link__media"
+                    scope="parent"
+                  />
                   <span className="service-link__text">
                     <span className="service-link__title">{s.title}</span>
                     <span className="service-link__desc">{s.desc}</span>
