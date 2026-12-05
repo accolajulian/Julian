@@ -552,6 +552,47 @@ textarea {
     0 8px 18px rgba(0, 0, 0, 0.18);
 }
 
+/* The storytelling headline above the two services. */
+.home-story {
+  padding-bottom: clamp(28px, 4vh, 44px);
+}
+.home-story__title {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 46px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.home-story__lead {
+  margin-top: 14px;
+  max-width: 36rem;
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+@media (min-width: 901px) {
+  /* Headline sits over the boxes; the icon column runs beside the boxes only. */
+  .home-story {
+    grid-column: 2;
+    grid-row: 1;
+    padding-bottom: 0;
+  }
+  .home-social {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .home-main .services-nav {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .home-main {
+    row-gap: clamp(32px, 4vw, 52px);
+  }
+}
+
 .services-nav {
   padding-top: 0;
   padding-bottom: clamp(72px, 12vh, 140px);

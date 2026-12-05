@@ -40,8 +40,8 @@ export default function MusicVideosPage() {
       <PageIntro
         note={price ? `Music videos typically start at ${price}. Every project is quoted to fit its scope.` : undefined}
         eyebrow="02 / Music Video Production"
-        title="Music videos, made with intent."
-        lead="For recording artists, musicians and creative clients. CCOLA takes your song from the first idea to the final cut. Concept, filming and edit, all handled by one team."
+        title="Every song has a story."
+        lead="For recording artists and musicians. CCOLA finds the story in your song and tells it on screen, from the first idea to the final cut. Concept, filming and edit, all handled by one team."
       >
         <ButtonLink href="/music-videos/start">Start a Project</ButtonLink>
       </PageIntro>
@@ -57,7 +57,7 @@ export default function MusicVideosPage() {
         </ul>
       </Section>
 
-      <Section id="work" label="Portfolio" title="Selected work.">
+      <Section id="work" label="Portfolio" title="Stories we’ve told.">
         <Portfolio items={musicVideoPortfolio} emptyText="Our music video portfolio is being prepared and will be shared here soon." />
       </Section>
 

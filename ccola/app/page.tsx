@@ -8,13 +8,13 @@ const SERVICES = [
   {
     num: "01",
     title: "Marketing & Advertising",
-    desc: "Video-led ads on Facebook and Instagram for businesses.",
+    desc: "Your business’s story, told in ads people actually watch.",
     href: "/marketing",
   },
   {
     num: "02",
     title: "Music Video Production",
-    desc: "Concept, filming and edit for artists and musicians.",
+    desc: "Your song’s story, told in pictures.",
     href: "/music-videos",
   },
 ] as const;
@@ -27,6 +27,16 @@ export default function HomePage() {
       <div className="container home-main">
         <div className="home-social reveal">
           <SocialIcons />
+        </div>
+
+        <div className="home-story reveal">
+          <p className="home-story__title">
+            <RedDot text="Every brand has a story." />{" "}
+            <RedDot text="Every song has one too." />
+          </p>
+          <p className="home-story__lead">
+            We find it, film it, and put it in front of the people who need to see it.
+          </p>
         </div>
 
         <nav className="services-nav" aria-label="Services">
@@ -57,8 +67,9 @@ export default function HomePage() {
           <div className="home-about__body">
             <p className="home-about__tagline"><RedDot text={siteConfig.tagline} /></p>
             <p>
-              {siteConfig.name} offers marketing and creative production services.
-              We make video-led advertising for businesses and music videos for artists.
+              {siteConfig.name} is a storytelling studio. For businesses, we turn what makes you
+              different into video ads and run them on Facebook and Instagram. For artists, we turn
+              your song into a music video. Same craft, two kinds of story.
             </p>
           </div>
         </div>

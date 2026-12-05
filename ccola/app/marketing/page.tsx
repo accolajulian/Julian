@@ -43,7 +43,7 @@ const SERVICES = [
 
 const VALUE = [
   {
-    title: "Creative built for the campaign",
+    title: "Stories made for the feed",
     text: "Because we plan the ads and shoot the video, the content is made for how it will run, with the right length, format and message.",
   },
   {
@@ -57,10 +57,10 @@ const VALUE = [
 ];
 
 const PROCESS = [
-  { title: "Discovery", text: "Understand the business, its customers, and goals." },
-  { title: "Creative", text: "Develop advertising concepts and produce the content." },
-  { title: "Launch", text: "Set up and launch the advertising campaign." },
-  { title: "Optimize", text: "Monitor performance and improve campaigns over time." },
+  { title: "Find the story", text: "Learn your business, your customers and what makes you different." },
+  { title: "Shape it", text: "Turn that into ad concepts: the hook, the script and the look." },
+  { title: "Tell it", text: "Film and edit the content, made for how it will run." },
+  { title: "Share it", text: "Launch the campaign, see what lands, and keep improving it." },
 ];
 
 export default function MarketingPage() {
@@ -70,8 +70,8 @@ export default function MarketingPage() {
       <PageIntro
         note={price ? `Marketing packages typically start at ${price}, plus your ad budget paid directly to Meta.` : undefined}
         eyebrow="01 / Marketing & Advertising"
-        title="Advertising worth watching."
-        lead="For business owners who want to improve their advertising and online presence. CCOLA produces your video content and runs your Facebook and Instagram campaigns, so the creative and the strategy work together."
+        title="Your story, in ads people watch."
+        lead="People scroll past sales pitches. They stop for stories. CCOLA finds the story behind your business, films it, and runs it as Facebook and Instagram ads, so the story reaches the people most likely to become your customers."
       >
         <ButtonLink href="/marketing/start">Grow Your Business</ButtonLink>
       </PageIntro>
@@ -90,12 +90,12 @@ export default function MarketingPage() {
       <Section
         id="approach"
         label="Why it works"
-        title="Great video and smart advertising belong together."
+        title="A good story needs an audience."
         intro={
           <p>
-            Well-made video earns attention, but it needs the right audience to pay off. Strong targeting reaches the
-            right people, but it can only perform as well as the creative in front of them. CCOLA handles both, so
-            each one makes the other more effective.
+            A story earns attention, but it only pays off when the right people see it. Strong targeting reaches
+            those people, but it can only work as well as the story in front of them. CCOLA handles both, so each
+            one makes the other more effective.
           </p>
         }
       >
@@ -121,7 +121,7 @@ export default function MarketingPage() {
         </ol>
       </Section>
 
-      <Section id="work" label="Portfolio" title="Selected work.">
+      <Section id="work" label="Portfolio" title="Stories we’ve told.">
         <Portfolio items={marketingPortfolio} emptyText="Marketing case studies will be shared here soon." />
       </Section>
 
