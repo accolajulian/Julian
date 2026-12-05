@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HoverVideo } from "@/components/HoverVideo";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CallToAction } from "@/components/CallToAction";
 import { PageIntro } from "@/components/PageIntro";
@@ -38,6 +39,7 @@ export default function MusicVideosPage() {
   return (
     <>
       <PageIntro
+        media={<HoverVideo src="/media/music-video.mp4" poster="/media/music-video.webp" label="Behind the scenes of a CCOLA music video" />}
         note={price ? `Music videos typically start at ${price}. Every project is quoted to fit its scope.` : undefined}
         eyebrow="02 / Music Video Production"
         title="Every song has a story."

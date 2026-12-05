@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HoverVideo } from "@/components/HoverVideo";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CallToAction } from "@/components/CallToAction";
 import { PageIntro } from "@/components/PageIntro";
@@ -68,6 +69,7 @@ export default function MarketingPage() {
   return (
     <>
       <PageIntro
+        media={<HoverVideo src="/media/marketing.mp4" poster="/media/marketing.webp" label="Behind the scenes of a CCOLA shoot" />}
         note={price ? `Marketing packages typically start at ${price}, plus your ad budget paid directly to Meta.` : undefined}
         eyebrow="01 / Marketing & Advertising"
         title="Your story, in ads people watch."
