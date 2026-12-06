@@ -87,6 +87,7 @@ export default function HomePage() {
               your song into a music video. Same craft, two kinds of story.
             </p>
             <HoverVideo
+              autoplay
               src="/media/eye.mp4"
               poster="/media/eye.webp"
               label="An eye opening, zooming into a red pupil"
