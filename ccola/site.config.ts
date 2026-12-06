@@ -24,7 +24,7 @@ export const siteConfig = {
    * Leave a value empty ("") to hide that line entirely.
    */
   startingPrices: {
-    musicVideo: "",
+    musicVideo: "$300",
     marketing: "",
   },
 

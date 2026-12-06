@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { HoverVideo } from "@/components/HoverVideo";
+import { BundleCards } from "@/components/BundleCards";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CallToAction } from "@/components/CallToAction";
 import { PageIntro } from "@/components/PageIntro";
 import { Section } from "@/components/Section";
+import { MARKETING_BUNDLES } from "@/lib/bundles";
 import { siteConfig } from "@/site.config";
 
 export const metadata: Metadata = {
@@ -121,6 +123,10 @@ export default function MarketingPage() {
         </ol>
       </Section>
 
+
+      <Section id="bundles" label="Bundles" title="Pick your bundle." intro={<p>Production and ad management in one place. Pick a starting point, or tell us about your business and we’ll help you choose.</p>}>
+        <BundleCards bundles={MARKETING_BUNDLES} startHref="/marketing/start" />
+      </Section>
 
       <CallToAction
         title="Ready to grow your business?"

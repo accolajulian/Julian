@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { HoverVideo } from "@/components/HoverVideo";
+import { BundleCards } from "@/components/BundleCards";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CallToAction } from "@/components/CallToAction";
 import { PageIntro } from "@/components/PageIntro";
 import { Section } from "@/components/Section";
+import { MUSIC_VIDEO_BUNDLES } from "@/lib/bundles";
 import { siteConfig } from "@/site.config";
 
 export const metadata: Metadata = {
@@ -57,6 +59,10 @@ export default function MusicVideosPage() {
         </ul>
       </Section>
 
+
+      <Section id="bundles" label="Bundles" title="Pick your bundle." intro={<p>Every video is built around your song. Pick the bundle that fits, or tell us what you have in mind and we’ll help you choose.</p>}>
+        <BundleCards bundles={MUSIC_VIDEO_BUNDLES} startHref="/music-videos/start" />
+      </Section>
 
       <CallToAction
         title="Have a song that needs a video?"

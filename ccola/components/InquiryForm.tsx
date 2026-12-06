@@ -1,9 +1,11 @@
 "use client";
 
-
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { CallBooking } from "@/components/CallBooking";
 import { CustomSelect } from "@/components/CustomSelect";
+import { SongField } from "@/components/SongField";
+import { MARKETING_BUNDLES, MUSIC_VIDEO_BUNDLES, bundleLabel } from "@/lib/bundles";
 import { inquiryForms, validateField, validateInquiry, type FieldDef, type InquiryType } from "@/lib/inquiry";
 
 type Status =
@@ -19,7 +21,19 @@ const SERVER_MESSAGES: Record<string, string> = {
   validation: "Please check the highlighted fields and try again.",
 };
 
-export function InquiryForm({ type, successNote }: { type: InquiryType; successNote: string }) {
+export function InquiryForm({
+  type,
+  successNote,
+  calLink,
+  uploadsEnabled = false,
+}: {
+  type: InquiryType;
+  successNote: string;
+  /** Cal.com link (e.g. "ccola/intro-call"). When set, the visitor books the call right after sending. */
+  calLink?: string;
+  /** Show the "Upload file" option on the song field (needs a Vercel Blob store). */
+  uploadsEnabled?: boolean;
+}) {
   const { fields } = inquiryForms[type];
   const formRef = useRef<HTMLFormElement>(null);
   const [values, setValues] = useState<Record<string, string>>(() =>
@@ -29,6 +43,16 @@ export function InquiryForm({ type, successNote }: { type: InquiryType; successN
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const successRef = useRef<HTMLHeadingElement>(null);
+
+  // Arriving from a bundle card ("Choose Signature") preselects that bundle.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("bundle");
+    if (!id) return;
+    const field = fields.find((f) => f.name === "bundle");
+    const bundle = [...MUSIC_VIDEO_BUNDLES, ...MARKETING_BUNDLES].find((b) => b.id === id);
+    if (!field || !bundle || !field.options?.includes(bundleLabel(bundle))) return;
+    setValues((v) => (v.bundle ? v : { ...v, bundle: bundleLabel(bundle) }));
+  }, [fields]);
 
   // Bring the confirmation into view and move focus to it for screen readers.
   useEffect(() => {
@@ -117,6 +141,7 @@ export function InquiryForm({ type, successNote }: { type: InquiryType; successN
   }
 
   if (status.kind === "success") {
+    const notes = values.bundle ? `Bundle: ${values.bundle}` : "";
     return (
       <div className="form-success" role="status" aria-live="polite">
         <h2 ref={successRef} tabIndex={-1}>
@@ -127,7 +152,18 @@ export function InquiryForm({ type, successNote }: { type: InquiryType; successN
             <path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
-        <p>{successNote}</p>
+        {calLink ? (
+          <>
+            <div className="form-success__next">
+              <p className="form-success__step">Next step</p>
+              <h3>Pick a time for a quick call.</h3>
+              <p>Only the times we’re free are shown. Choose one that works for you and it’s booked: no back and forth.</p>
+            </div>
+            <CallBooking calLink={calLink} name={values.name ?? ""} email={values.email ?? ""} notes={notes} />
+          </>
+        ) : (
+          <p>{successNote}</p>
+        )}
         <Link href="/" className="text-link">
           Back to home
         </Link>
@@ -162,6 +198,11 @@ export function InquiryForm({ type, successNote }: { type: InquiryType; successN
             onBlur: () => blur(field),
           } as const;
 
+          const hint =
+            field.kind === "song" && !uploadsEnabled
+              ? "Paste a link to the track. Unreleased is fine."
+              : field.hint;
+
           return (
             <div key={field.name} className={`field${field.wide ? " field--wide" : ""}${error ? " has-error" : ""}`}>
               <label id={`${id}-label`} htmlFor={id} className="field__label">
@@ -194,6 +235,18 @@ export function InquiryForm({ type, successNote }: { type: InquiryType; successN
                   onChange={(v) => update(field, v)}
                   onBlur={() => blur(field)}
                 />
+              ) : field.kind === "song" ? (
+                <SongField
+                  id={id}
+                  name={field.name}
+                  value={values[field.name]}
+                  placeholder={field.placeholder}
+                  invalid={Boolean(error)}
+                  describedBy={describedBy || undefined}
+                  uploadsEnabled={uploadsEnabled}
+                  onChange={(v) => update(field, v)}
+                  onBlur={() => blur(field)}
+                />
               ) : (
                 <input
                   {...common}
@@ -205,9 +258,9 @@ export function InquiryForm({ type, successNote }: { type: InquiryType; successN
                 />
               )}
 
-              {field.hint ? (
+              {hint ? (
                 <p id={`${id}-hint`} className="field__hint">
-                  {field.hint}
+                  {hint}
                 </p>
               ) : null}
               {error ? (

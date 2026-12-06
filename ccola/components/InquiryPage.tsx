@@ -30,7 +30,12 @@ export function InquiryPage({
           <p className="inquiry__lead">{lead}</p>
         </header>
         <div className="reveal reveal--1">
-          <InquiryForm type={type} successNote={successNote} />
+          <InquiryForm
+            type={type}
+            successNote={successNote}
+            calLink={process.env.CALCOM_LINK || undefined}
+            uploadsEnabled={Boolean(process.env.BLOB_READ_WRITE_TOKEN)}
+          />
         </div>
       </div>
     </section>
