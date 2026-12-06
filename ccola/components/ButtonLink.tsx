@@ -8,7 +8,7 @@ export function ButtonLink({
 }: {
   href: string;
   children: React.ReactNode;
-  variant?: "solid" | "outline";
+  variant?: "solid" | "outline" | "red";
 }) {
   return (
     <Link href={href} className={`button button--${variant}`}>

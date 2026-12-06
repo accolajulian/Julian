@@ -75,7 +75,7 @@ export default function MarketingPage() {
         title="Your story, in ads people watch."
         lead="People scroll past sales pitches. They stop for stories. CCOLA finds the story behind your business, films it, and runs it as Facebook and Instagram ads, so the story reaches the people most likely to become your customers."
       >
-        <ButtonLink href="/marketing/start">Grow Your Business</ButtonLink>
+        <ButtonLink href="/marketing/start" variant="red">Grow Your Business</ButtonLink>
       </PageIntro>
 
       <Section id="services" label="Services" title="Everything your advertising needs, in one place.">
@@ -132,6 +132,7 @@ export default function MarketingPage() {
         text="Tell us about your business and what you want to achieve. We’ll follow up to discuss the right approach."
         href="/marketing/start"
         label="Grow Your Business"
+        variant="red"
       />
     </>
   );
