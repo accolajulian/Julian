@@ -73,13 +73,13 @@ export const MUSIC_VIDEO_BUNDLES: Bundle[] = [
  */
 export const MARKETING_BUNDLES: Bundle[] = [
   {
-    id: "launch",
-    name: "Launch",
-    price: "$500",
+    id: "starter",
+    name: "Starter",
+    price: "$600",
     cadence: "one time",
-    summary: "2 ads to get you started.",
+    summary: "3 ads to find your first winning hook.",
     includes: [
-      "1 main video + 2 intros = 2 ads",
+      "1 main video + 3 intros = 3 ads",
       "Vertical cuts for Reels and Stories",
       "Hooks and ad copy written for you",
       "Facebook & Instagram campaign setup",
@@ -89,31 +89,18 @@ export const MARKETING_BUNDLES: Bundle[] = [
   {
     id: "growth",
     name: "Growth",
-    price: "$900",
+    price: "$1,800",
     cadence: "per month",
-    summary: "4 ads every month, managed for you.",
+    summary: "8 fresh ads every month, fully managed.",
     includes: [
-      "2 main videos + 2 intros = 4 ads",
-      "Campaign management and optimization",
-      "Audience targeting and testing",
-      "Monthly results report",
+      "2 main videos + 4 intros = 8 ads",
+      "Full campaign management + retargeting",
+      "Testing to find your best hook",
+      "Audience targeting and optimization",
+      "Reporting call every two weeks",
       "2 rounds of revisions",
     ],
     featured: true,
-  },
-  {
-    id: "scale",
-    name: "Scale",
-    price: "$1,800",
-    cadence: "per month",
-    summary: "Up to 9 ads every month to find what wins.",
-    includes: [
-      "3 main videos + 3 intros = 9 ads",
-      "or 2 main videos + 4 intros = 8 ads",
-      "Full campaign management + retargeting",
-      "Testing to find your best hook",
-      "Reporting call every two weeks",
-    ],
   },
 ];
 
