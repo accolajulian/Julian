@@ -1,6 +1,6 @@
 /**
- * CCOLA bundles, shown on the service pages and chosen in the inquiry forms.
- * Edit names, prices and what's included here; the site and forms update together.
+ * CCOLA bundles, shown on the service pages. Which one fits is settled on the call.
+ * Edit names, prices and what's included here.
  * Music videos start at $300: there is no bundle below that.
  */
 
@@ -66,16 +66,21 @@ export const MUSIC_VIDEO_BUNDLES: Bundle[] = [
   },
 ];
 
+/**
+ * Each ad = one intro (the hook) + one main video. Every intro is paired with every
+ * main video, so 3 intros × 3 main videos = 9 ads to test. Prices are CCOLA's fee
+ * only: ad spend is paid separately, straight to Meta.
+ */
 export const MARKETING_BUNDLES: Bundle[] = [
   {
     id: "launch",
     name: "Launch",
     price: "$500",
     cadence: "one time",
-    summary: "Your first video ad, ready to run.",
+    summary: "2 ads to get you started.",
     includes: [
-      "One 30–60 second video ad",
-      "3 vertical cuts for Reels and Stories",
+      "1 main video + 2 intros = 2 ads",
+      "Vertical cuts for Reels and Stories",
       "Hooks and ad copy written for you",
       "Facebook & Instagram campaign setup",
       "1 round of revisions",
@@ -86,13 +91,13 @@ export const MARKETING_BUNDLES: Bundle[] = [
     name: "Growth",
     price: "$900",
     cadence: "per month",
-    summary: "Fresh ads every month, managed for you.",
+    summary: "4 ads every month, managed for you.",
     includes: [
-      "2 new video ads every month",
+      "2 main videos + 2 intros = 4 ads",
       "Campaign management and optimization",
       "Audience targeting and testing",
       "Monthly results report",
-      "2 rounds of revisions per ad",
+      "2 rounds of revisions",
     ],
     featured: true,
   },
@@ -101,24 +106,17 @@ export const MARKETING_BUNDLES: Bundle[] = [
     name: "Scale",
     price: "$1,800",
     cadence: "per month",
-    summary: "A full ad engine for businesses ready to grow.",
+    summary: "Up to 9 ads every month to find what wins.",
     includes: [
-      "4 new video ads every month",
-      "Full-funnel campaigns + retargeting",
-      "Creative A/B testing",
+      "3 main videos + 3 intros = 9 ads",
+      "or 2 main videos + 4 intros = 8 ads",
+      "Full campaign management + retargeting",
+      "Testing to find your best hook",
       "Reporting call every two weeks",
-      "Priority turnaround",
     ],
   },
 ];
 
-export const NOT_SURE_BUNDLE = "Not sure yet, help me choose";
-
-/** The label used in the form dropdown and in the inquiry email. */
-export function bundleLabel(b: Bundle): string {
-  return `${b.name} · ${b.price}${b.cadence === "per month" ? " / month" : ""}`;
-}
-
-export function bundleOptions(bundles: Bundle[]): string[] {
-  return [...bundles.map(bundleLabel), NOT_SURE_BUNDLE];
-}
+/** Shown under the marketing bundles and in the form. */
+export const AD_SPEND_NOTE =
+  "Prices are for CCOLA’s work only. Ad spend is separate and paid directly to Meta.";

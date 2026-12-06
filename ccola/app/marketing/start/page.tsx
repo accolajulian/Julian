@@ -16,7 +16,7 @@ export default function BusinessInquiryPage() {
       backLabel="Marketing & Advertising"
       title="Business inquiry"
       lead="Tell us a little about your business. We’ll get back to you by email."
-      successNote="We’ve received your inquiry and will follow up by email to discuss your goals."
+      successNote="We’ve received your inquiry. We’ll confirm your location, then email you a time to talk through your goals."
     />
   );
 }

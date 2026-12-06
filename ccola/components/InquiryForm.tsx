@@ -2,17 +2,19 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { CallBooking } from "@/components/CallBooking";
 import { CustomSelect } from "@/components/CustomSelect";
 import { SongField } from "@/components/SongField";
-import { MARKETING_BUNDLES, MUSIC_VIDEO_BUNDLES, bundleLabel } from "@/lib/bundles";
-import { inquiryForms, validateField, validateInquiry, type FieldDef, type InquiryType } from "@/lib/inquiry";
+import {
+  inquiryForms,
+  isFieldShown,
+  stopMessage,
+  validateField,
+  validateInquiry,
+  type FieldDef,
+  type InquiryType,
+} from "@/lib/inquiry";
 
-type Status =
-  | { kind: "idle" }
-  | { kind: "submitting" }
-  | { kind: "success" }
-  | { kind: "error"; message: string };
+type Status = { kind: "idle" } | { kind: "submitting" } | { kind: "success" } | { kind: "error"; message: string };
 
 const SERVER_MESSAGES: Record<string, string> = {
   not_configured:
@@ -24,13 +26,10 @@ const SERVER_MESSAGES: Record<string, string> = {
 export function InquiryForm({
   type,
   successNote,
-  calLink,
   uploadsEnabled = false,
 }: {
   type: InquiryType;
   successNote: string;
-  /** Cal.com link (e.g. "ccola/intro-call"). When set, the visitor books the call right after sending. */
-  calLink?: string;
   /** Show the "Upload file" option on the song field (needs a Vercel Blob store). */
   uploadsEnabled?: boolean;
 }) {
@@ -43,16 +42,6 @@ export function InquiryForm({
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const successRef = useRef<HTMLHeadingElement>(null);
-
-  // Arriving from a bundle card ("Choose Signature") preselects that bundle.
-  useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("bundle");
-    if (!id) return;
-    const field = fields.find((f) => f.name === "bundle");
-    const bundle = [...MUSIC_VIDEO_BUNDLES, ...MARKETING_BUNDLES].find((b) => b.id === id);
-    if (!field || !bundle || !field.options?.includes(bundleLabel(bundle))) return;
-    setValues((v) => (v.bundle ? v : { ...v, bundle: bundleLabel(bundle) }));
-  }, [fields]);
 
   // Bring the confirmation into view and move focus to it for screen readers.
   useEffect(() => {
@@ -88,13 +77,13 @@ export function InquiryForm({
   }
 
   function focusFirstError(errs: Record<string, string>) {
-    const first = fields.find((f) => errs[f.name]);
+    const first = fields.find((f) => errs[f.name] && isFieldShown(f, values));
     if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first.name}"]`)?.focus();
   }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status.kind === "submitting") return;
+    if (status.kind === "submitting" || stopMessage(type, values)) return;
 
     const { errors: clientErrors } = validateInquiry(type, values);
     setErrors(clientErrors);
@@ -112,7 +101,10 @@ export function InquiryForm({
       const res = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type, data: { ...values, company_url: honeypot } }),
+        body: JSON.stringify({
+          type,
+          data: { ...values, company_url: honeypot },
+        }),
       });
       const json = (await res.json().catch(() => ({}))) as {
         ok?: boolean;
@@ -141,7 +133,6 @@ export function InquiryForm({
   }
 
   if (status.kind === "success") {
-    const notes = values.bundle ? `Bundle: ${values.bundle}` : "";
     return (
       <div className="form-success" role="status" aria-live="polite">
         <h2 ref={successRef} tabIndex={-1}>
@@ -149,21 +140,16 @@ export function InquiryForm({
         </h2>
         <span className="form-success__check" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none">
-            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M5 12.5l4.5 4.5L19 7.5"
+              stroke="#fff"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </span>
-        {calLink ? (
-          <>
-            <div className="form-success__next">
-              <p className="form-success__step">Next step</p>
-              <h3>Pick a time for a quick call.</h3>
-              <p>Only the times we’re free are shown. Choose one that works for you and it’s booked: no back and forth.</p>
-            </div>
-            <CallBooking calLink={calLink} name={values.name ?? ""} email={values.email ?? ""} notes={notes} />
-          </>
-        ) : (
-          <p>{successNote}</p>
-        )}
+        <p>{successNote}</p>
         <Link href="/" className="text-link">
           Back to home
         </Link>
@@ -171,7 +157,14 @@ export function InquiryForm({
     );
   }
 
-  const errorCount = Object.keys(errors).length;
+  const stop = stopMessage(type, values);
+  const visibleErrors = Object.fromEntries(
+    Object.entries(errors).filter(([name]) => {
+      const f = fields.find((x) => x.name === name);
+      return f ? isFieldShown(f, values) : true;
+    }),
+  );
+  const errorCount = Object.keys(visibleErrors).length;
 
   return (
     <form ref={formRef} className="inquiry-form" noValidate onSubmit={onSubmit}>
@@ -182,6 +175,7 @@ export function InquiryForm({
 
       <div className="inquiry-form__grid">
         {fields.map((field) => {
+          if (!isFieldShown(field, values)) return null;
           const id = `${type}-${field.name}`;
           const error = errors[field.name];
           const describedBy = [field.hint ? `${id}-hint` : null, error ? `${id}-error` : null]
@@ -199,9 +193,7 @@ export function InquiryForm({
           } as const;
 
           const hint =
-            field.kind === "song" && !uploadsEnabled
-              ? "Paste a link to the track. Unreleased is fine."
-              : field.hint;
+            field.kind === "song" && !uploadsEnabled ? "Paste a link to the track. Unreleased is fine." : field.hint;
 
           return (
             <div key={field.name} className={`field${field.wide ? " field--wide" : ""}${error ? " has-error" : ""}`}>
@@ -279,21 +271,27 @@ export function InquiryForm({
         </div>
       </div>
 
-      <div className="inquiry-form__footer">
-        <div aria-live="assertive" className="inquiry-form__status">
-          {status.kind === "error" ? (
-            <p className="form-alert" role="alert">
-              {status.message}
-              {errorCount > 0 && status.message === SERVER_MESSAGES.validation
-                ? ` (${errorCount} ${errorCount === 1 ? "field needs" : "fields need"} attention.)`
-                : ""}
-            </p>
-          ) : null}
+      {stop ? (
+        <div className="form-stop" role="status" aria-live="polite">
+          <p>{stop}</p>
         </div>
-        <button type="submit" className="button button--red" disabled={status.kind === "submitting"}>
-          <span>{status.kind === "submitting" ? "Sending…" : "Send inquiry"}</span>
-        </button>
-      </div>
+      ) : (
+        <div className="inquiry-form__footer">
+          <div aria-live="assertive" className="inquiry-form__status">
+            {status.kind === "error" ? (
+              <p className="form-alert" role="alert">
+                {status.message}
+                {errorCount > 0 && status.message === SERVER_MESSAGES.validation
+                  ? ` (${errorCount} ${errorCount === 1 ? "field needs" : "fields need"} attention.)`
+                  : ""}
+              </p>
+            ) : null}
+          </div>
+          <button type="submit" className="button button--red" disabled={status.kind === "submitting"}>
+            <span>{status.kind === "submitting" ? "Sending…" : "Send inquiry"}</span>
+          </button>
+        </div>
+      )}
     </form>
   );
 }
