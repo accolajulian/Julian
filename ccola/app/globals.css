@@ -601,6 +601,15 @@ textarea {
 .home-about {
   padding-block: clamp(56px, 9vh, 96px);
   border-top: 1px solid var(--line);
+  /* CCOLA's grainy paper texture */
+  background: #fbf3f3 url("/media/texture.jpg") center / cover;
+}
+.home-about__media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  /* White in the clip takes on the paper texture behind it. */
+  mix-blend-mode: multiply;
+  margin-top: clamp(28px, 4vw, 48px);
 }
 .home-about__grid {
   display: grid;
@@ -612,8 +621,10 @@ textarea {
   font-family: var(--font-sans);
 }
 .home-about__body {
-  max-width: 40rem;
   color: var(--ink-2);
+}
+.home-about__body p {
+  max-width: 40rem;
 }
 .home-about__tagline {
   margin-bottom: 12px;
@@ -697,8 +708,10 @@ textarea {
   aspect-ratio: 4 / 3;
   margin-top: 28px;
   margin-bottom: 32px;
+}
+/* Edges fade into whatever is behind the clip. */
+.fade-edges {
   background: none;
-  /* Edges fade into the white page. */
   -webkit-mask-image:
     linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
     linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
@@ -707,6 +720,28 @@ textarea {
     linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
     linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
   mask-composite: intersect;
+}
+
+/* Intro: the logo animation, once per visit (see IntroSplash). */
+.intro {
+  display: none;
+}
+.intro[data-show] {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  transition: opacity 0.6s var(--ease);
+}
+.intro[data-leaving] {
+  opacity: 0;
+  pointer-events: none;
+}
+.intro video {
+  width: min(86vw, 720px);
+  height: auto;
 }
 .page-intro__media .hover-video {
   aspect-ratio: 4 / 3;
