@@ -1052,6 +1052,139 @@ textarea {
   color: var(--muted);
 }
 
+/* Bundles (components/BundleCards.tsx) */
+
+.bundles {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.bundle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 26px 26px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+}
+.bundle--featured {
+  border-color: #f50202;
+  box-shadow: 0 0 0 1px #f50202, 0 24px 48px -28px rgba(245, 2, 2, 0.45);
+}
+.bundle__tag {
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  padding: 3px 10px;
+  background: #f50202;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.bundle__name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.bundle__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3vw, 38px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.bundle__cadence {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.bundle__summary {
+  margin-top: 14px;
+  font-size: 16px;
+  color: var(--ink-2);
+}
+.bundle__includes {
+  flex: 1;
+  margin: 22px 0 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.bundle__includes li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.bundle__includes li + li {
+  margin-top: 8px;
+}
+.bundle__includes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f50202;
+}
+.bundle__cta {
+  width: 100%;
+  padding: 0 20px;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .bundles {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* Call booking after an inquiry (components/CallBooking.tsx) */
+
+.form-success__next {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.form-success .form-success__step {
+  margin: 0 auto;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f50202;
+}
+.form-success__next h3 {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.form-success .form-success__next p:not(.form-success__step) {
+  margin: 12px auto 0;
+}
+.call-booking {
+  margin: 28px 0 36px;
+  border: 1px solid var(--line-strong);
+  min-height: 620px;
+}
+
 @media (max-width: 720px) {
   .service-list {
     grid-template-columns: 1fr;
@@ -1440,6 +1573,96 @@ textarea {
 }
 .field textarea:focus {
   box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+/* Song: link or upload (components/SongField.tsx) */
+.song-field__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+.song-field__row input {
+  flex: 1;
+  min-width: 0;
+}
+.song-field__or {
+  padding-bottom: 15px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.song-field__upload,
+.song-field__remove {
+  flex: none;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.song-field__upload:hover,
+.song-field__remove:hover {
+  border-color: var(--ink);
+}
+.song-field__upload[disabled] {
+  cursor: progress;
+  opacity: 0.7;
+}
+.song-field__file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 10px 10px 10px 12px;
+  border: 1px solid var(--line-strong);
+}
+.song-field__check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: url("/red-dot.webp") center / cover no-repeat;
+}
+.song-field__check svg {
+  width: 15px;
+  height: 15px;
+}
+.song-field__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+}
+.song-field__bar {
+  height: 3px;
+  margin-top: 10px;
+  background: var(--line);
+}
+.song-field__bar span {
+  display: block;
+  height: 100%;
+  background: #f50202;
+  transition: width 0.2s linear;
+}
+@media (max-width: 600px) {
+  .song-field__row {
+    flex-wrap: wrap;
+  }
+  .song-field__row input {
+    flex-basis: 100%;
+  }
+  .song-field__or {
+    display: none;
+  }
+  .song-field__upload {
+    width: 100%;
+  }
 }
 
 /* Custom dropdown (components/CustomSelect.tsx) */

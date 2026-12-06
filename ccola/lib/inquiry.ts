@@ -3,9 +3,11 @@
  * and the server (/api/inquiry re-validates everything it receives).
  */
 
+import { MARKETING_BUNDLES, MUSIC_VIDEO_BUNDLES, bundleOptions } from "./bundles";
+
 export type InquiryType = "music-video" | "business";
 
-export type FieldKind = "text" | "email" | "tel" | "url" | "textarea" | "select";
+export type FieldKind = "text" | "email" | "tel" | "url" | "textarea" | "select" | "song";
 
 export type FieldDef = {
   name: string;
@@ -26,24 +28,6 @@ export const TIMELINE_OPTIONS = [
   "Within 1 month",
   "1-3 months",
   "3+ months",
-  "Not sure yet",
-] as const;
-
-export const MUSIC_VIDEO_BUDGET_OPTIONS = [
-  "Under $500",
-  "$500-$1,000",
-  "$1,000-$2,500",
-  "$2,500-$5,000",
-  "$5,000+",
-  "Not sure yet",
-] as const;
-
-/** What the client would invest in CCOLA's own work (production + ad management). */
-export const MARKETING_FEE_OPTIONS = [
-  "Under $500 / month",
-  "$500-$1,000 / month",
-  "$1,000-$2,500 / month",
-  "$2,500+ / month",
   "Not sure yet",
 ] as const;
 
@@ -72,6 +56,16 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
         maxLength: 500,
       },
       {
+        name: "song",
+        label: "Your song",
+        kind: "song",
+        required: true,
+        placeholder: "Paste a link: Untitled, Dropbox, Google Drive, SoundCloud…",
+        hint: "Paste a link, or upload an MP3 or WAV (up to 50 MB). Unreleased is fine.",
+        maxLength: 1000,
+        wide: true,
+      },
+      {
         name: "description",
         label: "Project description",
         kind: "textarea",
@@ -89,12 +83,13 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
         maxLength: 60,
       },
       {
-        name: "budget",
-        label: "Budget",
+        name: "bundle",
+        label: "Bundle",
         kind: "select",
         required: true,
-        options: MUSIC_VIDEO_BUDGET_OPTIONS,
-        maxLength: 60,
+        options: bundleOptions(MUSIC_VIDEO_BUNDLES),
+        hint: "Music videos start at $300.",
+        maxLength: 80,
       },
     ],
   },
@@ -130,13 +125,13 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
         maxLength: 160,
       },
       {
-        name: "budget",
-        label: "Monthly budget for our services",
+        name: "bundle",
+        label: "Bundle",
         kind: "select",
         required: true,
-        options: MARKETING_FEE_OPTIONS,
+        options: bundleOptions(MARKETING_BUNDLES),
         hint: "Video production and ad management.",
-        maxLength: 60,
+        maxLength: 80,
       },
       {
         name: "adSpend",
@@ -177,6 +172,7 @@ export function validateField(field: FieldDef, rawValue: unknown): string | null
   if (!value) {
     if (!field.required) return null;
     if (field.kind === "select") return `Please choose your ${field.label.toLowerCase()}.`;
+    if (field.kind === "song") return "Please add your song: paste a link or upload the file.";
     if (field.kind === "textarea" && field.label.endsWith("?")) return "Please tell us a little about this.";
     return `Please enter your ${field.label.toLowerCase()}.`;
   }
