@@ -124,7 +124,7 @@ export default function MarketingPage() {
       </Section>
 
 
-      <Section id="bundles" label="Bundles" title="Pick your bundle." intro={<p>Every ad pairs a short intro (the hook) with a main video, so we can test which hook brings in the most customers. Pick a starting point, or tell us about your business and we’ll help you choose.</p>}>
+      <Section id="bundles" label="Bundles" title="Pick your bundle." intro={<p>Video ads made for your business and run for you on Facebook and Instagram. Pick a starting point, or tell us about your business and we’ll help you choose.</p>}>
         <BundleCards bundles={MARKETING_BUNDLES} startHref="/marketing/start" note={AD_SPEND_NOTE} />
       </Section>
 

@@ -77,9 +77,9 @@ export const MARKETING_BUNDLES: Bundle[] = [
     name: "Starter",
     price: "$600",
     cadence: "one time",
-    summary: "3 ads to find your first winning hook.",
+    summary: "3 ads to get you started.",
     includes: [
-      "1 main video + 3 intros = 3 ads",
+      "3 video ads",
       "Vertical cuts for Reels and Stories",
       "Hooks and ad copy written for you",
       "Facebook & Instagram campaign setup",
@@ -93,9 +93,9 @@ export const MARKETING_BUNDLES: Bundle[] = [
     cadence: "per month",
     summary: "8 fresh ads every month, fully managed.",
     includes: [
-      "2 main videos + 4 intros = 8 ads",
+      "8 video ads every month",
       "Full campaign management + retargeting",
-      "Testing to find your best hook",
+      "Testing to find your best-performing ad",
       "Audience targeting and optimization",
       "Reporting call every two weeks",
       "2 rounds of revisions",
