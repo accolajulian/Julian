@@ -237,7 +237,7 @@ export function InquiryForm({ type, successNote }: { type: InquiryType; successN
             </p>
           ) : null}
         </div>
-        <button type="submit" className="button button--solid" disabled={status.kind === "submitting"}>
+        <button type="submit" className="button button--red" disabled={status.kind === "submitting"}>
           <span>{status.kind === "submitting" ? "Sending…" : "Send inquiry"}</span>
         </button>
       </div>
