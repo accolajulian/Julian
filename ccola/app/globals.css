@@ -730,14 +730,6 @@ textarea {
   mix-blend-mode: multiply;
 }
 
-/* A whole page printed on CCOLA's paper texture (the marketing page). */
-.paper-page {
-  background: #fbf3f3 url("/media/texture.jpg") top left / 720px auto repeat;
-}
-.paper-page .hover-video.on-paper {
-  background: none;
-}
-
 /* Intro: the logo animation, once per visit (see IntroSplash). */
 .intro {
   display: none;
