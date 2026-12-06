@@ -15,7 +15,7 @@ export default function MusicVideoInquiryPage() {
       backLabel="Music Video Production"
       title="Music video inquiry"
       lead="Tell us a little about you and your song. We’ll get back to you by email."
-      successNote="We’ve received your project details and will be in touch by email to talk through your ideas."
+      successNote="We’ve received your project details. We’ll confirm your location, then email you a time to talk through your ideas."
     />
   );
 }

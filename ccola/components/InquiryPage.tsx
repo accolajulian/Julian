@@ -33,7 +33,6 @@ export function InquiryPage({
           <InquiryForm
             type={type}
             successNote={successNote}
-            calLink={process.env.CALCOM_LINK || undefined}
             uploadsEnabled={Boolean(process.env.BLOB_READ_WRITE_TOKEN)}
           />
         </div>

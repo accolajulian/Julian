@@ -3,7 +3,7 @@
  * and the server (/api/inquiry re-validates everything it receives).
  */
 
-import { MARKETING_BUNDLES, MUSIC_VIDEO_BUNDLES, bundleOptions } from "./bundles";
+import { AD_SPEND_NOTE, MARKETING_BUNDLES, MUSIC_VIDEO_BUNDLES, bundleOptions } from "./bundles";
 
 export type InquiryType = "music-video" | "business";
 
@@ -47,6 +47,16 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
       { name: "name", label: "Name", kind: "text", required: true, autoComplete: "name", maxLength: 120 },
       { name: "email", label: "Email address", kind: "email", required: true, autoComplete: "email", maxLength: 200 },
       { name: "artistName", label: "Artist or stage name", kind: "text", required: true, maxLength: 120 },
+      {
+        name: "location",
+        label: "Where are you located?",
+        kind: "text",
+        required: true,
+        autoComplete: "address-level2",
+        placeholder: "City and state, or where you’d like to shoot",
+        hint: "We confirm the location before we schedule anything.",
+        maxLength: 200,
+      },
       {
         name: "links",
         label: "Social media or music links",
@@ -125,12 +135,22 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
         maxLength: 160,
       },
       {
+        name: "location",
+        label: "Where is your business located?",
+        kind: "text",
+        required: true,
+        autoComplete: "street-address",
+        placeholder: "Business address, or city and state",
+        hint: "We confirm the location before we schedule anything.",
+        maxLength: 200,
+      },
+      {
         name: "bundle",
         label: "Bundle",
         kind: "select",
         required: true,
         options: bundleOptions(MARKETING_BUNDLES),
-        hint: "Video production and ad management.",
+        hint: AD_SPEND_NOTE,
         maxLength: 80,
       },
       {

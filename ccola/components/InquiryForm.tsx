@@ -2,17 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { CallBooking } from "@/components/CallBooking";
 import { CustomSelect } from "@/components/CustomSelect";
 import { SongField } from "@/components/SongField";
 import { MARKETING_BUNDLES, MUSIC_VIDEO_BUNDLES, bundleLabel } from "@/lib/bundles";
 import { inquiryForms, validateField, validateInquiry, type FieldDef, type InquiryType } from "@/lib/inquiry";
 
-type Status =
-  | { kind: "idle" }
-  | { kind: "submitting" }
-  | { kind: "success" }
-  | { kind: "error"; message: string };
+type Status = { kind: "idle" } | { kind: "submitting" } | { kind: "success" } | { kind: "error"; message: string };
 
 const SERVER_MESSAGES: Record<string, string> = {
   not_configured:
@@ -24,13 +19,10 @@ const SERVER_MESSAGES: Record<string, string> = {
 export function InquiryForm({
   type,
   successNote,
-  calLink,
   uploadsEnabled = false,
 }: {
   type: InquiryType;
   successNote: string;
-  /** Cal.com link (e.g. "ccola/intro-call"). When set, the visitor books the call right after sending. */
-  calLink?: string;
   /** Show the "Upload file" option on the song field (needs a Vercel Blob store). */
   uploadsEnabled?: boolean;
 }) {
@@ -112,7 +104,10 @@ export function InquiryForm({
       const res = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type, data: { ...values, company_url: honeypot } }),
+        body: JSON.stringify({
+          type,
+          data: { ...values, company_url: honeypot },
+        }),
       });
       const json = (await res.json().catch(() => ({}))) as {
         ok?: boolean;
@@ -141,7 +136,6 @@ export function InquiryForm({
   }
 
   if (status.kind === "success") {
-    const notes = values.bundle ? `Bundle: ${values.bundle}` : "";
     return (
       <div className="form-success" role="status" aria-live="polite">
         <h2 ref={successRef} tabIndex={-1}>
@@ -149,21 +143,16 @@ export function InquiryForm({
         </h2>
         <span className="form-success__check" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none">
-            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M5 12.5l4.5 4.5L19 7.5"
+              stroke="#fff"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </span>
-        {calLink ? (
-          <>
-            <div className="form-success__next">
-              <p className="form-success__step">Next step</p>
-              <h3>Pick a time for a quick call.</h3>
-              <p>Only the times we’re free are shown. Choose one that works for you and it’s booked: no back and forth.</p>
-            </div>
-            <CallBooking calLink={calLink} name={values.name ?? ""} email={values.email ?? ""} notes={notes} />
-          </>
-        ) : (
-          <p>{successNote}</p>
-        )}
+        <p>{successNote}</p>
         <Link href="/" className="text-link">
           Back to home
         </Link>
@@ -199,9 +188,7 @@ export function InquiryForm({
           } as const;
 
           const hint =
-            field.kind === "song" && !uploadsEnabled
-              ? "Paste a link to the track. Unreleased is fine."
-              : field.hint;
+            field.kind === "song" && !uploadsEnabled ? "Paste a link to the track. Unreleased is fine." : field.hint;
 
           return (
             <div key={field.name} className={`field${field.wide ? " field--wide" : ""}${error ? " has-error" : ""}`}>
