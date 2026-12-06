@@ -90,7 +90,7 @@ export default function HomePage() {
               src="/media/eye.mp4"
               poster="/media/eye.webp"
               label="An eye opening, zooming into a red pupil"
-              className="home-about__media fade-edges"
+              className="home-about__media fade-round"
             />
           </div>
         </div>

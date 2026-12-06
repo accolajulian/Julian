@@ -730,6 +730,14 @@ textarea {
   mix-blend-mode: multiply;
 }
 
+/* Round fade: full-frame colour (e.g. the eye clip's red close-up) reads as a soft circle,
+   like CCOLA's red ball, instead of a square. */
+.fade-round {
+  background: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+}
+
 /* Intro: the logo animation, once per visit (see IntroSplash). */
 .intro {
   display: none;
