@@ -2,6 +2,7 @@ import { RedDot } from "@/components/RedDot";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { HoverVideo } from "@/components/HoverVideo";
+import { INTRO_SCRIPT, IntroSplash } from "@/components/IntroSplash";
 import { SocialIcons } from "@/components/SocialIcons";
 import { siteConfig } from "@/site.config";
 
@@ -27,6 +28,8 @@ const SERVICES = [
 export default function HomePage() {
   return (
     <>
+      <IntroSplash />
+      <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
       <h1 className="visually-hidden">{siteConfig.name}</h1>
 
       <div className="container home-main">
@@ -54,7 +57,7 @@ export default function HomePage() {
                     src={`/media/${s.media}.mp4`}
                     poster={`/media/${s.media}.webp`}
                     label={s.label}
-                    className="service-link__media"
+                    className="service-link__media fade-edges"
                     scope="parent"
                   />
                   <span className="service-link__text">
@@ -83,6 +86,12 @@ export default function HomePage() {
               different into video ads and run them on Facebook and Instagram. For artists, we turn
               your song into a music video. Same craft, two kinds of story.
             </p>
+            <HoverVideo
+              src="/media/storyboard.mp4"
+              poster="/media/storyboard.webp"
+              label="A CCOLA storyboard, shot by shot"
+              className="home-about__media fade-edges"
+            />
           </div>
         </div>
       </section>
