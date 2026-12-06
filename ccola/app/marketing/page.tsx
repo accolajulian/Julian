@@ -67,7 +67,7 @@ const PROCESS = [
 export default function MarketingPage() {
   const price = siteConfig.startingPrices.marketing;
   return (
-    <>
+    <div className="paper-page">
       <PageIntro
         media={<HoverVideo autoplay src="/media/marketing.mp4" poster="/media/marketing.webp" label="Behind the scenes of a CCOLA shoot" className="fade-edges on-paper" />}
         note={price ? `Marketing packages typically start at ${price}, plus your ad budget paid directly to Meta.` : undefined}
@@ -133,6 +133,6 @@ export default function MarketingPage() {
         href="/marketing/start"
         label="Grow Your Business"
       />
-    </>
+    </div>
   );
 }
