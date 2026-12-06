@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CustomSelect } from "@/components/CustomSelect";
 import { SongField } from "@/components/SongField";
-import { MARKETING_BUNDLES, MUSIC_VIDEO_BUNDLES, bundleLabel } from "@/lib/bundles";
 import { inquiryForms, validateField, validateInquiry, type FieldDef, type InquiryType } from "@/lib/inquiry";
 
 type Status = { kind: "idle" } | { kind: "submitting" } | { kind: "success" } | { kind: "error"; message: string };
@@ -35,16 +34,6 @@ export function InquiryForm({
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const successRef = useRef<HTMLHeadingElement>(null);
-
-  // Arriving from a bundle card ("Choose Signature") preselects that bundle.
-  useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("bundle");
-    if (!id) return;
-    const field = fields.find((f) => f.name === "bundle");
-    const bundle = [...MUSIC_VIDEO_BUNDLES, ...MARKETING_BUNDLES].find((b) => b.id === id);
-    if (!field || !bundle || !field.options?.includes(bundleLabel(bundle))) return;
-    setValues((v) => (v.bundle ? v : { ...v, bundle: bundleLabel(bundle) }));
-  }, [fields]);
 
   // Bring the confirmation into view and move focus to it for screen readers.
   useEffect(() => {

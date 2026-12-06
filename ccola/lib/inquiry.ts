@@ -3,7 +3,6 @@
  * and the server (/api/inquiry re-validates everything it receives).
  */
 
-import { AD_SPEND_NOTE, MARKETING_BUNDLES, MUSIC_VIDEO_BUNDLES, bundleOptions } from "./bundles";
 
 export type InquiryType = "music-video" | "business";
 
@@ -92,15 +91,6 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
         options: TIMELINE_OPTIONS,
         maxLength: 60,
       },
-      {
-        name: "bundle",
-        label: "Bundle",
-        kind: "select",
-        required: true,
-        options: bundleOptions(MUSIC_VIDEO_BUNDLES),
-        hint: "Music videos start at $300.",
-        maxLength: 80,
-      },
     ],
   },
   business: {
@@ -143,15 +133,6 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
         placeholder: "Business address, or city and state",
         hint: "We confirm the location before we schedule anything.",
         maxLength: 200,
-      },
-      {
-        name: "bundle",
-        label: "Bundle",
-        kind: "select",
-        required: true,
-        options: bundleOptions(MARKETING_BUNDLES),
-        hint: AD_SPEND_NOTE,
-        maxLength: 80,
       },
       {
         name: "adSpend",

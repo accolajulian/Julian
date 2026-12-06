@@ -1,6 +1,6 @@
 /**
- * CCOLA bundles, shown on the service pages and chosen in the inquiry forms.
- * Edit names, prices and what's included here; the site and forms update together.
+ * CCOLA bundles, shown on the service pages. Which one fits is settled on the call.
+ * Edit names, prices and what's included here.
  * Music videos start at $300: there is no bundle below that.
  */
 
@@ -120,14 +120,3 @@ export const MARKETING_BUNDLES: Bundle[] = [
 /** Shown under the marketing bundles and in the form. */
 export const AD_SPEND_NOTE =
   "Prices are for CCOLA’s work only. Ad spend is separate and paid directly to Meta.";
-
-export const NOT_SURE_BUNDLE = "Not sure yet, help me choose";
-
-/** The label used in the form dropdown and in the inquiry email. */
-export function bundleLabel(b: Bundle): string {
-  return `${b.name} · ${b.price}${b.cadence === "per month" ? " / month" : ""}`;
-}
-
-export function bundleOptions(bundles: Bundle[]): string[] {
-  return [...bundles.map(bundleLabel), NOT_SURE_BUNDLE];
-}

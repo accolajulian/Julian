@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Bundle } from "@/lib/bundles";
 import { ArrowIcon } from "./ArrowIcon";
 
-/** The bundle cards on a service page. "Choose X" opens the form with X already picked. */
+/** The bundle cards on a service page. The details are settled on the call, not in the form. */
 export function BundleCards({
   bundles,
   startHref,
@@ -31,10 +31,10 @@ export function BundleCards({
               ))}
             </ul>
             <Link
-              href={`${startHref}?bundle=${b.id}`}
+              href={startHref}
               className={`button ${b.featured ? "button--red" : "button--outline"} bundle__cta`}
             >
-              <span>Choose {b.name}</span>
+              <span>Start a Project</span>
               <ArrowIcon className="button__icon" />
             </Link>
           </li>
