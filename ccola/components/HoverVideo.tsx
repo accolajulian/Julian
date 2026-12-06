@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
  * - Computers (mouse): still until the mouse is over it, then plays; pauses when it leaves.
  * - Phones and tablets (touch): loops on its own while it is on screen, pauses off screen.
  * - still: never plays; shows the first frame as an image.
+ * - autoplay: loops on its own while on screen, on every device.
  *
  * `scope` widens the hover area: "parent" uses the nearest element marked
  * data-play-scope (e.g. a whole service box), otherwise just the clip.
@@ -18,6 +19,7 @@ export function HoverVideo({
   className,
   scope = "self",
   still = false,
+  autoplay = false,
 }: {
   src: string;
   poster: string;
@@ -25,6 +27,7 @@ export function HoverVideo({
   className?: string;
   scope?: "self" | "parent";
   still?: boolean;
+  autoplay?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
 
@@ -36,8 +39,8 @@ export function HoverVideo({
     };
     const pause = () => video.pause();
 
-    // Touch screens: play while visible.
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    // Touch screens (or autoplay): play while visible.
+    if (autoplay || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
       const io = new IntersectionObserver(
         ([entry]) => (entry.isIntersecting ? play() : pause()),
         { threshold: 0.25 },
@@ -55,7 +58,7 @@ export function HoverVideo({
       area.removeEventListener("pointerenter", play);
       area.removeEventListener("pointerleave", pause);
     };
-  }, [scope, still]);
+  }, [scope, still, autoplay]);
 
   if (still) {
     return (
