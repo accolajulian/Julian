@@ -87,9 +87,9 @@ export default function HomePage() {
               your song into a music video. Same craft, two kinds of story.
             </p>
             <HoverVideo
-              src="/media/storyboard.mp4"
-              poster="/media/storyboard.webp"
-              label="A CCOLA storyboard, shot by shot"
+              src="/media/eye.mp4"
+              poster="/media/eye.webp"
+              label="An eye opening, zooming into a red pupil"
               className="home-about__media fade-edges"
             />
           </div>
