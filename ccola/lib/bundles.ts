@@ -1,13 +1,14 @@
 /**
- * CCOLA bundles, shown on the service pages. Which one fits is settled on the call.
+ * CCOLA bundles. Not shown on the public pages: they live on the unlisted /bundles
+ * page, which is shared on the call.
  * Edit names, prices and what's included here.
- * Music videos start at $300: there is no bundle below that.
+ * Music videos start at $500: there is no bundle below that.
  */
 
 export type Bundle = {
   id: string;
   name: string;
-  /** Shown on the card and in the form, e.g. "$300" or "from $1,500". */
+  /** Shown on the card and in the form, e.g. "$500" or "from $1,500". */
   price: string;
   /** e.g. "per video", "one time", "per month". */
   cadence: string;
@@ -21,7 +22,7 @@ export const MUSIC_VIDEO_BUNDLES: Bundle[] = [
   {
     id: "starter",
     name: "Starter",
-    price: "$300",
+    price: "$500",
     cadence: "per video",
     summary: "A clean, simple performance video.",
     includes: [
@@ -36,7 +37,7 @@ export const MUSIC_VIDEO_BUNDLES: Bundle[] = [
   {
     id: "signature",
     name: "Signature",
-    price: "$750",
+    price: "$900",
     cadence: "per video",
     summary: "A concept, a story, and the look to match.",
     includes: [

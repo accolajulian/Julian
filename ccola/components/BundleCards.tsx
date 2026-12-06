@@ -9,7 +9,8 @@ export function BundleCards({
   note,
 }: {
   bundles: Bundle[];
-  startHref: string;
+  /** Adds a "Start a Project" button to each card. */
+  startHref?: string;
   /** A line under the cards, e.g. that ad spend is separate. */
   note?: string;
 }) {
@@ -30,13 +31,12 @@ export function BundleCards({
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <Link
-              href={startHref}
-              className={`button ${b.featured ? "button--red" : "button--outline"} bundle__cta`}
-            >
-              <span>Start a Project</span>
-              <ArrowIcon className="button__icon" />
-            </Link>
+            {startHref ? (
+              <Link href={startHref} className={`button ${b.featured ? "button--red" : "button--outline"} bundle__cta`}>
+                <span>Start a Project</span>
+                <ArrowIcon className="button__icon" />
+              </Link>
+            ) : null}
           </li>
         ))}
       </ul>

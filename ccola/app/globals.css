@@ -1121,7 +1121,7 @@ textarea {
 }
 .bundle__includes {
   flex: 1;
-  margin: 22px 0 26px;
+  margin: 22px 0 0;
   padding-top: 18px;
   border-top: 1px solid var(--line);
 }
@@ -1147,6 +1147,7 @@ textarea {
 }
 .bundle__cta {
   width: 100%;
+  margin-top: 26px;
   padding: 0 20px;
   justify-content: space-between;
   white-space: nowrap;
