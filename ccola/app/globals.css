@@ -754,6 +754,9 @@ textarea {
 .page-intro__media .hover-video {
   aspect-ratio: 4 / 3;
 }
+.page-intro__media .hover-video.wide {
+  aspect-ratio: 16 / 9;
+}
 @media (min-width: 901px) {
   .page-intro__grid {
     display: grid;
