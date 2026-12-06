@@ -425,6 +425,49 @@ textarea {
 .button--solid:hover {
   background: #262626;
 }
+/* CCOLA's red ball, as a button: the same flat bright red, with soft white
+   glare running along the rim — strongest top-left, faint along the bottom. */
+.button--red {
+  position: relative;
+  border-color: #f50202;
+  color: #fff;
+  background: #f50202;
+  box-shadow:
+    inset 4px 0 6px -4px rgba(255, 255, 255, 0.55),
+    inset 0 -4px 6px -4px rgba(255, 255, 255, 0.45);
+  transition: filter 0.3s var(--ease);
+}
+.button--red::before,
+.button--red::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  filter: blur(1.5px);
+}
+/* Main glare: a bright streak hugging the top edge, fading out to the right. */
+.button--red::before {
+  top: 2px;
+  left: 3px;
+  right: 18%;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55) 45%, rgba(255, 255, 255, 0));
+}
+/* Softer reflected light along the bottom-right. */
+.button--red::after {
+  bottom: 2px;
+  right: 3px;
+  left: 45%;
+  height: 4px;
+  border-radius: 50%;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
+}
+.button--red > * {
+  position: relative;
+}
+.button--red:hover {
+  filter: brightness(1.08);
+}
 .button--outline {
   background: transparent;
   color: var(--ink);
