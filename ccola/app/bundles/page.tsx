@@ -19,8 +19,8 @@ export default function BundlesPage() {
       <Section
         id="music-video-bundles"
         label="Music videos"
-        title="Music video bundles."
-        intro={<p>Every video is built around your song. Music videos start at $500.</p>}
+        title="Music videos."
+        intro={<p>Every video is built around your song.</p>}
       >
         <BundleCards bundles={MUSIC_VIDEO_BUNDLES} />
       </Section>

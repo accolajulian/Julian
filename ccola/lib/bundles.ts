@@ -2,7 +2,7 @@
  * CCOLA bundles. Not shown on the public pages: they live on the unlisted /bundles
  * page, which is shared on the call.
  * Edit names, prices and what's included here.
- * Music videos start at $500: there is no bundle below that.
+ * Music videos are one package at $500 for now.
  */
 
 export type Bundle = {
@@ -20,49 +20,19 @@ export type Bundle = {
 
 export const MUSIC_VIDEO_BUNDLES: Bundle[] = [
   {
-    id: "starter",
-    name: "Starter",
+    id: "music-video",
+    name: "Music Video",
     price: "$500",
     cadence: "per video",
-    summary: "A clean, simple performance video.",
+    summary: "A clean, cinematic video built around your song.",
     includes: [
+      "Concept planned together on our call",
       "Up to 3 hours of filming",
       "1 location",
       "Performance-focused edit",
       "Color grade",
       "1 round of revisions",
       "Delivered widescreen + 1 vertical cut",
-    ],
-  },
-  {
-    id: "signature",
-    name: "Signature",
-    price: "$900",
-    cadence: "per video",
-    summary: "A concept, a story, and the look to match.",
-    includes: [
-      "Concept and storyboard",
-      "Up to 6 hours, up to 2 locations",
-      "Story + performance edit",
-      "Color grade",
-      "2 rounds of revisions",
-      "3 vertical teasers for TikTok and Reels",
-    ],
-    featured: true,
-  },
-  {
-    id: "premiere",
-    name: "Premiere",
-    price: "from $1,500",
-    cadence: "per video",
-    summary: "A full production for a release that matters.",
-    includes: [
-      "Full treatment and shot list",
-      "Full shoot day, multiple locations",
-      "Lighting and art direction as needed",
-      "Cinematic edit, color and effects",
-      "2 rounds of revisions",
-      "5 vertical teasers + a behind-the-scenes clip",
     ],
   },
 ];

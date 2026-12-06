@@ -16,7 +16,7 @@ export function BundleCards({
 }) {
   return (
     <>
-      <ul className={`bundles${bundles.length === 2 ? " bundles--two" : ""}`}>
+      <ul className={`bundles${bundles.length === 2 ? " bundles--two" : bundles.length === 1 ? " bundles--one" : ""}`}>
         {bundles.map((b) => (
           <li key={b.id} className={`bundle${b.featured ? " bundle--featured" : ""}`}>
             {b.featured ? <p className="bundle__tag">Most popular</p> : null}
