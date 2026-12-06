@@ -45,7 +45,7 @@ export default function MusicVideosPage() {
         title="Every song has a story."
         lead="For recording artists and musicians. CCOLA finds the story in your song and tells it on screen, from the first idea to the final cut. Concept, filming and edit, all handled by one team."
       >
-        <ButtonLink href="/music-videos/start">Start a Project</ButtonLink>
+        <ButtonLink href="/music-videos/start" variant="red">Start a Project</ButtonLink>
       </PageIntro>
 
       <Section id="services" label="What we do" title="From concept to final cut.">
@@ -68,6 +68,7 @@ export default function MusicVideosPage() {
         text="Tell us about the track and what you have in mind. We’ll get back to you to talk through ideas and next steps."
         href="/music-videos/start"
         label="Start a Project"
+        variant="red"
       />
     </>
   );
