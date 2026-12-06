@@ -32,7 +32,7 @@ export function IntroSplash() {
     };
     if (video.ended) finish();
     video.addEventListener("ended", finish);
-    const timer = window.setTimeout(finish, 4500);
+    const timer = window.setTimeout(finish, 5500);
     const events = ["pointerdown", "keydown", "wheel", "touchmove"] as const;
     events.forEach((e) => window.addEventListener(e, finish, { passive: true }));
     return () => {
