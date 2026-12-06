@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: siteConfig.name,
     description: siteConfig.description,
-    images: [{ url: "/ccola-logo.png", width: siteConfig.logo.width, height: siteConfig.logo.height, alt: "CCOLA logo" }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "CCOLA Studio: a red eye with a glowing red pupil" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
-    images: ["/ccola-logo.png"],
+    images: ["/og-image.jpg"],
   },
 };
 
