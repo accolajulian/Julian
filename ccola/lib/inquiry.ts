@@ -20,7 +20,55 @@ export type FieldDef = {
   maxLength: number;
   /** Spans the full row on wider screens. */
   wide?: boolean;
+  /** Only shown (and only required) when another field has this value. */
+  showIf?: { field: string; equals: string };
+  /** Choosing this value stops the inquiry, with this message instead of the send button. */
+  stopIf?: { equals: string; message: string };
 };
+
+/** CCOLA shoots in Wisconsin and the Chicago area; anywhere else needs travel covered. */
+export const AREA_OPTIONS = ["Wisconsin", "Chicago area", "Somewhere else"] as const;
+export const OUTSIDE_AREA = "Somewhere else";
+export const TRAVEL_OPTIONS = ["Yes, I can cover travel", "No"] as const;
+
+function locationFields(label: string, placeholder: string, autoComplete: string): FieldDef[] {
+  return [
+    {
+      name: "area",
+      label: "Where are you located?",
+      kind: "select",
+      required: true,
+      options: AREA_OPTIONS,
+      hint: "We’re based in Wisconsin and Chicago.",
+      maxLength: 40,
+    },
+    {
+      name: "location",
+      label,
+      kind: "text",
+      required: true,
+      autoComplete,
+      placeholder,
+      maxLength: 200,
+    },
+    {
+      name: "travel",
+      label: "Would you cover travel for us to come to you?",
+      kind: "select",
+      required: true,
+      options: TRAVEL_OPTIONS,
+      hint: "Outside Wisconsin and Chicago, flights and lodging are added to the project cost.",
+      maxLength: 40,
+      wide: true,
+      showIf: { field: "area", equals: OUTSIDE_AREA },
+      stopIf: {
+        equals: "No",
+        message:
+          "Sorry, due to your location we’re not able to take on this project. If you’re ever in Wisconsin or Chicago, or able to cover travel, we’d love to hear from you.",
+      },
+    },
+  ];
+}
 
 export const TIMELINE_OPTIONS = [
   "As soon as possible",
@@ -46,16 +94,7 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
       { name: "name", label: "Name", kind: "text", required: true, autoComplete: "name", maxLength: 120 },
       { name: "email", label: "Email address", kind: "email", required: true, autoComplete: "email", maxLength: 200 },
       { name: "artistName", label: "Artist or stage name", kind: "text", required: true, maxLength: 120 },
-      {
-        name: "location",
-        label: "Where are you located?",
-        kind: "text",
-        required: true,
-        autoComplete: "address-level2",
-        placeholder: "City and state, or where you’d like to shoot",
-        hint: "We confirm the location before we schedule anything.",
-        maxLength: 200,
-      },
+      ...locationFields("City and state", "e.g. Milwaukee, WI", "address-level2"),
       {
         name: "links",
         label: "Social media or music links",
@@ -124,16 +163,7 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
         placeholder: "e.g. restaurant, salon, real estate, e-commerce",
         maxLength: 160,
       },
-      {
-        name: "location",
-        label: "Where is your business located?",
-        kind: "text",
-        required: true,
-        autoComplete: "street-address",
-        placeholder: "Business address, or city and state",
-        hint: "We confirm the location before we schedule anything.",
-        maxLength: 200,
-      },
+      ...locationFields("Business address or city", "e.g. 123 Main St, Madison, WI", "street-address"),
       {
         name: "adSpend",
         label: "Monthly ad budget",
@@ -192,6 +222,23 @@ export function validateField(field: FieldDef, rawValue: unknown): string | null
   return null;
 }
 
+/** Whether a field is shown, given the other answers. Hidden fields are skipped and left blank. */
+export function isFieldShown(field: FieldDef, values: Record<string, unknown>): boolean {
+  if (!field.showIf) return true;
+  const v = values[field.showIf.field];
+  return typeof v === "string" && v.trim() === field.showIf.equals;
+}
+
+/** The stop message, if an answer means the inquiry can't go ahead. */
+export function stopMessage(type: InquiryType, values: Record<string, unknown>): string | null {
+  for (const field of inquiryForms[type].fields) {
+    if (!field.stopIf || !isFieldShown(field, values)) continue;
+    const v = values[field.name];
+    if (typeof v === "string" && v.trim() === field.stopIf.equals) return field.stopIf.message;
+  }
+  return null;
+}
+
 export function validateInquiry(
   type: InquiryType,
   data: Record<string, unknown>,
@@ -199,10 +246,19 @@ export function validateInquiry(
   const values: Record<string, string> = {};
   const errors: Record<string, string> = {};
   for (const field of inquiryForms[type].fields) {
+    if (!isFieldShown(field, data)) {
+      values[field.name] = "";
+      continue;
+    }
     const error = validateField(field, data[field.name]);
     if (error) errors[field.name] = error;
     const v = data[field.name];
     values[field.name] = typeof v === "string" ? v.trim() : "";
+  }
+  const stop = stopMessage(type, data);
+  if (stop) {
+    const field = inquiryForms[type].fields.find((f) => f.stopIf && isFieldShown(f, data));
+    if (field) errors[field.name] = stop;
   }
   return { values, errors };
 }

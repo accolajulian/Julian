@@ -4,7 +4,15 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CustomSelect } from "@/components/CustomSelect";
 import { SongField } from "@/components/SongField";
-import { inquiryForms, validateField, validateInquiry, type FieldDef, type InquiryType } from "@/lib/inquiry";
+import {
+  inquiryForms,
+  isFieldShown,
+  stopMessage,
+  validateField,
+  validateInquiry,
+  type FieldDef,
+  type InquiryType,
+} from "@/lib/inquiry";
 
 type Status = { kind: "idle" } | { kind: "submitting" } | { kind: "success" } | { kind: "error"; message: string };
 
@@ -69,13 +77,13 @@ export function InquiryForm({
   }
 
   function focusFirstError(errs: Record<string, string>) {
-    const first = fields.find((f) => errs[f.name]);
+    const first = fields.find((f) => errs[f.name] && isFieldShown(f, values));
     if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first.name}"]`)?.focus();
   }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status.kind === "submitting") return;
+    if (status.kind === "submitting" || stopMessage(type, values)) return;
 
     const { errors: clientErrors } = validateInquiry(type, values);
     setErrors(clientErrors);
@@ -149,7 +157,14 @@ export function InquiryForm({
     );
   }
 
-  const errorCount = Object.keys(errors).length;
+  const stop = stopMessage(type, values);
+  const visibleErrors = Object.fromEntries(
+    Object.entries(errors).filter(([name]) => {
+      const f = fields.find((x) => x.name === name);
+      return f ? isFieldShown(f, values) : true;
+    }),
+  );
+  const errorCount = Object.keys(visibleErrors).length;
 
   return (
     <form ref={formRef} className="inquiry-form" noValidate onSubmit={onSubmit}>
@@ -160,6 +175,7 @@ export function InquiryForm({
 
       <div className="inquiry-form__grid">
         {fields.map((field) => {
+          if (!isFieldShown(field, values)) return null;
           const id = `${type}-${field.name}`;
           const error = errors[field.name];
           const describedBy = [field.hint ? `${id}-hint` : null, error ? `${id}-error` : null]
@@ -255,21 +271,27 @@ export function InquiryForm({
         </div>
       </div>
 
-      <div className="inquiry-form__footer">
-        <div aria-live="assertive" className="inquiry-form__status">
-          {status.kind === "error" ? (
-            <p className="form-alert" role="alert">
-              {status.message}
-              {errorCount > 0 && status.message === SERVER_MESSAGES.validation
-                ? ` (${errorCount} ${errorCount === 1 ? "field needs" : "fields need"} attention.)`
-                : ""}
-            </p>
-          ) : null}
+      {stop ? (
+        <div className="form-stop" role="status" aria-live="polite">
+          <p>{stop}</p>
         </div>
-        <button type="submit" className="button button--red" disabled={status.kind === "submitting"}>
-          <span>{status.kind === "submitting" ? "Sending…" : "Send inquiry"}</span>
-        </button>
-      </div>
+      ) : (
+        <div className="inquiry-form__footer">
+          <div aria-live="assertive" className="inquiry-form__status">
+            {status.kind === "error" ? (
+              <p className="form-alert" role="alert">
+                {status.message}
+                {errorCount > 0 && status.message === SERVER_MESSAGES.validation
+                  ? ` (${errorCount} ${errorCount === 1 ? "field needs" : "fields need"} attention.)`
+                  : ""}
+              </p>
+            ) : null}
+          </div>
+          <button type="submit" className="button button--red" disabled={status.kind === "submitting"}>
+            <span>{status.kind === "submitting" ? "Sending…" : "Send inquiry"}</span>
+          </button>
+        </div>
+      )}
     </form>
   );
 }

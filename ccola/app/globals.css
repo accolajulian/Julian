@@ -1809,6 +1809,20 @@ textarea {
   }
 }
 
+.form-stop {
+  margin-top: 40px;
+  padding: 22px 24px;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid #f50202;
+  background: var(--bg-soft);
+  animation: reveal 0.5s var(--ease) both;
+}
+.form-stop p {
+  max-width: 40rem;
+  font-size: 17px;
+  color: var(--ink);
+}
+
 .form-success {
   padding: 24px 0 48px;
   animation: reveal 0.7s var(--ease) both;

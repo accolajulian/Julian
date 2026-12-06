@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { inquiryForms, isInquiryType, validateInquiry, type InquiryType } from "@/lib/inquiry";
+import { inquiryForms, isFieldShown, isInquiryType, validateInquiry, type InquiryType } from "@/lib/inquiry";
 
 /**
  * Inquiry submission endpoint.
@@ -29,7 +29,8 @@ function escapeHtml(s: string): string {
 
 async function sendWithResend(type: InquiryType, values: Record<string, string>): Promise<void> {
   const form = inquiryForms[type];
-  const rows = form.fields
+  const shown = form.fields.filter((f) => isFieldShown(f, values));
+  const rows = shown
     .map((f) => {
       const v = values[f.name] || "(blank)";
       return `<tr><td style="padding:8px 16px 8px 0;vertical-align:top;color:#666;white-space:nowrap">${escapeHtml(
@@ -37,7 +38,7 @@ async function sendWithResend(type: InquiryType, values: Record<string, string>)
       )}</td><td style="padding:8px 0;white-space:pre-wrap">${escapeHtml(v)}</td></tr>`;
     })
     .join("");
-  const text = form.fields.map((f) => `${f.label}: ${values[f.name] || "(blank)"}`).join("\n\n");
+  const text = shown.map((f) => `${f.label}: ${values[f.name] || "(blank)"}`).join("\n\n");
   const who = type === "business" ? values.businessName : values.artistName;
 
   const res = await fetch("https://api.resend.com/emails", {
