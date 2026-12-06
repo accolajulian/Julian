@@ -722,6 +722,14 @@ textarea {
   mask-composite: intersect;
 }
 
+/* A clip printed onto CCOLA's paper texture: white in the clip takes on the paper. */
+.hover-video.on-paper {
+  background: #fbf3f3 url("/media/texture.jpg") center / cover;
+}
+.on-paper video {
+  mix-blend-mode: multiply;
+}
+
 /* Intro: the logo animation, once per visit (see IntroSplash). */
 .intro {
   display: none;
