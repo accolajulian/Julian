@@ -69,7 +69,7 @@ export default function MarketingPage() {
   return (
     <>
       <PageIntro
-        media={<HoverVideo still src="/media/texture.jpg" poster="/media/texture.jpg" label="" className="fade-edges" />}
+        media={<HoverVideo autoplay src="/media/meta.mp4" poster="/media/meta.webp" label="Facebook and its apps turning into the Meta logo" className="fade-edges" />}
         note={price ? `Marketing packages typically start at ${price}, plus your ad budget paid directly to Meta.` : undefined}
         eyebrow="01 / Marketing & Advertising"
         title="Your story, in ads people watch."
