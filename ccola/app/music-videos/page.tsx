@@ -3,9 +3,7 @@ import { HoverVideo } from "@/components/HoverVideo";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CallToAction } from "@/components/CallToAction";
 import { PageIntro } from "@/components/PageIntro";
-import { Portfolio } from "@/components/Portfolio";
 import { Section } from "@/components/Section";
-import { musicVideoPortfolio } from "@/content/portfolio";
 import { siteConfig } from "@/site.config";
 
 export const metadata: Metadata = {
@@ -59,9 +57,6 @@ export default function MusicVideosPage() {
         </ul>
       </Section>
 
-      <Section id="work" label="Portfolio" title="Stories we’ve told.">
-        <Portfolio items={musicVideoPortfolio} emptyText="Our music video portfolio is being prepared and will be shared here soon." />
-      </Section>
 
       <CallToAction
         title="Have a song that needs a video?"

@@ -3,9 +3,7 @@ import { HoverVideo } from "@/components/HoverVideo";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CallToAction } from "@/components/CallToAction";
 import { PageIntro } from "@/components/PageIntro";
-import { Portfolio } from "@/components/Portfolio";
 import { Section } from "@/components/Section";
-import { marketingPortfolio } from "@/content/portfolio";
 import { siteConfig } from "@/site.config";
 
 export const metadata: Metadata = {
@@ -123,9 +121,6 @@ export default function MarketingPage() {
         </ol>
       </Section>
 
-      <Section id="work" label="Portfolio" title="Stories we’ve told.">
-        <Portfolio items={marketingPortfolio} emptyText="Marketing case studies will be shared here soon." />
-      </Section>
 
       <CallToAction
         title="Ready to grow your business?"
