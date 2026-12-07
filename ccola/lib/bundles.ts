@@ -12,16 +12,52 @@ export type Bundle = {
   price: string;
   /** e.g. "per video", "one time", "per month". */
   cadence: string;
+  /** A line under the price, e.g. "+ $300 one-time setup". */
+  priceNote?: string;
   summary: string;
   includes: string[];
   /** Gets the red outline and a "Most popular" tag. */
   featured?: boolean;
+  /** A step-by-step "how it works" page for this offer; makes the card clickable. */
+  processHref?: string;
 };
+
+export type ProcessStep = { icon: string; title: string; text: string };
+
+/** How a music video goes, from the first call to delivery. Shown on /bundles/music-video. */
+export const MUSIC_VIDEO_PROCESS: ProcessStep[] = [
+  {
+    icon: "/media/steps/call.webp",
+    title: "The call",
+    text: "We talk through your song, your vision and any ideas you already have. I’ll ask questions and pitch a few directions.",
+  },
+  {
+    icon: "/media/steps/concept.webp",
+    title: "The concept",
+    text: "After the call I build out the idea: the story, the look and a shot list. I send it over so you can weigh in.",
+  },
+  {
+    icon: "/media/steps/book.webp",
+    title: "Lock in your date",
+    text: "You sign the agreement and pay the 50% deposit 24 hours before the shoot to secure your date.",
+  },
+  {
+    icon: "/media/steps/shoot.webp",
+    title: "Shoot day",
+    text: "Up to 5 hours filming the shots we planned together. Once the plan is done, we wrap.",
+  },
+  {
+    icon: "/media/steps/deliver.webp",
+    title: "Edit & delivery",
+    text: "I edit and color the video and you get a round of revisions. Pay the balance and receive the final video plus 3 vertical reels.",
+  },
+];
 
 export const MUSIC_VIDEO_BUNDLES: Bundle[] = [
   {
     id: "music-video",
     name: "Music Video",
+    processHref: "/bundles/music-video",
     price: "$500",
     cadence: "per video",
     summary: "A clean, cinematic video built around your song.",
@@ -42,15 +78,49 @@ export const MUSIC_VIDEO_BUNDLES: Bundle[] = [
  * main video, so 3 intros × 3 main videos = 9 ads to test. Prices are CCOLA's fee
  * only: ad spend is paid separately, straight to Meta.
  */
+/** How marketing goes, from the first call to ads running. Shown on /bundles/marketing. */
+export const MARKETING_PROCESS: ProcessStep[] = [
+  {
+    icon: "/media/steps/call.webp",
+    title: "The call",
+    text: "We talk through your business, your customers and what you want more of. I’ll ask questions and pitch a few ad ideas.",
+  },
+  {
+    icon: "/media/steps/strategy.webp",
+    title: "The game plan",
+    text: "After the call I plan the ads: the hooks, the scripts and who we’re aiming them at. I send it over so you can weigh in.",
+  },
+  {
+    icon: "/media/steps/book.webp",
+    title: "Lock it in",
+    text: "You sign the agreement, then pay the one-time setup fee and the first month’s 50% deposit before we start. Every month after is split the same way.",
+  },
+  {
+    icon: "/media/steps/shoot.webp",
+    title: "Shoot day",
+    text: "I’m with you for up to 6 hours, depending on the job, filming the shots we planned at your business. Once the plan is done, we wrap.",
+  },
+  {
+    icon: "/media/steps/launch.webp",
+    title: "Launch & learn",
+    text: "I edit the ads and launch them on Facebook and Instagram. Once they’ve run, we see which ones performed best. On a retainer, the winner shapes next month’s ads.",
+  },
+];
+
 export const MARKETING_BUNDLES: Bundle[] = [
   {
     id: "starter",
     name: "Starter",
-    price: "$600",
-    cadence: "one time",
-    summary: "3 ads to get you started.",
+    processHref: "/bundles/marketing",
+    price: "$650",
+    cadence: "per month",
+    priceNote: "+ $300 one-time setup",
+    summary: "4 fresh ads every month to get you going.",
     includes: [
-      "3 video ads",
+      "3 video ads every month",
+      "1 static image ad every month",
+      "Up to 6 hours on set each month, depending on the job",
+      "3-month minimum",
       "Vertical cuts for Reels and Stories",
       "Hooks and ad copy written for you",
       "Facebook & Instagram campaign setup",
@@ -60,16 +130,22 @@ export const MARKETING_BUNDLES: Bundle[] = [
   {
     id: "growth",
     name: "Growth",
-    price: "$1,800",
+    processHref: "/bundles/marketing",
+    price: "$1,200",
     cadence: "per month",
+    priceNote: "+ $500 one-time setup",
     summary: "8 fresh ads every month, fully managed.",
     includes: [
-      "8 video ads every month",
+      "6 video ads every month",
+      "2 static image ads every month",
+      "Up to 6 hours on set each month, depending on the job",
+      "Each month builds on last month’s best ad",
       "Full campaign management + retargeting",
       "Testing to find your best-performing ad",
       "Audience targeting and optimization",
       "Reporting call every two weeks",
       "2 rounds of revisions",
+      "3-month minimum",
     ],
   },
 ];
@@ -81,6 +157,16 @@ export const MUSIC_VIDEO_TERMS =
 /** The CCOLA intro / credit terms (matches the Jotform agreement). */
 export const MUSIC_VIDEO_INTRO_NOTE =
   "Every video opens with the 4-second CCOLA intro. Removing it is $100. Filming outside the plan is $100 per hour, and any part of an hour counts as a full hour, billed the moment extra filming starts. CCOLA also posts the video, and any other footage from the shoot, on its YouTube and social channels.";
+
+/** The monthly loop on both marketing plans. Shown under the marketing process. */
+export const RETAINER_CYCLE: { title: string; text: string }[] = [
+  { title: "Review", text: "We look at last month’s results and find the ad that brought in the most customers." },
+  { title: "Plan", text: "I plan the new month’s ads around what won: new hooks and angles on what’s working." },
+  { title: "Shoot & launch", text: "Up to 6 hours on set, then the new ads go live and the cycle starts again." },
+];
+
+export const RETAINER_TERMS =
+  "Both plans are monthly with a 3-month minimum, since ads need a few weeks of data to find their winners. There’s a one-time setup fee to start: $300 on Starter, $500 on Growth. Each month is split 50/50 like every job: half at the start of the month, half before that month’s ads are delivered. Ad spend stays separate and goes directly to Meta.";
 
 /** Shown under the marketing bundles. */
 export const AD_SPEND_NOTE =
