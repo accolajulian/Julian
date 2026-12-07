@@ -98,12 +98,12 @@ export const MARKETING_PROCESS: ProcessStep[] = [
   {
     icon: "/media/steps/shoot.webp",
     title: "Shoot day",
-    text: "I’m with you for up to 6 hours, depending on the job, filming the shots we planned at your business. Once the plan is done, we wrap.",
+    text: "I or a member of my team will be with you for up to 6 hours, depending on the job, filming the shots we planned at your business. Once the plan is done, we wrap.",
   },
   {
     icon: "/media/steps/launch.webp",
     title: "Launch & learn",
-    text: "I edit the ads and launch them on Facebook and Instagram. Once they’ve run, we see which ones performed best. On a retainer, the winner shapes next month’s ads.",
+    text: "I edit the ads and launch them on Facebook and Instagram. Once they’ve run, we see which ones performed best. The winner shapes next month’s ads.",
   },
 ];
 
