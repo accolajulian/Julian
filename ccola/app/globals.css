@@ -1164,6 +1164,7 @@ textarea {
 }
 
 .bundles__note {
+  max-width: 40rem;
   margin-top: 22px;
   padding-left: 14px;
   border-left: 2px solid #f50202;

@@ -74,6 +74,10 @@ export const MARKETING_BUNDLES: Bundle[] = [
   },
 ];
 
-/** Shown under the marketing bundles and in the form. */
+/** Shown under the music video offer: how booking works (matches the Jotform agreement). */
+export const MUSIC_VIDEO_TERMS =
+  "To book, we both sign a short agreement. 50% is paid 24 hours before the shoot to lock in your date, and the other 50% before the final video is delivered.";
+
+/** Shown under the marketing bundles. */
 export const AD_SPEND_NOTE =
   "Prices are for CCOLA’s work only. Ad spend is separate and paid directly to Meta.";
