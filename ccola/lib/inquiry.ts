@@ -31,7 +31,12 @@ export const AREA_OPTIONS = ["Wisconsin", "Chicago area", "Somewhere else"] as c
 export const OUTSIDE_AREA = "Somewhere else";
 export const TRAVEL_OPTIONS = ["Yes, I can cover travel", "No"] as const;
 
-function locationFields(label: string, placeholder: string, autoComplete: string): FieldDef[] {
+/**
+ * Where the client is: area (Wisconsin, Chicago, elsewhere), then city and state as
+ * separate fields, and a travel question for anywhere else. Business inquiries also
+ * get an optional street address.
+ */
+function locationFields({ street, cityPlaceholder }: { street?: boolean; cityPlaceholder: string }): FieldDef[] {
   return [
     {
       name: "area",
@@ -42,14 +47,37 @@ function locationFields(label: string, placeholder: string, autoComplete: string
       hint: "We’re based in Wisconsin and Chicago.",
       maxLength: 40,
     },
+    ...(street
+      ? [
+          {
+            name: "street",
+            label: "Business address",
+            kind: "text",
+            required: false,
+            autoComplete: "street-address",
+            placeholder: "e.g. 123 Main St",
+            maxLength: 200,
+            wide: true,
+          } satisfies FieldDef,
+        ]
+      : []),
     {
-      name: "location",
-      label,
+      name: "city",
+      label: "City",
       kind: "text",
       required: true,
-      autoComplete,
-      placeholder,
-      maxLength: 200,
+      autoComplete: "address-level2",
+      placeholder: cityPlaceholder,
+      maxLength: 120,
+    },
+    {
+      name: "state",
+      label: "State",
+      kind: "text",
+      required: true,
+      autoComplete: "address-level1",
+      placeholder: "e.g. WI",
+      maxLength: 60,
     },
     {
       name: "travel",
@@ -94,7 +122,7 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
       { name: "name", label: "Name", kind: "text", required: true, autoComplete: "name", maxLength: 120 },
       { name: "email", label: "Email address", kind: "email", required: true, autoComplete: "email", maxLength: 200 },
       { name: "artistName", label: "Artist or stage name", kind: "text", required: true, maxLength: 120 },
-      ...locationFields("City and state", "e.g. Milwaukee, WI", "address-level2"),
+      ...locationFields({ cityPlaceholder: "e.g. Milwaukee" }),
       {
         name: "links",
         label: "Social media or music links",
@@ -163,7 +191,7 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
         placeholder: "e.g. restaurant, salon, real estate, e-commerce",
         maxLength: 160,
       },
-      ...locationFields("Business address or city", "e.g. 123 Main St, Madison, WI", "street-address"),
+      ...locationFields({ street: true, cityPlaceholder: "e.g. Madison" }),
       {
         name: "adSpend",
         label: "Monthly ad budget",

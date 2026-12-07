@@ -5,9 +5,12 @@ import { useEffect, useRef, useState } from "react";
 /**
  * The CCOLA logo animation shown once per visit when someone lands on the home page.
  * An inline script (INTRO_SCRIPT, in the page) decides before first paint whether to
- * show it and starts the clip; this component fades it out when the clip ends or when
- * the visitor taps, clicks, scrolls or presses a key.
+ * show it and starts the clip; this component fades the page in as soon as the logo has
+ * left the frame (or when the visitor taps, clicks, scrolls or presses a key).
  */
+
+/** Seconds into intro.mp4 when the last of the logo is gone and only white is left. */
+const LOGO_GONE_AT = 3.5;
 export function IntroSplash() {
   const ref = useRef<HTMLDivElement>(null);
   const [gone, setGone] = useState(false);
@@ -32,11 +35,21 @@ export function IntroSplash() {
     };
     if (video.ended) finish();
     video.addEventListener("ended", finish);
+    // Watch the playhead every frame so the page starts fading in the moment the logo
+    // is gone, instead of waiting out the white frames at the end of the clip.
+    let raf = 0;
+    const watch = () => {
+      if (done) return;
+      if (video.currentTime >= LOGO_GONE_AT) finish();
+      else raf = window.requestAnimationFrame(watch);
+    };
+    raf = window.requestAnimationFrame(watch);
     const timer = window.setTimeout(finish, 5500);
     const events = ["pointerdown", "keydown", "wheel", "touchmove"] as const;
     events.forEach((e) => window.addEventListener(e, finish, { passive: true }));
     return () => {
       video.removeEventListener("ended", finish);
+      window.cancelAnimationFrame(raf);
       window.clearTimeout(timer);
       events.forEach((e) => window.removeEventListener(e, finish));
     };
