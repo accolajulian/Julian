@@ -9,13 +9,14 @@ export function BundleCards({
   note,
 }: {
   bundles: Bundle[];
-  startHref: string;
+  /** Adds a "Start a Project" button to each card. */
+  startHref?: string;
   /** A line under the cards, e.g. that ad spend is separate. */
   note?: string;
 }) {
   return (
     <>
-      <ul className="bundles">
+      <ul className={`bundles${bundles.length === 2 ? " bundles--two" : bundles.length === 1 ? " bundles--one" : ""}`}>
         {bundles.map((b) => (
           <li key={b.id} className={`bundle${b.featured ? " bundle--featured" : ""}`}>
             {b.featured ? <p className="bundle__tag">Most popular</p> : null}
@@ -30,13 +31,12 @@ export function BundleCards({
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <Link
-              href={startHref}
-              className={`button ${b.featured ? "button--red" : "button--outline"} bundle__cta`}
-            >
-              <span>Start a Project</span>
-              <ArrowIcon className="button__icon" />
-            </Link>
+            {startHref ? (
+              <Link href={startHref} className={`button ${b.featured ? "button--red" : "button--outline"} bundle__cta`}>
+                <span>Start a Project</span>
+                <ArrowIcon className="button__icon" />
+              </Link>
+            ) : null}
           </li>
         ))}
       </ul>

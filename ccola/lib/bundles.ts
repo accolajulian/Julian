@@ -1,13 +1,14 @@
 /**
- * CCOLA bundles, shown on the service pages. Which one fits is settled on the call.
+ * CCOLA bundles. Not shown on the public pages: they live on the unlisted /bundles
+ * page, which is shared on the call.
  * Edit names, prices and what's included here.
- * Music videos start at $300: there is no bundle below that.
+ * Music videos are one package at $500 for now.
  */
 
 export type Bundle = {
   id: string;
   name: string;
-  /** Shown on the card and in the form, e.g. "$300" or "from $1,500". */
+  /** Shown on the card and in the form, e.g. "$500" or "from $1,500". */
   price: string;
   /** e.g. "per video", "one time", "per month". */
   cadence: string;
@@ -19,49 +20,19 @@ export type Bundle = {
 
 export const MUSIC_VIDEO_BUNDLES: Bundle[] = [
   {
-    id: "starter",
-    name: "Starter",
-    price: "$300",
+    id: "music-video",
+    name: "Music Video",
+    price: "$500",
     cadence: "per video",
-    summary: "A clean, simple performance video.",
+    summary: "A clean, cinematic video built around your song.",
     includes: [
+      "Concept planned together on our call",
       "Up to 3 hours of filming",
-      "1 location",
       "Performance-focused edit",
       "Color grade",
       "1 round of revisions",
-      "Delivered widescreen + 1 vertical cut",
-    ],
-  },
-  {
-    id: "signature",
-    name: "Signature",
-    price: "$750",
-    cadence: "per video",
-    summary: "A concept, a story, and the look to match.",
-    includes: [
-      "Concept and storyboard",
-      "Up to 6 hours, up to 2 locations",
-      "Story + performance edit",
-      "Color grade",
-      "2 rounds of revisions",
-      "3 vertical teasers for TikTok and Reels",
-    ],
-    featured: true,
-  },
-  {
-    id: "premiere",
-    name: "Premiere",
-    price: "from $1,500",
-    cadence: "per video",
-    summary: "A full production for a release that matters.",
-    includes: [
-      "Full treatment and shot list",
-      "Full shoot day, multiple locations",
-      "Lighting and art direction as needed",
-      "Cinematic edit, color and effects",
-      "2 rounds of revisions",
-      "5 vertical teasers + a behind-the-scenes clip",
+      "Delivered widescreen",
+      "3 vertical reels for TikTok and Instagram",
     ],
   },
 ];
@@ -73,13 +44,13 @@ export const MUSIC_VIDEO_BUNDLES: Bundle[] = [
  */
 export const MARKETING_BUNDLES: Bundle[] = [
   {
-    id: "launch",
-    name: "Launch",
-    price: "$500",
+    id: "starter",
+    name: "Starter",
+    price: "$600",
     cadence: "one time",
-    summary: "2 ads to get you started.",
+    summary: "3 ads to get you started.",
     includes: [
-      "1 main video + 2 intros = 2 ads",
+      "3 video ads",
       "Vertical cuts for Reels and Stories",
       "Hooks and ad copy written for you",
       "Facebook & Instagram campaign setup",
@@ -89,34 +60,24 @@ export const MARKETING_BUNDLES: Bundle[] = [
   {
     id: "growth",
     name: "Growth",
-    price: "$900",
-    cadence: "per month",
-    summary: "4 ads every month, managed for you.",
-    includes: [
-      "2 main videos + 2 intros = 4 ads",
-      "Campaign management and optimization",
-      "Audience targeting and testing",
-      "Monthly results report",
-      "2 rounds of revisions",
-    ],
-    featured: true,
-  },
-  {
-    id: "scale",
-    name: "Scale",
     price: "$1,800",
     cadence: "per month",
-    summary: "Up to 9 ads every month to find what wins.",
+    summary: "8 fresh ads every month, fully managed.",
     includes: [
-      "3 main videos + 3 intros = 9 ads",
-      "or 2 main videos + 4 intros = 8 ads",
+      "8 video ads every month",
       "Full campaign management + retargeting",
-      "Testing to find your best hook",
+      "Testing to find your best-performing ad",
+      "Audience targeting and optimization",
       "Reporting call every two weeks",
+      "2 rounds of revisions",
     ],
   },
 ];
 
-/** Shown under the marketing bundles and in the form. */
+/** Shown under the music video offer: how booking works (matches the Jotform agreement). */
+export const MUSIC_VIDEO_TERMS =
+  "To book, we both sign a short agreement. 50% is paid 24 hours before the shoot to lock in your date, and the other 50% before the final video is delivered.";
+
+/** Shown under the marketing bundles. */
 export const AD_SPEND_NOTE =
   "Prices are for CCOLA’s work only. Ad spend is separate and paid directly to Meta.";
