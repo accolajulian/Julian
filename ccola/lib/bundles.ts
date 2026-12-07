@@ -112,9 +112,10 @@ export const MARKETING_BUNDLES: Bundle[] = [
     processHref: "/bundles/marketing",
     price: "$600",
     cadence: "one time",
-    summary: "3 ads to get you started.",
+    summary: "4 ads to get you started.",
     includes: [
       "3 video ads",
+      "1 static image ad",
       "Up to 6 hours on set, depending on the job",
       "Vertical cuts for Reels and Stories",
       "Hooks and ad copy written for you",
@@ -130,7 +131,8 @@ export const MARKETING_BUNDLES: Bundle[] = [
     cadence: "per month",
     summary: "8 fresh ads every month, fully managed.",
     includes: [
-      "8 video ads every month",
+      "6 video ads every month",
+      "2 static image ads every month",
       "Up to 6 hours on set each month, depending on the job",
       "Each month builds on last month’s best ad",
       "Full campaign management + retargeting",
