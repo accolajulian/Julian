@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { BundleCards } from "@/components/BundleCards";
 import { Section } from "@/components/Section";
-import { AD_SPEND_NOTE, MARKETING_BUNDLES, MUSIC_VIDEO_BUNDLES, MUSIC_VIDEO_TERMS } from "@/lib/bundles";
+import {
+  AD_SPEND_NOTE,
+  MARKETING_BUNDLES,
+  MUSIC_VIDEO_BUNDLES,
+  MUSIC_VIDEO_INTRO_NOTE,
+  MUSIC_VIDEO_TERMS,
+} from "@/lib/bundles";
 
 /**
  * Unlisted: not in the menu or the sitemap, and hidden from search engines.
@@ -23,6 +29,7 @@ export default function BundlesPage() {
         intro={<p>Every video is built around your song.</p>}
       >
         <BundleCards bundles={MUSIC_VIDEO_BUNDLES} note={MUSIC_VIDEO_TERMS} />
+        <p className="bundles__note">{MUSIC_VIDEO_INTRO_NOTE}</p>
       </Section>
       <Section
         id="marketing-bundles"

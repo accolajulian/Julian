@@ -27,7 +27,7 @@ export const MUSIC_VIDEO_BUNDLES: Bundle[] = [
     summary: "A clean, cinematic video built around your song.",
     includes: [
       "Concept planned together on our call",
-      "Up to 3 hours of filming",
+      "Up to 5 hours of filming for the shots we plan",
       "Performance-focused edit",
       "Color grade",
       "1 round of revisions",
@@ -77,6 +77,10 @@ export const MARKETING_BUNDLES: Bundle[] = [
 /** Shown under the music video offer: how booking works (matches the Jotform agreement). */
 export const MUSIC_VIDEO_TERMS =
   "To book, we both sign a short agreement. 50% is paid 24 hours before the shoot to lock in your date, and the other 50% before the final video is delivered.";
+
+/** The CCOLA intro / credit terms (matches the Jotform agreement). */
+export const MUSIC_VIDEO_INTRO_NOTE =
+  "Every video opens with the 4-second CCOLA intro. It can move to the end for free, or be removed for $100. Filming outside the plan is $100 per hour, agreed before we shoot.";
 
 /** Shown under the marketing bundles. */
 export const AD_SPEND_NOTE =
