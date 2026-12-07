@@ -29,6 +29,7 @@ export function BundleCards({
               <span className="bundle__cadence">{b.cadence}</span>
             </p>
             {b.priceNote ? <p className="bundle__price-note">{b.priceNote}</p> : null}
+            <p className="bundle__tax">Plus applicable sales tax</p>
             <p className="bundle__summary">{b.summary}</p>
             <ul className="bundle__includes">
               {b.includes.map((item) => (

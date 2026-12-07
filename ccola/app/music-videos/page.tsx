@@ -38,7 +38,7 @@ export default function MusicVideosPage() {
     <>
       <PageIntro
         media={<HoverVideo autoplay src="/media/storyboard.mp4" poster="/media/storyboard.webp" label="A CCOLA storyboard, shot by shot" className="fade-edges wide" />}
-        note={price ? `Music videos typically start at ${price}. Every project is quoted to fit its scope.` : undefined}
+        note={price ? `Music videos typically start at ${price}, plus applicable sales tax. Every project is quoted to fit its scope.` : undefined}
         eyebrow="02 / Music Video Production"
         title="Every song has a story."
         lead="For recording artists and musicians. CCOLA finds the story in your song and tells it on screen, from the first idea to the final cut. Concept, filming and edit, all handled by one team."
