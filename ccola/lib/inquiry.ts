@@ -106,6 +106,9 @@ export const TIMELINE_OPTIONS = [
   "Not sure yet",
 ] as const;
 
+/** Optional: which marketing plan they're leaning toward. Settled on the call. */
+export const PLAN_OPTIONS = ["Starter", "Growth", "Not sure yet"] as const;
+
 /** Money the client pays Meta directly for the ads to run. */
 export const AD_SPEND_OPTIONS = [
   "Under $300 / month",
@@ -192,6 +195,15 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
         maxLength: 160,
       },
       ...locationFields({ street: true, cityPlaceholder: "e.g. Madison" }),
+      {
+        name: "plan",
+        label: "Which plan are you interested in?",
+        kind: "select",
+        required: false,
+        options: PLAN_OPTIONS,
+        hint: "Not sure is fine. We’ll go over both on the call.",
+        maxLength: 40,
+      },
       {
         name: "adSpend",
         label: "Monthly ad budget",
