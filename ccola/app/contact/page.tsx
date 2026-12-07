@@ -29,6 +29,7 @@ export default function ContactPage() {
   return (
     <>
       <PageIntro
+        back={{ href: "/", label: "Home" }}
         eyebrow="Contact"
         title="Let’s make something."
         lead="Choose the inquiry that fits your project so we can ask the right questions from the start."
