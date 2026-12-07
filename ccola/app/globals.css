@@ -1163,6 +1163,9 @@ textarea {
   }
 }
 
+.bundles__note + .bundles__note {
+  margin-top: 12px;
+}
 .bundles__note {
   max-width: 40rem;
   margin-top: 22px;
