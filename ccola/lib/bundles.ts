@@ -91,17 +91,17 @@ export const MARKETING_PROCESS: ProcessStep[] = [
   {
     icon: "/media/steps/book.webp",
     title: "Lock it in",
-    text: "You sign the agreement and pay the 50% deposit before we start. On Growth, each month is split the same way.",
+    text: "You sign the agreement and pay the 50% deposit before we start. On a retainer, each month is split the same way.",
   },
   {
     icon: "/media/steps/shoot.webp",
     title: "Shoot day",
-    text: "We film the ads at your business, capturing the shots we planned together. Once the plan is done, we wrap.",
+    text: "I’m with you for up to 6 hours, depending on the job, filming the shots we planned at your business. Once the plan is done, we wrap.",
   },
   {
     icon: "/media/steps/launch.webp",
-    title: "Launch & grow",
-    text: "I edit the ads and set up your Facebook and Instagram campaigns. On Growth, I keep testing and report back on what’s working.",
+    title: "Launch & learn",
+    text: "I edit the ads and launch them on Facebook and Instagram. Once they’ve run, we see which ones performed best. On a retainer, the winner shapes next month’s ads.",
   },
 ];
 
@@ -115,6 +115,7 @@ export const MARKETING_BUNDLES: Bundle[] = [
     summary: "3 ads to get you started.",
     includes: [
       "3 video ads",
+      "Up to 6 hours on set, depending on the job",
       "Vertical cuts for Reels and Stories",
       "Hooks and ad copy written for you",
       "Facebook & Instagram campaign setup",
@@ -123,13 +124,15 @@ export const MARKETING_BUNDLES: Bundle[] = [
   },
   {
     id: "growth",
-    name: "Growth",
+    name: "Growth Retainer",
     processHref: "/bundles/marketing",
     price: "$1,800",
     cadence: "per month",
     summary: "8 fresh ads every month, fully managed.",
     includes: [
       "8 video ads every month",
+      "Up to 6 hours on set each month, depending on the job",
+      "Each month builds on last month’s best ad",
       "Full campaign management + retargeting",
       "Testing to find your best-performing ad",
       "Audience targeting and optimization",
@@ -146,6 +149,16 @@ export const MUSIC_VIDEO_TERMS =
 /** The CCOLA intro / credit terms (matches the Jotform agreement). */
 export const MUSIC_VIDEO_INTRO_NOTE =
   "Every video opens with the 4-second CCOLA intro. Removing it is $100. Filming outside the plan is $100 per hour, and any part of an hour counts as a full hour, billed the moment extra filming starts. CCOLA also posts the video, and any other footage from the shoot, on its YouTube and social channels.";
+
+/** The monthly loop on the Growth Retainer. Shown under the marketing process. */
+export const RETAINER_CYCLE: { title: string; text: string }[] = [
+  { title: "Review", text: "We look at last month’s results and find the ad that brought in the most customers." },
+  { title: "Plan", text: "I plan the new month’s ads around what won: new hooks and angles on what’s working." },
+  { title: "Shoot & launch", text: "Up to 6 hours on set, then 8 fresh ads go live and the cycle starts again." },
+];
+
+export const RETAINER_TERMS =
+  "Billed monthly at $1,800, split 50/50 like every job: half at the start of the month, half before that month’s ads are delivered. Ad spend stays separate and goes directly to Meta.";
 
 /** Shown under the marketing bundles. */
 export const AD_SPEND_NOTE =

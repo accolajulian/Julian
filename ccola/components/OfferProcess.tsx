@@ -9,11 +9,14 @@ export function OfferProcess({
   title,
   lead,
   steps,
+  children,
 }: {
   eyebrow: string;
   title: string;
   lead: string;
   steps: ProcessStep[];
+  /** Anything to show under the timeline, such as the retainer cycle. */
+  children?: React.ReactNode;
 }) {
   return (
     <section className="offer-process">
@@ -31,6 +34,7 @@ export function OfferProcess({
           <p className="offer-process__lead">{lead}</p>
         </header>
         <ProcessTimeline steps={steps} />
+        {children}
       </div>
     </section>
   );
