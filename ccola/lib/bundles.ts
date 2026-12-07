@@ -16,12 +16,46 @@ export type Bundle = {
   includes: string[];
   /** Gets the red outline and a "Most popular" tag. */
   featured?: boolean;
+  /** A step-by-step "how it works" page for this offer; makes the card clickable. */
+  processHref?: string;
 };
+
+export type ProcessStep = { icon: string; title: string; text: string };
+
+/** How a music video goes, from the first call to delivery. Shown on /bundles/music-video. */
+export const MUSIC_VIDEO_PROCESS: ProcessStep[] = [
+  {
+    icon: "/media/steps/call.webp",
+    title: "The call",
+    text: "We talk through your song, your vision and any ideas you already have. I’ll ask questions and pitch a few directions.",
+  },
+  {
+    icon: "/media/steps/concept.webp",
+    title: "The concept",
+    text: "After the call I build out the idea: the story, the look and a shot list. I send it over so you can weigh in.",
+  },
+  {
+    icon: "/media/steps/book.webp",
+    title: "Lock in your date",
+    text: "You sign the agreement and pay the 50% deposit 24 hours before the shoot to secure your date.",
+  },
+  {
+    icon: "/media/steps/shoot.webp",
+    title: "Shoot day",
+    text: "Up to 5 hours filming the shots we planned together. Once the plan is done, we wrap.",
+  },
+  {
+    icon: "/media/steps/deliver.webp",
+    title: "Edit & delivery",
+    text: "I edit and color the video and you get a round of revisions. Pay the balance and receive the final video plus 3 vertical reels.",
+  },
+];
 
 export const MUSIC_VIDEO_BUNDLES: Bundle[] = [
   {
     id: "music-video",
     name: "Music Video",
+    processHref: "/bundles/music-video",
     price: "$500",
     cadence: "per video",
     summary: "A clean, cinematic video built around your song.",

@@ -18,7 +18,10 @@ export function BundleCards({
     <>
       <ul className={`bundles${bundles.length === 2 ? " bundles--two" : bundles.length === 1 ? " bundles--one" : ""}`}>
         {bundles.map((b) => (
-          <li key={b.id} className={`bundle${b.featured ? " bundle--featured" : ""}`}>
+          <li
+            key={b.id}
+            className={`bundle${b.featured ? " bundle--featured" : ""}${b.processHref ? " bundle--link" : ""}`}
+          >
             {b.featured ? <p className="bundle__tag">Most popular</p> : null}
             <h3 className="bundle__name">{b.name}</h3>
             <p className="bundle__price">
@@ -31,6 +34,12 @@ export function BundleCards({
                 <li key={item}>{item}</li>
               ))}
             </ul>
+            {b.processHref ? (
+              <Link href={b.processHref} className="bundle__process">
+                See how it works
+                <ArrowIcon className="button__icon" />
+              </Link>
+            ) : null}
             {startHref ? (
               <Link href={startHref} className={`button ${b.featured ? "button--red" : "button--outline"} bundle__cta`}>
                 <span>Start a Project</span>
