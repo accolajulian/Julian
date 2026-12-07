@@ -1,7 +1,15 @@
 import type { ProcessStep } from "@/lib/bundles";
 
 /** Numbered stages with a grainy symbol and a line or two each, joined by a thin red line. */
-export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
+export function ProcessTimeline({
+  steps,
+  headingLevel = 2,
+}: {
+  steps: ProcessStep[];
+  /** h2 on its own page, h3 inside a page section. */
+  headingLevel?: 2 | 3;
+}) {
+  const Heading = headingLevel === 3 ? "h3" : "h2";
   return (
     <ol className="timeline" style={{ "--steps": steps.length } as React.CSSProperties}>
       {steps.map((step, i) => (
@@ -11,7 +19,7 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
             <img src={step.icon} alt="" width={180} height={180} />
           </div>
           <p className="timeline__num">{String(i + 1).padStart(2, "0")}</p>
-          <h2 className="timeline__title">{step.title}</h2>
+          <Heading className="timeline__title">{step.title}</Heading>
           <p className="timeline__text">{step.text}</p>
         </li>
       ))}

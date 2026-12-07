@@ -4,6 +4,8 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { CallToAction } from "@/components/CallToAction";
 import { PageIntro } from "@/components/PageIntro";
 import { Section } from "@/components/Section";
+import { HowWeWork } from "@/components/HowWeWork";
+import { MARKETING_PROCESS } from "@/lib/bundles";
 import { siteConfig } from "@/site.config";
 
 export const metadata: Metadata = {
@@ -55,12 +57,6 @@ const VALUE = [
   },
 ];
 
-const PROCESS = [
-  { title: "Find the story", text: "Learn your business, your customers and what makes you different." },
-  { title: "Shape it", text: "Turn that into ad concepts: the hook, the script and the look." },
-  { title: "Tell it", text: "Film and edit the content, made for how it will run." },
-  { title: "Share it", text: "Launch the campaign, see what lands, and keep improving it." },
-];
 
 export default function MarketingPage() {
   const price = siteConfig.startingPrices.marketing;
@@ -109,17 +105,11 @@ export default function MarketingPage() {
         </ul>
       </Section>
 
-      <Section id="process" label="Process" title="How we work.">
-        <ol className="process">
-          {PROCESS.map((p, i) => (
-            <li key={p.title}>
-              <span className="process__num">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
+      <HowWeWork
+        title="From camera to customers."
+        lead="Five steps from our first call to your ads bringing people in."
+        steps={MARKETING_PROCESS}
+      />
 
 
       <CallToAction
