@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowIcon } from "@/components/ArrowIcon";
 import { RedDot } from "@/components/RedDot";
 export function PageIntro({
   eyebrow,
@@ -5,6 +7,7 @@ export function PageIntro({
   lead,
   note,
   media,
+  back,
   children,
 }: {
   eyebrow: string;
@@ -14,12 +17,20 @@ export function PageIntro({
   note?: string;
   /** A clip shown beside the intro on computers and below it on phones. */
   media?: React.ReactNode;
+  /** A small back link above the eyebrow, e.g. to Home. */
+  back?: { href: string; label: string };
   children?: React.ReactNode;
 }) {
   return (
     <section className="page-intro">
       <div className={`container${media ? " page-intro__grid" : ""}`}>
         <div className="page-intro__text">
+          {back ? (
+            <Link href={back.href} className="back-link page-intro__back">
+              <ArrowIcon />
+              {back.label}
+            </Link>
+          ) : null}
           <p className="eyebrow reveal">{eyebrow}</p>
           <h1 className="page-intro__title reveal reveal--1">
             <RedDot text={title} />

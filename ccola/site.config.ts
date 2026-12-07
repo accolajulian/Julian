@@ -25,7 +25,7 @@ export const siteConfig = {
    */
   startingPrices: {
     musicVideo: "$500",
-    marketing: "",
+    marketing: "$650 a month",
   },
 
   social: {

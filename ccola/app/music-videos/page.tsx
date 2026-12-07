@@ -39,6 +39,7 @@ export default function MusicVideosPage() {
   return (
     <>
       <PageIntro
+        back={{ href: "/", label: "Home" }}
         media={<HoverVideo autoplay src="/media/storyboard.mp4" poster="/media/storyboard.webp" label="A CCOLA storyboard, shot by shot" className="fade-edges wide" />}
         note={price ? `Music videos typically start at ${price}, plus applicable sales tax. Every project is quoted to fit its scope.` : undefined}
         eyebrow="02 / Music Video Production"
