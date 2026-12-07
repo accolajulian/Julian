@@ -34,7 +34,7 @@ export const MUSIC_VIDEO_PROCESS: ProcessStep[] = [
   {
     icon: "/media/steps/concept.webp",
     title: "The concept",
-    text: "After the call I build out the idea: the story, the look and a shot list. I send it over so you can weigh in.",
+    text: "After the call we build out the idea: the story, the look and a shot list. We send it over so you can weigh in.",
   },
   {
     icon: "/media/steps/book.webp",
@@ -49,7 +49,7 @@ export const MUSIC_VIDEO_PROCESS: ProcessStep[] = [
   {
     icon: "/media/steps/deliver.webp",
     title: "Edit & delivery",
-    text: "I edit and color the video and you get a round of revisions. Pay the balance and receive the final video plus 3 vertical reels.",
+    text: "We edit and color the video and you get a round of revisions. Pay the balance and receive the final video plus 3 vertical reels.",
   },
 ];
 
@@ -88,7 +88,7 @@ export const MARKETING_PROCESS: ProcessStep[] = [
   {
     icon: "/media/steps/strategy.webp",
     title: "The game plan",
-    text: "After the call I plan the ads: the hooks, the scripts and who we’re aiming them at. I send it over so you can weigh in.",
+    text: "After the call we plan the ads: the hooks, the scripts and who we’re aiming them at. We send it over so you can weigh in.",
   },
   {
     icon: "/media/steps/book.webp",
@@ -103,7 +103,7 @@ export const MARKETING_PROCESS: ProcessStep[] = [
   {
     icon: "/media/steps/launch.webp",
     title: "Launch & learn",
-    text: "I edit the ads and launch them on Facebook and Instagram. Once they’ve run, we see which ones performed best. The winner shapes next month’s ads.",
+    text: "We edit the ads and launch them on Facebook and Instagram. Once they’ve run, we see which ones performed best. The winner shapes next month’s ads.",
   },
 ];
 
@@ -161,7 +161,7 @@ export const MUSIC_VIDEO_INTRO_NOTE =
 /** The monthly loop on both marketing plans. Shown under the marketing process. */
 export const RETAINER_CYCLE: { title: string; text: string }[] = [
   { title: "Review", text: "We look at last month’s results and find the ad that brought in the most customers." },
-  { title: "Plan", text: "I plan the new month’s ads around what won: new hooks and angles on what’s working." },
+  { title: "Plan", text: "We plan the new month’s ads around what won: new hooks and angles on what’s working." },
   { title: "Shoot & launch", text: "Up to 6 hours on set, then the new ads go live and the cycle starts again." },
 ];
 
