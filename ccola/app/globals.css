@@ -1119,6 +1119,12 @@ textarea {
   letter-spacing: 0;
   color: var(--muted);
 }
+.bundle__then {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
 .bundle__summary {
   margin-top: 14px;
   font-size: 16px;
@@ -2287,7 +2293,7 @@ textarea {
   transform: translateX(4px);
 }
 
-/* The Growth Retainer loop on /bundles/marketing. */
+/* The monthly marketing loop on /bundles/marketing. */
 .retainer {
   margin-top: clamp(72px, 11vh, 120px);
   padding-top: clamp(48px, 7vh, 72px);

@@ -28,6 +28,7 @@ export function BundleCards({
               <span>{b.price}</span>
               <span className="bundle__cadence">{b.cadence}</span>
             </p>
+            {b.then ? <p className="bundle__then">Then {b.then}</p> : null}
             <p className="bundle__summary">{b.summary}</p>
             <ul className="bundle__includes">
               {b.includes.map((item) => (

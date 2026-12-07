@@ -12,6 +12,8 @@ export type Bundle = {
   price: string;
   /** e.g. "per video", "one time", "per month". */
   cadence: string;
+  /** What it costs after the first month, e.g. "$650 per month". */
+  then?: string;
   summary: string;
   includes: string[];
   /** Gets the red outline and a "Most popular" tag. */
@@ -110,13 +112,14 @@ export const MARKETING_BUNDLES: Bundle[] = [
     id: "starter",
     name: "Starter",
     processHref: "/bundles/marketing",
-    price: "$600",
-    cadence: "one time",
-    summary: "4 ads to get you started.",
+    price: "$400",
+    cadence: "first month",
+    then: "$650 per month",
+    summary: "4 fresh ads every month to get you going.",
     includes: [
-      "3 video ads",
-      "1 static image ad",
-      "Up to 6 hours on set, depending on the job",
+      "3 video ads every month",
+      "1 static image ad every month",
+      "Up to 6 hours on set each month, depending on the job",
       "Vertical cuts for Reels and Stories",
       "Hooks and ad copy written for you",
       "Facebook & Instagram campaign setup",
@@ -125,10 +128,11 @@ export const MARKETING_BUNDLES: Bundle[] = [
   },
   {
     id: "growth",
-    name: "Growth Retainer",
+    name: "Growth",
     processHref: "/bundles/marketing",
-    price: "$1,800",
-    cadence: "per month",
+    price: "$900",
+    cadence: "first month",
+    then: "$1,200 per month",
     summary: "8 fresh ads every month, fully managed.",
     includes: [
       "6 video ads every month",
@@ -152,15 +156,15 @@ export const MUSIC_VIDEO_TERMS =
 export const MUSIC_VIDEO_INTRO_NOTE =
   "Every video opens with the 4-second CCOLA intro. Removing it is $100. Filming outside the plan is $100 per hour, and any part of an hour counts as a full hour, billed the moment extra filming starts. CCOLA also posts the video, and any other footage from the shoot, on its YouTube and social channels.";
 
-/** The monthly loop on the Growth Retainer. Shown under the marketing process. */
+/** The monthly loop on both marketing plans. Shown under the marketing process. */
 export const RETAINER_CYCLE: { title: string; text: string }[] = [
   { title: "Review", text: "We look at last month’s results and find the ad that brought in the most customers." },
   { title: "Plan", text: "I plan the new month’s ads around what won: new hooks and angles on what’s working." },
-  { title: "Shoot & launch", text: "Up to 6 hours on set, then 8 fresh ads go live and the cycle starts again." },
+  { title: "Shoot & launch", text: "Up to 6 hours on set, then the new ads go live and the cycle starts again." },
 ];
 
 export const RETAINER_TERMS =
-  "Billed monthly at $1,800, split 50/50 like every job: half at the start of the month, half before that month’s ads are delivered. Ad spend stays separate and goes directly to Meta.";
+  "Both plans are monthly. The first month is $400 on Starter or $900 on Growth, then $650 or $1,200 a month after that. Each month is split 50/50 like every job: half at the start of the month, half before that month’s ads are delivered. Ad spend stays separate and goes directly to Meta.";
 
 /** Shown under the marketing bundles. */
 export const AD_SPEND_NOTE =

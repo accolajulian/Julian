@@ -12,18 +12,18 @@ export const metadata: Metadata = {
 export default function MarketingProcessPage() {
   return (
     <OfferProcess
-      eyebrow="Marketing · Starter & Growth Retainer"
+      eyebrow="Marketing · Starter & Growth"
       title="From camera to customers"
       lead="Five steps from our first call to your ads bringing people in."
       steps={MARKETING_PROCESS}
     >
       <section className="retainer" aria-labelledby="retainer-heading">
-        <p className="offer-process__eyebrow">Growth Retainer · $1,800 / month</p>
+        <p className="offer-process__eyebrow">Every month after the first</p>
         <h2 className="retainer__title" id="retainer-heading">
           Then it keeps getting better<span className="offer-process__dot">.</span>
         </h2>
         <p className="retainer__lead">
-          On the retainer, every month builds on the last. The best ad from one month becomes the starting point for the
+          On either plan, every month builds on the last. The best ad from one month becomes the starting point for the
           next.
         </p>
         <ol className="retainer__cycle">
