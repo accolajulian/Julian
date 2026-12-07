@@ -80,7 +80,7 @@ export const MUSIC_VIDEO_TERMS =
 
 /** The CCOLA intro / credit terms (matches the Jotform agreement). */
 export const MUSIC_VIDEO_INTRO_NOTE =
-  "Every video opens with the 4-second CCOLA intro. It can move to the end for free, or be removed for $100. Filming outside the plan is $100 per hour, agreed before we shoot.";
+  "Every video opens with the 4-second CCOLA intro. Removing it is $100. Filming outside the plan is $100 per hour, and any part of an hour counts as a full hour, billed the moment extra filming starts. CCOLA also posts the video, and any other footage from the shoot, on its YouTube and social channels.";
 
 /** Shown under the marketing bundles. */
 export const AD_SPEND_NOTE =
