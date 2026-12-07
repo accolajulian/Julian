@@ -2387,3 +2387,71 @@ textarea {
     transform: translateX(-50%);
   }
 }
+
+/* "What's included" panel above the inquiry forms (OfferPeek). Closed by default. */
+.offer-peek {
+  margin: -16px 0 48px;
+  border: 1px solid var(--line);
+}
+.offer-peek__summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  cursor: pointer;
+  list-style: none;
+}
+.offer-peek__summary::-webkit-details-marker {
+  display: none;
+}
+.offer-peek__label {
+  font-weight: 500;
+}
+.offer-peek__price {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.offer-peek__icon {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.offer-peek__icon::before,
+.offer-peek__icon::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 14px;
+  height: 2px;
+  background: var(--accent);
+  transition: transform 0.25s var(--ease);
+}
+.offer-peek__icon::after {
+  transform: rotate(90deg);
+}
+.offer-peek[open] .offer-peek__icon::after {
+  transform: rotate(0deg);
+}
+.offer-peek__summary:hover .offer-peek__label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.offer-peek__body {
+  padding: 0 22px 24px;
+  border-top: 1px solid var(--line);
+}
+.offer-peek__body .bundles {
+  margin-top: 24px;
+}
+@media (max-width: 560px) {
+  .offer-peek__summary {
+    padding: 16px;
+  }
+  .offer-peek__body {
+    padding: 0 16px 20px;
+  }
+}

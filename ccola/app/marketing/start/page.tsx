@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { InquiryPage } from "@/components/InquiryPage";
+import { OfferPeek } from "@/components/OfferPeek";
+import { MARKETING_BUNDLES, RETAINER_TERMS } from "@/lib/bundles";
 
 export const metadata: Metadata = {
   title: "Grow Your Business",
@@ -16,6 +18,14 @@ export default function BusinessInquiryPage() {
       backLabel="Marketing & Advertising"
       title="Business inquiry"
       lead="Tell us a little about your business. We’ll get back to you by email."
+      offer={
+        <OfferPeek
+          label="What’s included"
+          price="from $650 / month"
+          bundles={MARKETING_BUNDLES}
+          note={RETAINER_TERMS}
+        />
+      }
       successNote="We’ve received your inquiry. We’ll confirm your location, then email you a time to talk through your goals."
     />
   );

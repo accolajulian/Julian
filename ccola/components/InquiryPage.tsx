@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { InquiryType } from "@/lib/inquiry";
 import { ArrowIcon } from "./ArrowIcon";
 import { InquiryForm } from "./InquiryForm";
@@ -10,6 +11,7 @@ export function InquiryPage({
   title,
   lead,
   successNote,
+  offer,
 }: {
   type: InquiryType;
   backHref: string;
@@ -17,6 +19,8 @@ export function InquiryPage({
   title: string;
   lead: string;
   successNote: string;
+  /** "What's included" panel shown between the heading and the form. */
+  offer?: ReactNode;
 }) {
   return (
     <section className="inquiry">
@@ -29,6 +33,7 @@ export function InquiryPage({
           <h1 className="inquiry__title">{title}</h1>
           <p className="inquiry__lead">{lead}</p>
         </header>
+        {offer ? <div className="reveal reveal--1">{offer}</div> : null}
         <div className="reveal reveal--1">
           <InquiryForm
             type={type}
