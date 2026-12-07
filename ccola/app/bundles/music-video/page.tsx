@@ -6,7 +6,7 @@ import { MUSIC_VIDEO_BUNDLES, MUSIC_VIDEO_PROCESS } from "@/lib/bundles";
 
 /** Unlisted, like /bundles: shown on the call. */
 export const metadata: Metadata = {
-  title: "Music Video: How It Works",
+  title: "Music Video: From Song to Screen",
   robots: { index: false, follow: false },
   alternates: { canonical: "/bundles/music-video" },
 };
@@ -25,9 +25,9 @@ export default function MusicVideoProcessPage() {
             {offer.name} · {offer.price}
           </p>
           <h1 className="offer-process__title">
-            How it works<span className="offer-process__dot">.</span>
+            From song to screen<span className="offer-process__dot">.</span>
           </h1>
-          <p className="offer-process__lead">From our first call to your final video, here’s every step.</p>
+          <p className="offer-process__lead">Five steps from our first call to your finished video.</p>
         </header>
         <ProcessTimeline steps={MUSIC_VIDEO_PROCESS} />
       </div>

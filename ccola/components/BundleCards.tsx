@@ -36,7 +36,7 @@ export function BundleCards({
             </ul>
             {b.processHref ? (
               <Link href={b.processHref} className="bundle__process">
-                See how it works
+                See the process
                 <ArrowIcon className="button__icon" />
               </Link>
             ) : null}
