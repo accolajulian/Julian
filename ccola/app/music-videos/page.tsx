@@ -4,6 +4,8 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { CallToAction } from "@/components/CallToAction";
 import { PageIntro } from "@/components/PageIntro";
 import { Section } from "@/components/Section";
+import { HowWeWork } from "@/components/HowWeWork";
+import { MUSIC_VIDEO_PROCESS } from "@/lib/bundles";
 import { siteConfig } from "@/site.config";
 
 export const metadata: Metadata = {
@@ -57,6 +59,11 @@ export default function MusicVideosPage() {
         </ul>
       </Section>
 
+      <HowWeWork
+        title="From song to screen."
+        lead="Five steps from our first call to your finished video."
+        steps={MUSIC_VIDEO_PROCESS}
+      />
 
       <CallToAction
         title="Have a song that needs a video?"

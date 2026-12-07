@@ -2460,3 +2460,19 @@ textarea {
     padding: 0 16px 20px;
   }
 }
+
+/* "How we work" on the service pages: the five-step timeline, full width. */
+.how-we-work__label {
+  position: static;
+}
+.how-we-work__title {
+  margin-top: 16px;
+}
+.how-we-work__lead {
+  margin-top: 14px;
+  max-width: 56ch;
+  color: var(--ink-2);
+}
+.how-we-work .timeline {
+  margin-top: clamp(40px, 6vh, 64px);
+}
