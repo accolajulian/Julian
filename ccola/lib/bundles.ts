@@ -28,11 +28,11 @@ export const MUSIC_VIDEO_BUNDLES: Bundle[] = [
     includes: [
       "Concept planned together on our call",
       "Up to 3 hours of filming",
-      "1 location",
       "Performance-focused edit",
       "Color grade",
       "1 round of revisions",
-      "Delivered widescreen + 1 vertical cut",
+      "Delivered widescreen",
+      "3 vertical reels for TikTok and Instagram",
     ],
   },
 ];
@@ -71,7 +71,6 @@ export const MARKETING_BUNDLES: Bundle[] = [
       "Reporting call every two weeks",
       "2 rounds of revisions",
     ],
-    featured: true,
   },
 ];
 
