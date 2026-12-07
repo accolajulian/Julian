@@ -12,8 +12,8 @@ export type Bundle = {
   price: string;
   /** e.g. "per video", "one time", "per month". */
   cadence: string;
-  /** What it costs after the first month, e.g. "$650 per month". */
-  then?: string;
+  /** A line under the price, e.g. "+ $300 one-time setup". */
+  priceNote?: string;
   summary: string;
   includes: string[];
   /** Gets the red outline and a "Most popular" tag. */
@@ -93,7 +93,7 @@ export const MARKETING_PROCESS: ProcessStep[] = [
   {
     icon: "/media/steps/book.webp",
     title: "Lock it in",
-    text: "You sign the agreement and pay the 50% deposit before we start. On a retainer, each month is split the same way.",
+    text: "You sign the agreement, then pay the one-time setup fee and the first month’s 50% deposit before we start. Every month after is split the same way.",
   },
   {
     icon: "/media/steps/shoot.webp",
@@ -112,14 +112,15 @@ export const MARKETING_BUNDLES: Bundle[] = [
     id: "starter",
     name: "Starter",
     processHref: "/bundles/marketing",
-    price: "$400",
-    cadence: "first month",
-    then: "$650 per month",
+    price: "$650",
+    cadence: "per month",
+    priceNote: "+ $300 one-time setup",
     summary: "4 fresh ads every month to get you going.",
     includes: [
       "3 video ads every month",
       "1 static image ad every month",
       "Up to 6 hours on set each month, depending on the job",
+      "3-month minimum",
       "Vertical cuts for Reels and Stories",
       "Hooks and ad copy written for you",
       "Facebook & Instagram campaign setup",
@@ -130,9 +131,9 @@ export const MARKETING_BUNDLES: Bundle[] = [
     id: "growth",
     name: "Growth",
     processHref: "/bundles/marketing",
-    price: "$900",
-    cadence: "first month",
-    then: "$1,200 per month",
+    price: "$1,200",
+    cadence: "per month",
+    priceNote: "+ $500 one-time setup",
     summary: "8 fresh ads every month, fully managed.",
     includes: [
       "6 video ads every month",
@@ -144,6 +145,7 @@ export const MARKETING_BUNDLES: Bundle[] = [
       "Audience targeting and optimization",
       "Reporting call every two weeks",
       "2 rounds of revisions",
+      "3-month minimum",
     ],
   },
 ];
@@ -164,7 +166,7 @@ export const RETAINER_CYCLE: { title: string; text: string }[] = [
 ];
 
 export const RETAINER_TERMS =
-  "Both plans are monthly. The first month is $400 on Starter or $900 on Growth, then $650 or $1,200 a month after that. Each month is split 50/50 like every job: half at the start of the month, half before that month’s ads are delivered. Ad spend stays separate and goes directly to Meta.";
+  "Both plans are monthly with a 3-month minimum, since ads need a few weeks of data to find their winners. There’s a one-time setup fee to start: $300 on Starter, $500 on Growth. Each month is split 50/50 like every job: half at the start of the month, half before that month’s ads are delivered. Ad spend stays separate and goes directly to Meta.";
 
 /** Shown under the marketing bundles. */
 export const AD_SPEND_NOTE =

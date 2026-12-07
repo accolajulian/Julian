@@ -18,7 +18,7 @@ export default function MarketingProcessPage() {
       steps={MARKETING_PROCESS}
     >
       <section className="retainer" aria-labelledby="retainer-heading">
-        <p className="offer-process__eyebrow">Every month after the first</p>
+        <p className="offer-process__eyebrow">Month after month</p>
         <h2 className="retainer__title" id="retainer-heading">
           Then it keeps getting better<span className="offer-process__dot">.</span>
         </h2>
