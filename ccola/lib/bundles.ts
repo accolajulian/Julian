@@ -93,7 +93,7 @@ export const MARKETING_PROCESS: ProcessStep[] = [
   {
     icon: "/media/steps/book.webp",
     title: "Lock it in",
-    text: "You sign the agreement, then pay the one-time setup fee and the first month’s 50% deposit before we start. Every month after is split the same way.",
+    text: "You sign the agreement, then pay the setup fee and your first month before we start. After that, each month is paid at the start of the month.",
   },
   {
     icon: "/media/steps/shoot.webp",
@@ -166,7 +166,7 @@ export const RETAINER_CYCLE: { title: string; text: string }[] = [
 ];
 
 export const RETAINER_TERMS =
-  "Both plans are monthly with a 3-month minimum, since ads need a few weeks of data to find their winners. There’s a one-time setup fee to start: $300 on Starter, $500 on Growth. Each month is split 50/50 like every job: half at the start of the month, half before that month’s ads are delivered. Ad spend stays separate and goes directly to Meta.";
+  "Both plans are monthly with a 3-month minimum, since ads need a few weeks of data to find their winners. There’s a one-time setup fee to start: $300 on Starter, $500 on Growth. Each month is paid in full at the start of the month. Prepay all 3 months and the setup fee is waived. Ad spend stays separate and goes directly to Meta.";
 
 /** Shown under the marketing bundles. */
 export const AD_SPEND_NOTE =
