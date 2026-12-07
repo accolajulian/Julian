@@ -76,10 +76,40 @@ export const MUSIC_VIDEO_BUNDLES: Bundle[] = [
  * main video, so 3 intros × 3 main videos = 9 ads to test. Prices are CCOLA's fee
  * only: ad spend is paid separately, straight to Meta.
  */
+/** How marketing goes, from the first call to ads running. Shown on /bundles/marketing. */
+export const MARKETING_PROCESS: ProcessStep[] = [
+  {
+    icon: "/media/steps/call.webp",
+    title: "The call",
+    text: "We talk through your business, your customers and what you want more of. I’ll ask questions and pitch a few ad ideas.",
+  },
+  {
+    icon: "/media/steps/strategy.webp",
+    title: "The game plan",
+    text: "After the call I plan the ads: the hooks, the scripts and who we’re aiming them at. I send it over so you can weigh in.",
+  },
+  {
+    icon: "/media/steps/book.webp",
+    title: "Lock it in",
+    text: "You sign the agreement and pay the 50% deposit before we start. On Growth, each month is split the same way.",
+  },
+  {
+    icon: "/media/steps/shoot.webp",
+    title: "Shoot day",
+    text: "We film the ads at your business, capturing the shots we planned together. Once the plan is done, we wrap.",
+  },
+  {
+    icon: "/media/steps/launch.webp",
+    title: "Launch & grow",
+    text: "I edit the ads and set up your Facebook and Instagram campaigns. On Growth, I keep testing and report back on what’s working.",
+  },
+];
+
 export const MARKETING_BUNDLES: Bundle[] = [
   {
     id: "starter",
     name: "Starter",
+    processHref: "/bundles/marketing",
     price: "$600",
     cadence: "one time",
     summary: "3 ads to get you started.",
@@ -94,6 +124,7 @@ export const MARKETING_BUNDLES: Bundle[] = [
   {
     id: "growth",
     name: "Growth",
+    processHref: "/bundles/marketing",
     price: "$1,800",
     cadence: "per month",
     summary: "8 fresh ads every month, fully managed.",
