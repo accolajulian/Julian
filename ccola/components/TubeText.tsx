@@ -1,7 +1,7 @@
 /**
  * Prices drawn as glass tubes, like the letters of the CCOLA logo: clear glass with a
  * grey edge, a white glint and small dark clamps. A lit copy (glowing CCOLA red) sits on
- * top; when the card gets .is-lit (see TubeLights) it flickers on like the intro and stays.
+ * top; when the card gets .is-lit (see TubeLights) it flickers on like the intro, then dims.
  *
  * Each character is a single-stroke path in a 100-unit-tall box; the layers below
  * stroke that same path at different widths and colours.
