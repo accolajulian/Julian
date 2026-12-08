@@ -14,6 +14,8 @@ export const siteConfig = {
 
   logo: {
     src: "/ccola-logo-transparent.webp",
+    /** The same logo with the glass tubes lit red, shown on hover. */
+    litSrc: "/ccola-logo-lit.webp",
     width: 767,
     height: 188,
     alt: "CCOLA",
