@@ -7,6 +7,10 @@ const FIRST_DELAY_MS = 1100;
 /** Then each next card's price (left to right) comes on this much later. */
 const NEXT_DELAY_MS = 8000;
 
+/** How long the dim takes (matches tube-dim in globals.css). */
+const DIM_MS = 2000;
+/** A price that dimmed comes back on (and stays) this long after it went dark. */
+const RELIGHT_AFTER_MS = 12000;
 /** Below this width the cards stack in one column (see .bundles in globals.css). */
 const STACKED = "(max-width: 900px)";
 
@@ -19,6 +23,9 @@ const STACKED = "(max-width: 900px)";
  * later. Where the cards aren't in a fading section, the clock starts when they scroll in.
  *
  * Stacked (phones): each card's price flickers on as you scroll it onto the screen.
+ *
+ * A card with a glow time (data-tube-hold, the plan's lightSeconds) dims after that many
+ * seconds, stays dark 12 seconds, then flickers back on and stays lit.
  */
 export function TubeLights() {
   useEffect(() => {
@@ -26,9 +33,23 @@ export function TubeLights() {
     const timers: number[] = [];
     const cleanups: (() => void)[] = [];
 
+    const light = (host: HTMLElement) => {
+      host.classList.add("is-lit");
+      const hold = Number(host.dataset.tubeHold);
+      if (!hold) return;
+      timers.push(
+        window.setTimeout(() => {
+          // Back on for good: drop the dim, and restart the flicker.
+          host.classList.remove("tube-host--fades", "is-lit");
+          void host.offsetWidth;
+          host.classList.add("is-lit");
+        }, hold * 1000 + DIM_MS + RELIGHT_AFTER_MS),
+      );
+    };
+
     const start = (list: HTMLElement) => {
       list.querySelectorAll<HTMLElement>(":scope > .tube-host").forEach((host, i) => {
-        timers.push(window.setTimeout(() => host.classList.add("is-lit"), FIRST_DELAY_MS + i * NEXT_DELAY_MS));
+        timers.push(window.setTimeout(() => light(host), FIRST_DELAY_MS + i * NEXT_DELAY_MS));
       });
     };
 
@@ -39,7 +60,8 @@ export function TubeLights() {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
             io.unobserve(entry.target);
-            entry.target.closest(".tube-host")?.classList.add("is-lit");
+            const host = entry.target.closest<HTMLElement>(".tube-host");
+            if (host) light(host);
           }),
         { rootMargin: "0px 0px -20% 0px" },
       );

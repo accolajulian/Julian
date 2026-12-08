@@ -31,6 +31,7 @@ export function BundleCards({
             key={b.id}
             className={`bundle tube-host${b.lightSeconds ? " tube-host--fades" : ""}${b.featured ? " bundle--featured" : ""}${b.processHref && !hideProcess ? " bundle--link" : ""}`}
             style={b.lightSeconds ? ({ "--tube-hold": `${b.lightSeconds}s` } as React.CSSProperties) : undefined}
+            data-tube-hold={b.lightSeconds}
           >
             {b.featured ? <p className="bundle__tag">Most popular</p> : null}
             <h3 className="bundle__name">{b.name}</h3>

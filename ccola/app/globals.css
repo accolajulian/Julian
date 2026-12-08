@@ -2581,6 +2581,16 @@ textarea {
 .inquiry-services__body {
   margin-top: clamp(32px, 5vh, 56px);
 }
+/* Computers: the offer cards sit in the middle of the screen, a little further apart. */
+@media (min-width: 901px) {
+  .inquiry-services__body .bundles {
+    margin-inline: auto;
+  }
+  .inquiry-services__body .bundles--two {
+    max-width: 920px;
+    gap: 40px;
+  }
+}
 
 /* Under the marketing plans: the first 3 months, in the "How we work" timeline style. */
 .plan-months {

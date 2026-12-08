@@ -18,7 +18,10 @@ export type Bundle = {
   includes: string[];
   /** Gets the red outline and a "Most popular" tag. */
   featured?: boolean;
-  /** Seconds the glass-tube price stays lit before dimming. Leave out to keep it lit. */
+  /**
+   * Seconds the glass-tube price stays lit before dimming; 12 seconds after it's off it
+   * flickers back on and stays. Leave out to keep it lit from the start.
+   */
   lightSeconds?: number;
   /** A step-by-step "how it works" page for this offer; makes the card clickable. */
   processHref?: string;
