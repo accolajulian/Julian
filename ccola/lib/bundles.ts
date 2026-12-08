@@ -109,9 +109,9 @@ export const MARKETING_PROCESS: ProcessStep[] = [
 
 /** The 3-month minimum, month by month, then month to month. Shown under the plan cards. */
 export const PLAN_MONTHS: ProcessStep[] = [
-  { icon: "/media/steps/shoot.webp", title: "Set up & launch", text: "Setup, your first shoot, and your first ads go live." },
-  { icon: "/media/steps/strategy.webp", title: "Learn & refine", text: "A new shoot, built on what your first ads taught us." },
-  { icon: "/media/steps/launch.webp", title: "Scale what works", text: "More of what’s winning, less of what isn’t." },
+  { icon: "/media/steps/rocket.webp", title: "Set up & launch", text: "Setup, your first shoot, and your first ads go live." },
+  { icon: "/media/steps/magnifier.webp", title: "Learn & refine", text: "A new shoot, built on what your first ads taught us." },
+  { icon: "/media/steps/trophy.webp", title: "Scale what works", text: "More of what’s winning, less of what isn’t." },
   { icon: "/media/steps/calendar.webp", title: "Month to month", text: "Cancel anytime with 14 days’ notice." },
 ];
 
