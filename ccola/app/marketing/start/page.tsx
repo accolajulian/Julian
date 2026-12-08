@@ -26,7 +26,7 @@ export default function BusinessInquiryPage() {
           note={RETAINER_TERMS}
         />
       }
-      successNote="We’ve received your inquiry. We’ll confirm your location, then email you a time to talk through your goals."
+      successNote="We’ve received your inquiry. Pick a time below for a quick call to talk through your business and your goals."
     />
   );
 }

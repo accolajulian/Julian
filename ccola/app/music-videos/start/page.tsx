@@ -22,7 +22,7 @@ export default function MusicVideoInquiryPage() {
           <p className="bundles__note">{MUSIC_VIDEO_INTRO_NOTE}</p>
         </OfferPeek>
       }
-      successNote="We’ve received your project details. We’ll confirm your location, then email you a time to talk through your ideas."
+      successNote="We’ve received your project details. Pick a time below for a quick call to talk through your song and your ideas."
     />
   );
 }
