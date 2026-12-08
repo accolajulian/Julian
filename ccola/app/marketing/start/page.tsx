@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { InquiryPage } from "@/components/InquiryPage";
 import { OfferPeek } from "@/components/OfferPeek";
-import { MARKETING_BUNDLES, RETAINER_TERMS } from "@/lib/bundles";
+import { MARKETING_BUNDLES, MARKETING_PROCESS, RETAINER_TERMS } from "@/lib/bundles";
 
 export const metadata: Metadata = {
   title: "Grow Your Business",
@@ -18,6 +18,13 @@ export default function BusinessInquiryPage() {
       backLabel="Marketing & Advertising"
       title="Business inquiry"
       lead="Tell us a little about your business. We’ll get back to you by email."
+      process={{
+        eyebrow: "Marketing · How we work",
+        title: "From camera to customers.",
+        lead: "Here’s what happens from the moment you reach out to your ads bringing people in.",
+        steps: MARKETING_PROCESS,
+        cue: "Ready? Tell us about your business",
+      }}
       offer={
         <OfferPeek
           label="What’s included"
@@ -26,7 +33,7 @@ export default function BusinessInquiryPage() {
           note={RETAINER_TERMS}
         />
       }
-      successNote="We’ve received your inquiry. We’ll confirm your location, then email you a time to talk through your goals."
+      successNote="We’ve received your inquiry. Pick a time below for a quick call to talk through your business and your goals."
     />
   );
 }

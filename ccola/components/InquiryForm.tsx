@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CustomSelect } from "@/components/CustomSelect";
 import { SongField } from "@/components/SongField";
+import { ArrowIcon } from "@/components/ArrowIcon";
+import { siteConfig } from "@/site.config";
 import {
   inquiryForms,
   isFieldShown,
@@ -150,6 +152,17 @@ export function InquiryForm({
           </svg>
         </span>
         <p>{successNote}</p>
+        {siteConfig.bookingUrl ? (
+          <a
+            href={siteConfig.bookingUrl}
+            className="button button--red form-success__book"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Book your call</span>
+            <ArrowIcon className="button__icon" />
+          </a>
+        ) : null}
         <Link href="/" className="text-link">
           Back to home
         </Link>

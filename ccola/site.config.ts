@@ -23,6 +23,9 @@ export const siteConfig = {
    * Starting prices shown on each service page, e.g. "$1,500" or "$800/month".
    * Leave a value empty ("") to hide that line entirely.
    */
+  /** Public Cal.com booking page, offered right after an inquiry is sent. Leave "" to hide the button. */
+  bookingUrl: "https://cal.com/ccola",
+
   startingPrices: {
     musicVideo: "$500",
     marketing: "$650 a month",
