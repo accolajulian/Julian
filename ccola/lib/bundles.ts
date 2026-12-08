@@ -127,11 +127,11 @@ export const MARKETING_BUNDLES: Bundle[] = [
       "3 video ads every month",
       "1 static image ad every month",
       "Up to 6 hours on set each month, depending on the job",
-      "3-month minimum, then cancel with 14 days’ notice",
       "Vertical cuts for Reels and Stories",
       "Hooks and ad copy written for you",
       "Facebook & Instagram campaign setup",
       "1 round of revisions",
+      "3-month minimum, then cancel with 14 days’ notice",
     ],
   },
   {
