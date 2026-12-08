@@ -1,7 +1,8 @@
 /**
  * Prices drawn as glass tubes, like the letters of the CCOLA logo: clear glass with a
  * grey edge, a white glint and small dark clamps. A lit copy (glowing CCOLA red) sits on
- * top; when the card gets .is-lit (see TubeLights) it flickers on like the intro, then dims.
+ * top; when the card gets .is-lit (see TubeLights) it flickers on like the intro, and on
+ * cards with a set glow time (.tube-host--fades) it dims after that many seconds.
  *
  * Each character is a single-stroke path in a 100-unit-tall box; the layers below
  * stroke that same path at different widths and colours.
@@ -66,9 +67,11 @@ export function TubeText({ text, className }: { text: string; className?: string
       <svg className="tube-text__off" viewBox={viewBox} aria-hidden="true" focusable="false">
         {layers}
       </svg>
-      <svg className="tube-text__on" viewBox={viewBox} aria-hidden="true" focusable="false">
-        {layers}
-      </svg>
+      <span className="tube-text__lit">
+        <svg className="tube-text__on" viewBox={viewBox} aria-hidden="true" focusable="false">
+          {layers}
+        </svg>
+      </span>
     </span>
   );
 }

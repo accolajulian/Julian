@@ -18,6 +18,8 @@ export type Bundle = {
   includes: string[];
   /** Gets the red outline and a "Most popular" tag. */
   featured?: boolean;
+  /** Seconds the glass-tube price stays lit before dimming. Leave out to keep it lit. */
+  lightSeconds?: number;
   /** A step-by-step "how it works" page for this offer; makes the card clickable. */
   processHref?: string;
 };
@@ -121,6 +123,7 @@ export const PLAN_MONTH_LABELS = ["Month 1", "Month 2", "Month 3", "After that"]
 export const MARKETING_BUNDLES: Bundle[] = [
   {
     id: "starter",
+    lightSeconds: 12,
     name: "Starter",
     processHref: "/bundles/marketing",
     price: "$650",

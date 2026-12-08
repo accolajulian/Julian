@@ -2626,69 +2626,65 @@ textarea {
   width: auto;
   overflow: visible;
 }
-.tube-text__on {
+.tube-text__lit {
   position: absolute;
   top: 0;
   left: 0;
+  line-height: 0;
+}
+.tube-text__on {
   opacity: 0;
   filter: drop-shadow(0 0 2px rgba(246, 6, 1, 0.7)) drop-shadow(0 0 9px rgba(246, 6, 1, 0.45));
 }
-/* Once switched on: flicker on like the intro, stay lit, start dimming 6 seconds after
-   coming on and be back to clear glass at 8 seconds. The flicker is hard cuts, two to four
-   video frames each (on, off, on, off, on, off, on), in the first 0.75s. */
+/* Once switched on: flicker on like the intro and stay lit. The flicker is hard cuts, two
+   to four video frames each (on, off, on, off, on, off, on). */
 .tube-host.is-lit .tube-text__on {
-  animation: tube-cycle 8s linear forwards;
+  opacity: 1;
+  animation: tube-flicker 0.75s linear;
 }
-@keyframes tube-cycle {
+/* Cards with a glow time (--tube-hold, from the plan's lightSeconds) dim over 2 seconds
+   once that time is up, back to clear glass. */
+.tube-host--fades.is-lit .tube-text__lit {
+  animation: tube-dim 2s ease-in-out var(--tube-hold, 12s) forwards;
+}
+@keyframes tube-flicker {
   0%,
-  1.2% {
+  13% {
     opacity: 1;
   }
-  1.21%,
-  2.5% {
+  13.01%,
+  27% {
     opacity: 0;
   }
-  2.51%,
-  3.55% {
+  27.01%,
+  38% {
     opacity: 1;
   }
-  3.56%,
-  5.25% {
+  38.01%,
+  56% {
     opacity: 0;
   }
-  5.26%,
-  6.25% {
+  56.01%,
+  67% {
     opacity: 1;
   }
-  6.26%,
-  7.5% {
+  67.01%,
+  80% {
     opacity: 0;
   }
-  7.51% {
-    opacity: 1;
-  }
-  75% {
-    opacity: 1;
-    animation-timing-function: ease-in-out;
-  }
+  80.01%,
   100% {
-    opacity: 0;
+    opacity: 1;
   }
 }
-/* Reduce motion: no flicker, just on, then the same slow dim. */
-@keyframes tube-cycle-calm {
-  0%,
-  75% {
-    opacity: 1;
-    animation-timing-function: ease-in-out;
-  }
-  100% {
+@keyframes tube-dim {
+  to {
     opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .tube-host.is-lit .tube-text__on {
-    animation-name: tube-cycle-calm;
+    animation: none;
   }
 }
 .tube-text path {
