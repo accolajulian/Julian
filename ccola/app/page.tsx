@@ -96,7 +96,7 @@ export default function HomePage() {
               and leaves a lasting impression.
             </p>
             <p className="home-about__close">
-              Because great work isn’t just seen. It’s felt, and it’s remembered…
+              <RedDot text="Because great work isn’t just seen. It’s felt, and it’s remembered." />
             </p>
             <HoverVideo
               autoplay
