@@ -3,9 +3,9 @@
 import { useEffect } from "react";
 
 /** The first card's price flickers on this long after the plans start to appear. */
-const FIRST_DELAY_MS = 1100;
+const FIRST_DELAY_MS = 1500;
 /** Then each next card's price (left to right) comes on this much later. */
-const NEXT_DELAY_MS = 8000;
+const NEXT_DELAY_MS = 11500;
 
 /** How long the dim takes (matches tube-dim in globals.css). */
 const DIM_MS = 2000;
