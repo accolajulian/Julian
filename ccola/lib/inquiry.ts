@@ -21,32 +21,33 @@ export type FieldDef = {
   /** Spans the full row on wider screens. */
   wide?: boolean;
   /** Only shown (and only required) when another field has this value. */
-  showIf?: { field: string; equals: string };
+  showIf?: { field: string; equals?: string; notIn?: readonly string[] };
   /** Choosing this value stops the inquiry, with this message instead of the send button. */
   stopIf?: { equals: string; message: string };
 };
 
-/** CCOLA shoots in Wisconsin and the Chicago area; anywhere else needs travel covered. */
-export const AREA_OPTIONS = ["Wisconsin", "Chicago area", "Somewhere else"] as const;
-export const OUTSIDE_AREA = "Somewhere else";
+/** US states (and DC) for the State dropdown. */
+export const US_STATES = [
+  "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware",
+  "District of Columbia", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas",
+  "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi",
+  "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York",
+  "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island",
+  "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington",
+  "West Virginia", "Wisconsin", "Wyoming",
+] as const;
+
+/** CCOLA shoots in Wisconsin and the Chicago area (Illinois); anywhere else needs travel covered. */
+export const HOME_STATES = ["Wisconsin", "Illinois"] as const;
 export const TRAVEL_OPTIONS = ["Yes, I can cover travel", "No"] as const;
 
 /**
- * Where the client is: area (Wisconsin, Chicago, elsewhere), then city and state as
- * separate fields, and a travel question for anywhere else. Business inquiries also
+ * Where the client is: city and state (a dropdown), and a travel question that only
+ * appears when the state is outside Wisconsin and Illinois. Business inquiries also
  * get an optional street address.
  */
 function locationFields({ street, cityPlaceholder }: { street?: boolean; cityPlaceholder: string }): FieldDef[] {
   return [
-    {
-      name: "area",
-      label: "Where are you located?",
-      kind: "select",
-      required: true,
-      options: AREA_OPTIONS,
-      hint: "We’re based in Wisconsin and Chicago.",
-      maxLength: 40,
-    },
     ...(street
       ? [
           {
@@ -73,11 +74,11 @@ function locationFields({ street, cityPlaceholder }: { street?: boolean; cityPla
     {
       name: "state",
       label: "State",
-      kind: "text",
+      kind: "select",
       required: true,
-      autoComplete: "address-level1",
-      placeholder: "e.g. WI",
-      maxLength: 60,
+      options: US_STATES,
+      hint: "We’re based in Wisconsin and the Chicago area.",
+      maxLength: 40,
     },
     {
       name: "travel",
@@ -88,7 +89,7 @@ function locationFields({ street, cityPlaceholder }: { street?: boolean; cityPla
       hint: "Outside Wisconsin and Chicago, flights and lodging are added to the project cost.",
       maxLength: 40,
       wide: true,
-      showIf: { field: "area", equals: OUTSIDE_AREA },
+      showIf: { field: "state", notIn: HOME_STATES },
       stopIf: {
         equals: "No",
         message:
@@ -125,7 +126,6 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
       { name: "name", label: "Name", kind: "text", required: true, autoComplete: "name", maxLength: 120 },
       { name: "email", label: "Email address", kind: "email", required: true, autoComplete: "email", maxLength: 200 },
       { name: "artistName", label: "Artist or stage name", kind: "text", required: true, maxLength: 120 },
-      ...locationFields({ cityPlaceholder: "e.g. Milwaukee" }),
       {
         name: "links",
         label: "Social media or music links",
@@ -134,6 +134,7 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
         placeholder: "Instagram, Spotify, YouTube…",
         maxLength: 500,
       },
+      ...locationFields({ cityPlaceholder: "e.g. Milwaukee" }),
       {
         name: "song",
         label: "Your song",
@@ -265,8 +266,10 @@ export function validateField(field: FieldDef, rawValue: unknown): string | null
 /** Whether a field is shown, given the other answers. Hidden fields are skipped and left blank. */
 export function isFieldShown(field: FieldDef, values: Record<string, unknown>): boolean {
   if (!field.showIf) return true;
-  const v = values[field.showIf.field];
-  return typeof v === "string" && v.trim() === field.showIf.equals;
+  const raw = values[field.showIf.field];
+  const v = typeof raw === "string" ? raw.trim() : "";
+  if (field.showIf.notIn) return v !== "" && !field.showIf.notIn.includes(v);
+  return v === field.showIf.equals;
 }
 
 /** The stop message, if an answer means the inquiry can't go ahead. */
