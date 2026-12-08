@@ -119,7 +119,7 @@ export const PLAN_MONTHS: ProcessStep[] = [
   { icon: "/media/steps/rocket.webp", title: "Set up & launch", text: "Setup, your first shoot, and your first ads go live." },
   { icon: "/media/steps/magnifier.webp", title: "Learn & refine", text: "A new shoot, built on what your first ads taught us." },
   { icon: "/media/steps/trophy.webp", title: "Scale what works", text: "More of what’s winning, less of what isn’t." },
-  { icon: "/media/steps/calendar.webp", title: "Month to month", text: "Cancel anytime with 14 days’ notice." },
+  { icon: "/media/steps/calendar.webp", title: "Month to month", text: "Cancel anytime, 14 days before your next billing date." },
 ];
 
 /** The labels over each month in PLAN_MONTHS. */
@@ -144,7 +144,7 @@ export const MARKETING_BUNDLES: Bundle[] = [
       "Hooks and ad copy written for you",
       "Facebook & Instagram campaign setup",
       "1 round of revisions",
-      "3-month minimum, then cancel with 14 days’ notice",
+      "3-month minimum, then cancel with 14 days’ notice before your next bill",
     ],
   },
   {
@@ -166,7 +166,7 @@ export const MARKETING_BUNDLES: Bundle[] = [
       "Audience targeting and optimization",
       "Reporting call every two weeks",
       "2 rounds of revisions",
-      "3-month minimum, then cancel with 14 days’ notice",
+      "3-month minimum, then cancel with 14 days’ notice before your next bill",
     ],
   },
 ];
@@ -187,7 +187,7 @@ export const RETAINER_CYCLE: { title: string; text: string }[] = [
 ];
 
 export const RETAINER_TERMS =
-  "3-month minimum, since ads need a few weeks of data to find their winners. Then cancel anytime with 14 days’ written notice. Each month is paid at the start of the month. Setup is $300 on Starter or $500 on Growth, waived if you prepay all 3 months. Ad spend never goes through us: your card is connected to your Meta ads account, and Meta charges it directly each month.";
+  "3-month minimum, since ads need a few weeks of data to find their winners. Billing starts the day you sign, then monthly on that date, and each month is paid in advance. We aim to shoot within 2 weeks of signing. After the 3 months, cancel anytime by letting us know in writing at least 14 days before your next billing date. Setup is $300 on Starter or $500 on Growth, waived if you prepay all 3 months. Ad spend never goes through us: your card is connected to your Meta ads account, and Meta charges it directly each month.";
 
 /** Shown under the marketing bundles. */
 export const AD_SPEND_NOTE =
