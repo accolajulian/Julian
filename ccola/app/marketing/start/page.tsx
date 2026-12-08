@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { InquiryPage } from "@/components/InquiryPage";
-import { OfferPeek } from "@/components/OfferPeek";
+import { BundleCards } from "@/components/BundleCards";
 import { MARKETING_BUNDLES, MARKETING_PROCESS, RETAINER_TERMS } from "@/lib/bundles";
 
 export const metadata: Metadata = {
@@ -23,16 +23,15 @@ export default function BusinessInquiryPage() {
         title: "From camera to customers.",
         lead: "Here’s what happens from the moment you reach out to your ads bringing people in.",
         steps: MARKETING_PROCESS,
+        cue: "See the plans",
+      }}
+      services={{
+        eyebrow: "Marketing · Plans",
+        title: "Pick your plan.",
+        lead: "Two monthly plans. Not sure which fits? Pick “Not sure yet” in the form and we’ll figure it out on the call.",
+        content: <BundleCards hideProcess bundles={MARKETING_BUNDLES} note={RETAINER_TERMS} />,
         cue: "Ready? Tell us about your business",
       }}
-      offer={
-        <OfferPeek
-          label="What’s included"
-          price="from $650 / month"
-          bundles={MARKETING_BUNDLES}
-          note={RETAINER_TERMS}
-        />
-      }
       successNote="We’ve received your inquiry. Pick a time below for a quick call to talk through your business and your goals."
     />
   );

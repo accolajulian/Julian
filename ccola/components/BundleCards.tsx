@@ -7,12 +7,15 @@ export function BundleCards({
   bundles,
   startHref,
   note,
+  hideProcess,
 }: {
   bundles: Bundle[];
   /** Adds a "Start a Project" button to each card. */
   startHref?: string;
   /** A line under the cards, e.g. that ad spend is separate. */
   note?: string;
+  /** Leave out the "See the process" link, e.g. when the process is already on the page. */
+  hideProcess?: boolean;
 }) {
   return (
     <>
@@ -20,7 +23,7 @@ export function BundleCards({
         {bundles.map((b) => (
           <li
             key={b.id}
-            className={`bundle${b.featured ? " bundle--featured" : ""}${b.processHref ? " bundle--link" : ""}`}
+            className={`bundle${b.featured ? " bundle--featured" : ""}${b.processHref && !hideProcess ? " bundle--link" : ""}`}
           >
             {b.featured ? <p className="bundle__tag">Most popular</p> : null}
             <h3 className="bundle__name">{b.name}</h3>
@@ -36,7 +39,7 @@ export function BundleCards({
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            {b.processHref ? (
+            {b.processHref && !hideProcess ? (
               <Link href={b.processHref} className="bundle__process">
                 See the process
                 <ArrowIcon className="button__icon" />
