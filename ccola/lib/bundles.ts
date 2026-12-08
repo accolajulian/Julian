@@ -108,11 +108,15 @@ export const MARKETING_PROCESS: ProcessStep[] = [
 ];
 
 /** The 3-month minimum, month by month, then month to month. Shown under the plan cards. */
-export const PLAN_MONTHS: { title: string; text: string }[] = [
-  { title: "Set up & launch", text: "Setup, your first shoot, and your first ads go live." },
-  { title: "Learn & refine", text: "A new shoot, built on what your first ads taught us." },
-  { title: "Scale what works", text: "More of what’s winning, less of what isn’t." },
+export const PLAN_MONTHS: ProcessStep[] = [
+  { icon: "/media/steps/shoot.webp", title: "Set up & launch", text: "Setup, your first shoot, and your first ads go live." },
+  { icon: "/media/steps/strategy.webp", title: "Learn & refine", text: "A new shoot, built on what your first ads taught us." },
+  { icon: "/media/steps/launch.webp", title: "Scale what works", text: "More of what’s winning, less of what isn’t." },
+  { icon: "/media/steps/calendar.webp", title: "Month to month", text: "Cancel anytime with 14 days’ notice." },
 ];
+
+/** The labels over each month in PLAN_MONTHS. */
+export const PLAN_MONTH_LABELS = ["Month 1", "Month 2", "Month 3", "After that"];
 
 export const MARKETING_BUNDLES: Bundle[] = [
   {
@@ -173,7 +177,7 @@ export const RETAINER_CYCLE: { title: string; text: string }[] = [
 ];
 
 export const RETAINER_TERMS =
-  "Both plans are monthly with a 3-month minimum, since ads need a few weeks of data to find their winners. After that, you can cancel anytime with 14 days’ written notice before the next month starts. There’s a one-time setup fee to start: $300 on Starter, $500 on Growth. Each month is paid in full at the start of the month. Prepay all 3 months and the setup fee is waived. Ad spend stays separate and goes directly to Meta.";
+  "3-month minimum, since ads need a few weeks of data to find their winners. Then cancel anytime with 14 days’ written notice. Each month is paid at the start of the month. Setup is $300 on Starter or $500 on Growth, waived if you prepay all 3 months. Ad spend goes directly to Meta.";
 
 /** Shown under the marketing bundles. */
 export const AD_SPEND_NOTE =

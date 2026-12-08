@@ -2536,110 +2536,33 @@ textarea {
   margin-top: clamp(32px, 5vh, 56px);
 }
 
-/* Under the marketing plans: the first 3 months as a thin line with small red balls. */
+/* Under the marketing plans: the first 3 months, in the "How we work" timeline style. */
 .plan-months {
-  max-width: 820px;
-  margin-top: 40px;
+  margin-top: clamp(48px, 7vh, 72px);
 }
 .plan-months__label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
 }
-.plan-months__list {
-  list-style: none;
-  margin: 18px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+.plan-months .timeline {
+  --icon: 120px;
+  margin-top: 28px;
 }
-.plan-months__item {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-top: 26px;
+/* The last stop is open-ended, so its stretch of thread fades out. */
+.plan-months .timeline::before {
+  background: linear-gradient(90deg, rgba(245, 2, 2, 0.15), rgba(245, 2, 2, 0.55) 60%, rgba(245, 2, 2, 0.05));
 }
-/* The line runs from each dot to the next one. */
-.plan-months__item::before {
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: 0;
-  right: -20px;
-  border-top: 1px solid var(--line-strong);
-}
-.plan-months__item:nth-last-child(2)::before {
-  border-top-style: dashed;
-}
-.plan-months__item--after::before {
-  right: 0;
-  border-top: 1px dashed var(--line-strong);
-  mask-image: linear-gradient(to right, #000, transparent);
-  -webkit-mask-image: linear-gradient(to right, #000, transparent);
-}
-.plan-months__dot {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: url("/red-dot.webp") center / cover no-repeat;
-}
-.plan-months__item--after .plan-months__dot {
-  background: var(--bg);
-  border: 1px solid var(--line-strong);
-}
-.plan-months__month {
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.plan-months__title {
-  margin-top: 2px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--ink);
-}
-.plan-months__desc {
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--ink-2);
-}
-/* Phones: the line runs down the left with the text beside each dot. */
-@media (max-width: 700px) {
-  .plan-months__list {
-    grid-template-columns: 1fr;
-    gap: 0;
+@media (max-width: 860px) {
+  .plan-months .timeline {
+    --icon: 80px;
   }
-  .plan-months__item {
-    padding: 0 0 22px 26px;
+  .plan-months .timeline::before {
+    background: linear-gradient(180deg, rgba(245, 2, 2, 0.15), rgba(245, 2, 2, 0.55) 60%, rgba(245, 2, 2, 0.05));
   }
-  .plan-months__item::before,
-  .plan-months__item--after::before {
-    top: 0;
-    bottom: 0;
-    left: 5px;
-    right: auto;
-    border-top: 0;
-    border-left: 1px solid var(--line-strong);
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-  .plan-months__item:nth-last-child(2)::before {
-    border-left-style: dashed;
-  }
-  .plan-months__item--after::before {
-    border-left-style: dashed;
-    mask-image: linear-gradient(to bottom, #000, transparent);
-    -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
-  }
-  .plan-months__dot {
-    top: 4px;
-  }
+}
+.plan-months + .bundles__note {
+  margin-top: clamp(36px, 5vh, 52px);
 }
