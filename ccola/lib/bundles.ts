@@ -128,7 +128,7 @@ export const PLAN_MONTH_LABELS = ["Month 1", "Month 2", "Month 3", "After that"]
 export const MARKETING_BUNDLES: Bundle[] = [
   {
     id: "starter",
-    lightSeconds: 12,
+    lightSeconds: 9,
     name: "Starter",
     processHref: "/bundles/marketing",
     price: "$650",
