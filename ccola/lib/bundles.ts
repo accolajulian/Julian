@@ -107,6 +107,13 @@ export const MARKETING_PROCESS: ProcessStep[] = [
   },
 ];
 
+/** The 3-month minimum, month by month. Shown between the two plan cards. */
+export const PLAN_MONTHS: { title: string; text: string }[] = [
+  { title: "Set up & launch", text: "Setup, your first shoot, and your first ads go live." },
+  { title: "Learn & refine", text: "A new shoot, built on what your first ads taught us." },
+  { title: "Scale what works", text: "More of what’s winning. After this, stay month to month." },
+];
+
 export const MARKETING_BUNDLES: Bundle[] = [
   {
     id: "starter",
