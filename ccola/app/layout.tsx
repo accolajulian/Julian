@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  // The name under the icon when someone adds the site to their iPhone home screen.
+  appleWebApp: { title: siteConfig.name },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
