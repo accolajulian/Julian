@@ -82,9 +82,21 @@ export default function HomePage() {
           <div className="home-about__body">
             <p className="home-about__tagline"><RedDot text={siteConfig.tagline} /></p>
             <p>
-              {siteConfig.name} is a storytelling studio. For businesses, we turn what makes you
-              different into video ads and run them on Facebook and Instagram. For artists, we turn
-              your song into a music video. Same craft, two kinds of story.
+              There’s something beautiful about making someone feel something without saying a
+              word. A single frame, a piece of music, a moment that might otherwise go unnoticed.
+            </p>
+            <p>
+              I’m Julian, the creative behind {siteConfig.name}. In a world where everything is
+              fighting for our attention, I want to create something worth giving it to.
+            </p>
+            <p>
+              Behind every artist, brand, and business is a story worth telling. My purpose is to
+              bring yours to life through meaningful, personal, and impactful visuals. To create
+              something that doesn’t just capture attention, but evokes emotion, builds connection,
+              and leaves a lasting impression.
+            </p>
+            <p className="home-about__close">
+              Because great work isn’t just seen. It’s felt, and it’s remembered…
             </p>
             <HoverVideo
               autoplay
