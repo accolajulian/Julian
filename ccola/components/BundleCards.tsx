@@ -43,7 +43,7 @@ export function BundleCards({
             <p className="bundle__tax">Plus applicable sales tax</p>
             {b.adBudget ? (
               <p className="bundle__ad-budget">
-                Recommended ad budget: <strong>{b.adBudget}</strong>, paid directly to Meta
+                Recommended ad budget: <strong>{b.adBudget}</strong>, charged by Meta to your card
               </p>
             ) : null}
             <p className="bundle__summary">{b.summary}</p>
