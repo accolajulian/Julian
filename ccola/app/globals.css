@@ -2615,7 +2615,7 @@ textarea {
 
 /* Prices as glass tubes (components/TubeText.tsx), like the letters of the logo.
    The clear-glass copy sits underneath; the lit copy on top is hidden until the card gets
-   .is-lit, then it flickers on like the intro (on, off, on, off, on, off, on) and stays. */
+   .is-lit, then it flickers on like the intro, glows, and fades back off. */
 .tube-text {
   position: relative;
   display: inline-block;
@@ -2633,44 +2633,62 @@ textarea {
   opacity: 0;
   filter: drop-shadow(0 0 2px rgba(246, 6, 1, 0.7)) drop-shadow(0 0 9px rgba(246, 6, 1, 0.45));
 }
+/* Once switched on: flicker on like the intro, stay lit, start dimming 6 seconds after
+   coming on and be back to clear glass at 8 seconds. The flicker is hard cuts, two to four
+   video frames each (on, off, on, off, on, off, on), in the first 0.75s. */
 .tube-host.is-lit .tube-text__on {
-  opacity: 1;
-  animation: tube-flicker 0.75s linear;
+  animation: tube-cycle 8s linear forwards;
 }
-/* Hard cuts, two to four video frames each, like the intro's flicker. */
-@keyframes tube-flicker {
+@keyframes tube-cycle {
   0%,
-  13% {
+  1.2% {
     opacity: 1;
   }
-  13.01%,
-  27% {
+  1.21%,
+  2.5% {
     opacity: 0;
   }
-  27.01%,
-  38% {
+  2.51%,
+  3.55% {
     opacity: 1;
   }
-  38.01%,
-  56% {
+  3.56%,
+  5.25% {
     opacity: 0;
   }
-  56.01%,
-  67% {
+  5.26%,
+  6.25% {
     opacity: 1;
   }
-  67.01%,
-  80% {
+  6.26%,
+  7.5% {
     opacity: 0;
   }
-  80.01%,
+  7.51% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
   100% {
+    opacity: 0;
+  }
+}
+/* Reduce motion: no flicker, just on, then the same slow dim. */
+@keyframes tube-cycle-calm {
+  0%,
+  75% {
     opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .tube-host.is-lit .tube-text__on {
-    animation: none;
+    animation-name: tube-cycle-calm;
   }
 }
 .tube-text path {

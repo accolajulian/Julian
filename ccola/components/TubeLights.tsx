@@ -10,7 +10,7 @@ const NEXT_DELAY_MS = 8000;
 /**
  * Switches on the glass-tube prices when the plans appear: the first card flickers on
  * (like the intro) 1.1 seconds after the plans section starts fading in, then each next
- * card 8 seconds later. Once on, they stay on.
+ * card 8 seconds later. Each glows for 6 seconds, then dims back to clear glass by 8 (CSS).
  *
  * "Appear" is the moment the section's fade-in starts (FadeInOnScroll sets
  * data-state="shown"). Where the cards aren't in a fading section, it's when they
