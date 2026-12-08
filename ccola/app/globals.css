@@ -232,6 +232,41 @@ textarea {
   width: 184px;
   height: auto;
 }
+/* Hover: the glass tubes light up red, with a quick neon flicker as they come on. */
+.site-header__logo {
+  position: relative;
+}
+.site-header__logo .site-header__logo-lit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgba(246, 6, 1, 0.65)) drop-shadow(0 0 10px rgba(246, 6, 1, 0.4));
+  transition: opacity 0.35s var(--ease);
+}
+@media (hover: hover) {
+  .site-header__logo:hover .site-header__logo-lit {
+    opacity: 1;
+    animation: neon-on 0.55s linear;
+  }
+}
+.site-header__logo:focus-visible .site-header__logo-lit {
+  opacity: 1;
+}
+@keyframes neon-on {
+  0% { opacity: 0; }
+  12% { opacity: 0.9; }
+  20% { opacity: 0.15; }
+  34% { opacity: 1; }
+  44% { opacity: 0.45; }
+  60%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header__logo:hover .site-header__logo-lit {
+    animation: none;
+  }
+}
 
 .site-nav ul {
   display: flex;
@@ -2576,4 +2611,92 @@ textarea {
 }
 .plan-months + .bundles__note {
   margin-top: clamp(36px, 5vh, 52px);
+}
+
+/* Prices as glass tubes (components/TubeText.tsx), like the letters of the logo.
+   Off: clear glass. On (hovering the card, or .is-lit): the tubes glow CCOLA red. */
+.tube-text {
+  display: inline-block;
+  line-height: 0;
+}
+.tube-text svg {
+  height: 1.25em;
+  width: auto;
+  overflow: visible;
+  transition: filter 0.4s var(--ease);
+}
+.tube-text path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+.tube__edge path {
+  stroke: #8c8c8c;
+  stroke-width: 15;
+}
+.tube__glass path {
+  stroke: #f1f1f1;
+  stroke-width: 12;
+}
+.tube__core path {
+  stroke: #ffffff;
+  stroke-width: 4.5;
+}
+.tube__shade path {
+  stroke: #b3b3b3;
+  stroke-width: 2;
+}
+.tube__glint path {
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+.tube__clamps path {
+  stroke: #6e6e6e;
+  stroke-width: 15.5;
+  stroke-linecap: butt;
+  stroke-dasharray: 2.2 95;
+  stroke-dashoffset: -30;
+  opacity: 0.85;
+}
+.tube-host:hover .tube-text svg,
+.tube-host:focus-within .tube-text svg,
+.tube-host.is-lit .tube-text svg {
+  filter: drop-shadow(0 0 2px rgba(246, 6, 1, 0.7)) drop-shadow(0 0 9px rgba(246, 6, 1, 0.45));
+  animation: neon-on 0.55s linear;
+}
+.tube-host:hover .tube__edge path,
+.tube-host:focus-within .tube__edge path,
+.tube-host.is-lit .tube__edge path {
+  stroke: #b80000;
+}
+.tube-host:hover .tube__glass path,
+.tube-host:focus-within .tube__glass path,
+.tube-host.is-lit .tube__glass path {
+  stroke: var(--red);
+}
+.tube-host:hover .tube__core path,
+.tube-host:focus-within .tube__core path,
+.tube-host.is-lit .tube__core path {
+  stroke: #ff8a7e;
+}
+.tube-host:hover .tube__shade path,
+.tube-host:focus-within .tube__shade path,
+.tube-host.is-lit .tube__shade path {
+  stroke: #c00000;
+}
+.tube-host:hover .tube__glint path,
+.tube-host:focus-within .tube__glint path,
+.tube-host.is-lit .tube__glint path {
+  stroke: #ffd9d4;
+}
+.tube-host:hover .tube__clamps path,
+.tube-host:focus-within .tube__clamps path,
+.tube-host.is-lit .tube__clamps path {
+  stroke: #5a0a08;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tube-host .tube-text svg {
+    animation: none !important;
+  }
 }

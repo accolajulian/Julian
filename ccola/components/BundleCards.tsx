@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Bundle } from "@/lib/bundles";
 import { ArrowIcon } from "./ArrowIcon";
+import { TubeLights } from "./TubeLights";
+import { TubeText } from "./TubeText";
 
 /** The bundle cards on a service page. The details are settled on the call, not in the form. */
 export function BundleCards({
@@ -27,12 +29,12 @@ export function BundleCards({
         {bundles.map((b) => (
           <li
             key={b.id}
-            className={`bundle${b.featured ? " bundle--featured" : ""}${b.processHref && !hideProcess ? " bundle--link" : ""}`}
+            className={`bundle tube-host${b.featured ? " bundle--featured" : ""}${b.processHref && !hideProcess ? " bundle--link" : ""}`}
           >
             {b.featured ? <p className="bundle__tag">Most popular</p> : null}
             <h3 className="bundle__name">{b.name}</h3>
             <p className="bundle__price">
-              <span>{b.price}</span>
+              <TubeText text={b.price} className="bundle__amount" />
               <span className="bundle__cadence">{b.cadence}</span>
             </p>
             {b.priceNote ? <p className="bundle__price-note">{b.priceNote}</p> : null}
@@ -58,6 +60,7 @@ export function BundleCards({
           </li>
         ))}
       </ul>
+      <TubeLights />
       {after}
       {note ? <p className="bundles__note">{note}</p> : null}
     </>
