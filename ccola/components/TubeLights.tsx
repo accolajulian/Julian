@@ -7,14 +7,18 @@ const FIRST_DELAY_MS = 1100;
 /** Then each next card's price (left to right) comes on this much later. */
 const NEXT_DELAY_MS = 8000;
 
+/** Below this width the cards stack in one column (see .bundles in globals.css). */
+const STACKED = "(max-width: 900px)";
+
 /**
- * Switches on the glass-tube prices when the plans appear: the first card flickers on
- * (like the intro) 1.1 seconds after the plans section starts fading in, then each next
- * card 8 seconds later. Each glows for 6 seconds, then dims back to clear glass by 8 (CSS).
+ * Switches on the glass-tube prices; each flickers on like the intro. How long it then
+ * stays lit is up to the card (CSS: --tube-hold, from the plan's lightSeconds).
  *
- * "Appear" is the moment the section's fade-in starts (FadeInOnScroll sets
- * data-state="shown"). Where the cards aren't in a fading section, it's when they
- * scroll into view.
+ * Side by side (computers): the first card flickers on 1.1 seconds after the plans section
+ * starts fading in (FadeInOnScroll sets data-state="shown"), then each next card 8 seconds
+ * later. Where the cards aren't in a fading section, the clock starts when they scroll in.
+ *
+ * Stacked (phones): each card's price flickers on as you scroll it onto the screen.
  */
 export function TubeLights() {
   useEffect(() => {
@@ -28,7 +32,23 @@ export function TubeLights() {
       });
     };
 
+    const stacked = matchMedia(STACKED).matches;
+    const lightOnScroll = (list: HTMLElement) => {
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            io.unobserve(entry.target);
+            entry.target.closest(".tube-host")?.classList.add("is-lit");
+          }),
+        { rootMargin: "0px 0px -20% 0px" },
+      );
+      list.querySelectorAll(":scope > .tube-host .tube-text").forEach((price) => io.observe(price));
+      cleanups.push(() => io.disconnect());
+    };
+
     const arm = (list: HTMLElement) => {
+      if (stacked) return lightOnScroll(list);
       const fade = list.closest<HTMLElement>(".scroll-fade");
       const fading = fade && fade.dataset.state !== "static";
       if (fade && fading) {
