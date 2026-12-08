@@ -28,7 +28,7 @@ export default function BusinessInquiryPage() {
       }}
       services={{
         eyebrow: "Marketing · Plans",
-        title: "Pick your plan.",
+        title: "See the offers.",
         lead: "Two monthly plans. Not sure which fits? Pick “Not sure yet” in the form and we’ll figure it out on the call.",
         content: <BundleCards hideProcess after={<PlanMonths />} bundles={MARKETING_BUNDLES} note={RETAINER_TERMS} />,
         cue: "Ready? Tell us about your business",
