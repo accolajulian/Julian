@@ -44,7 +44,7 @@ export const MUSIC_VIDEO_PROCESS: ProcessStep[] = [
   {
     icon: "/media/steps/shoot.webp",
     title: "Shoot day",
-    text: "Up to 5 hours filming the shots we planned together. Once the plan is done, we wrap.",
+    text: "Up to 5 hours filming every shot we planned together. When the shot list is done, the shoot is done.",
   },
   {
     icon: "/media/steps/deliver.webp",
@@ -93,12 +93,12 @@ export const MARKETING_PROCESS: ProcessStep[] = [
   {
     icon: "/media/steps/book.webp",
     title: "Lock it in",
-    text: "You sign the agreement, then pay the setup fee and your first month before we start. After that, each month is paid at the start of the month.",
+    text: "You sign the agreement and pay the setup fee plus your first month before we start. Plans run for at least 3 months, and each month is paid at the start of the month.",
   },
   {
     icon: "/media/steps/shoot.webp",
     title: "Shoot day",
-    text: "I or a member of my team will be with you for up to 6 hours, depending on the job, filming the shots we planned at your business. Once the plan is done, we wrap.",
+    text: "I or a member of my team will spend up to 6 hours at your business, depending on the job, filming every shot we planned. When the shot list is done, the shoot is done.",
   },
   {
     icon: "/media/steps/launch.webp",
@@ -120,7 +120,7 @@ export const MARKETING_BUNDLES: Bundle[] = [
       "3 video ads every month",
       "1 static image ad every month",
       "Up to 6 hours on set each month, depending on the job",
-      "3-month minimum",
+      "3-month minimum, then cancel with 14 days’ notice",
       "Vertical cuts for Reels and Stories",
       "Hooks and ad copy written for you",
       "Facebook & Instagram campaign setup",
@@ -145,7 +145,7 @@ export const MARKETING_BUNDLES: Bundle[] = [
       "Audience targeting and optimization",
       "Reporting call every two weeks",
       "2 rounds of revisions",
-      "3-month minimum",
+      "3-month minimum, then cancel with 14 days’ notice",
     ],
   },
 ];
@@ -166,7 +166,7 @@ export const RETAINER_CYCLE: { title: string; text: string }[] = [
 ];
 
 export const RETAINER_TERMS =
-  "Both plans are monthly with a 3-month minimum, since ads need a few weeks of data to find their winners. There’s a one-time setup fee to start: $300 on Starter, $500 on Growth. Each month is paid in full at the start of the month. Prepay all 3 months and the setup fee is waived. Ad spend stays separate and goes directly to Meta.";
+  "Both plans are monthly with a 3-month minimum, since ads need a few weeks of data to find their winners. After that, you can cancel anytime with 14 days’ written notice before the next month starts. There’s a one-time setup fee to start: $300 on Starter, $500 on Growth. Each month is paid in full at the start of the month. Prepay all 3 months and the setup fee is waived. Ad spend stays separate and goes directly to Meta.";
 
 /** Shown under the marketing bundles. */
 export const AD_SPEND_NOTE =
