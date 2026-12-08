@@ -2398,74 +2398,6 @@ textarea {
   }
 }
 
-/* "What's included" panel above the inquiry forms (OfferPeek). Closed by default. */
-.offer-peek {
-  margin: -16px 0 48px;
-  border: 1px solid var(--line);
-}
-.offer-peek__summary {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 22px;
-  cursor: pointer;
-  list-style: none;
-}
-.offer-peek__summary::-webkit-details-marker {
-  display: none;
-}
-.offer-peek__label {
-  font-weight: 500;
-}
-.offer-peek__price {
-  margin-left: auto;
-  font-size: 14px;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.offer-peek__icon {
-  position: relative;
-  flex: none;
-  width: 14px;
-  height: 14px;
-}
-.offer-peek__icon::before,
-.offer-peek__icon::after {
-  content: "";
-  position: absolute;
-  top: 6px;
-  left: 0;
-  width: 14px;
-  height: 2px;
-  background: var(--accent);
-  transition: transform 0.25s var(--ease);
-}
-.offer-peek__icon::after {
-  transform: rotate(90deg);
-}
-.offer-peek[open] .offer-peek__icon::after {
-  transform: rotate(0deg);
-}
-.offer-peek__summary:hover .offer-peek__label {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.offer-peek__body {
-  padding: 0 22px 24px;
-  border-top: 1px solid var(--line);
-}
-.offer-peek__body .bundles {
-  margin-top: 24px;
-}
-@media (max-width: 560px) {
-  .offer-peek__summary {
-    padding: 16px;
-  }
-  .offer-peek__body {
-    padding: 0 16px 20px;
-  }
-}
-
 /* "How we work" on the service pages: the five-step timeline, full width. */
 .how-we-work__label {
   position: static;
@@ -2567,9 +2499,6 @@ textarea {
   padding-top: clamp(48px, 8vh, 88px);
   border-top: 1px solid var(--line);
 }
-.inquiry__offer {
-  margin-bottom: 0;
-}
 .scroll-fade[data-state="waiting"] {
   opacity: 0;
   transform: translateY(28px);
@@ -2588,5 +2517,129 @@ textarea {
 @media (min-width: 861px) {
   .inquiry-process__cue {
     margin-top: clamp(28px, 4vh, 48px);
+  }
+}
+
+/* Inquiry pages: the services sit between the process and the form, and fade in too. */
+.inquiry-services {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+  padding-top: clamp(48px, 8vh, 88px);
+  border-top: 1px solid var(--line);
+}
+.inquiry-services .inquiry-process__head {
+  margin-top: 0;
+}
+.inquiry-services__title {
+  font-size: clamp(32px, 4.4vw, 56px);
+}
+.inquiry-services__body {
+  margin-top: clamp(32px, 5vh, 56px);
+}
+
+/* Under the marketing plans: the first 3 months as a thin line with small red balls. */
+.plan-months {
+  max-width: 820px;
+  margin-top: 40px;
+}
+.plan-months__label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.plan-months__list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.plan-months__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 26px;
+}
+/* The line runs from each dot to the next one. */
+.plan-months__item::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  right: -20px;
+  border-top: 1px solid var(--line-strong);
+}
+.plan-months__item:nth-last-child(2)::before {
+  border-top-style: dashed;
+}
+.plan-months__item--after::before {
+  right: 0;
+  border-top: 1px dashed var(--line-strong);
+  mask-image: linear-gradient(to right, #000, transparent);
+  -webkit-mask-image: linear-gradient(to right, #000, transparent);
+}
+.plan-months__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: url("/red-dot.webp") center / cover no-repeat;
+}
+.plan-months__item--after .plan-months__dot {
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+}
+.plan-months__month {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.plan-months__title {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.plan-months__desc {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+/* Phones: the line runs down the left with the text beside each dot. */
+@media (max-width: 700px) {
+  .plan-months__list {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .plan-months__item {
+    padding: 0 0 22px 26px;
+  }
+  .plan-months__item::before,
+  .plan-months__item--after::before {
+    top: 0;
+    bottom: 0;
+    left: 5px;
+    right: auto;
+    border-top: 0;
+    border-left: 1px solid var(--line-strong);
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .plan-months__item:nth-last-child(2)::before {
+    border-left-style: dashed;
+  }
+  .plan-months__item--after::before {
+    border-left-style: dashed;
+    mask-image: linear-gradient(to bottom, #000, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  }
+  .plan-months__dot {
+    top: 4px;
   }
 }
