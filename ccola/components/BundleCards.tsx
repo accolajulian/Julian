@@ -41,6 +41,11 @@ export function BundleCards({
             </p>
             {b.priceNote ? <p className="bundle__price-note">{b.priceNote}</p> : null}
             <p className="bundle__tax">Plus applicable sales tax</p>
+            {b.adBudget ? (
+              <p className="bundle__ad-budget">
+                Recommended ad budget: <strong>{b.adBudget}</strong>, charged by Meta to your card
+              </p>
+            ) : null}
             <p className="bundle__summary">{b.summary}</p>
             <ul className="bundle__includes">
               {b.includes.map((item) => (

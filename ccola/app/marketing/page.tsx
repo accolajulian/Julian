@@ -65,7 +65,7 @@ export default function MarketingPage() {
       <PageIntro
         back={{ href: "/", label: "Home" }}
         media={<HoverVideo autoplay src="/media/meta.mp4" poster="/media/meta.webp" label="Facebook and its apps turning into the Meta logo" className="fade-edges" />}
-        note={price ? `Marketing plans start at ${price} plus applicable sales tax. Your ad budget is paid directly to Meta.` : undefined}
+        note={price ? `Marketing plans start at ${price} plus applicable sales tax. Your ad budget never goes through us. Meta charges it to your card.` : undefined}
         eyebrow="01 / Marketing & Advertising"
         title="Your story, in ads people watch."
         lead="People scroll past sales pitches. They stop for stories. CCOLA finds the story behind your business, films it, and runs it as Facebook and Instagram ads, so the story reaches the people most likely to become your customers."

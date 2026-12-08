@@ -14,6 +14,8 @@ export type Bundle = {
   cadence: string;
   /** A line under the price, e.g. "+ $300 one-time setup". */
   priceNote?: string;
+  /** Suggested monthly ad spend (billed by Meta to the client's card, never via CCOLA), e.g. "$800 a month". */
+  adBudget?: string;
   summary: string;
   includes: string[];
   /** Gets the red outline and a "Most popular" tag. */
@@ -132,6 +134,7 @@ export const MARKETING_BUNDLES: Bundle[] = [
     price: "$650",
     cadence: "per month",
     priceNote: "+ $300 one-time setup",
+    adBudget: "$800 a month",
     summary: "4 fresh ads every month to get you going.",
     includes: [
       "3 video ads every month",
@@ -151,6 +154,7 @@ export const MARKETING_BUNDLES: Bundle[] = [
     price: "$1,200",
     cadence: "per month",
     priceNote: "+ $500 one-time setup",
+    adBudget: "$1,600 a month",
     summary: "8 fresh ads every month, fully managed.",
     includes: [
       "6 video ads every month",
@@ -183,8 +187,8 @@ export const RETAINER_CYCLE: { title: string; text: string }[] = [
 ];
 
 export const RETAINER_TERMS =
-  "3-month minimum, since ads need a few weeks of data to find their winners. Then cancel anytime with 14 days’ written notice. Each month is paid at the start of the month. Setup is $300 on Starter or $500 on Growth, waived if you prepay all 3 months. Ad spend goes directly to Meta.";
+  "3-month minimum, since ads need a few weeks of data to find their winners. Then cancel anytime with 14 days’ written notice. Each month is paid at the start of the month. Setup is $300 on Starter or $500 on Growth, waived if you prepay all 3 months. Ad spend never goes through us: your card is connected to your Meta ads account, and Meta charges it directly each month.";
 
 /** Shown under the marketing bundles. */
 export const AD_SPEND_NOTE =
-  "Prices are for CCOLA’s work only. Ad spend is separate and paid directly to Meta.";
+  "Prices are for CCOLA’s work only. Ad spend never goes through us: your card is connected to your Meta ads account, and Meta charges it directly.";

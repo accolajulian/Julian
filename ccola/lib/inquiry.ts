@@ -110,11 +110,11 @@ export const TIMELINE_OPTIONS = [
 /** Optional: which marketing plan they're leaning toward. Settled on the call. */
 export const PLAN_OPTIONS = ["Starter", "Growth", "Not sure yet"] as const;
 
-/** Money the client pays Meta directly for the ads to run. */
+/** Money Meta charges the client's own card for the ads to run. CCOLA never handles it. */
 export const AD_SPEND_OPTIONS = [
-  "Under $300 / month",
-  "$300-$1,000 / month",
-  "$1,000-$3,000 / month",
+  "Under $800 / month",
+  "$800-$1,600 / month",
+  "$1,600-$3,000 / month",
   "$3,000+ / month",
   "Not sure yet",
 ] as const;
@@ -211,7 +211,7 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
         kind: "select",
         required: true,
         options: AD_SPEND_OPTIONS,
-        hint: "Paid directly to Meta to run your ads. This is separate from our fee.",
+        hint: "This never goes through us. Your card is connected to your Meta ads account and Meta charges it each month. We recommend $800 a month for Starter and $1,600 for Growth.",
         maxLength: 60,
       },
       {
