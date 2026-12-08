@@ -113,7 +113,8 @@ export const PLAN_OPTIONS = ["Starter", "Growth", "Not sure yet"] as const;
 /** Money the client pays Meta directly for the ads to run. */
 export const AD_SPEND_OPTIONS = [
   "Under $300 / month",
-  "$300-$1,000 / month",
+  "$300-$600 / month",
+  "$600-$1,000 / month",
   "$1,000-$3,000 / month",
   "$3,000+ / month",
   "Not sure yet",
@@ -211,7 +212,7 @@ export const inquiryForms: Record<InquiryType, { title: string; fields: FieldDef
         kind: "select",
         required: true,
         options: AD_SPEND_OPTIONS,
-        hint: "Paid directly to Meta to run your ads. This is separate from our fee.",
+        hint: "Paid directly to Meta to run your ads, separate from our fee. We recommend $300+ a month for Starter and $600+ for Growth.",
         maxLength: 60,
       },
       {

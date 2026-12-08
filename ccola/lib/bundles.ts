@@ -14,6 +14,8 @@ export type Bundle = {
   cadence: string;
   /** A line under the price, e.g. "+ $300 one-time setup". */
   priceNote?: string;
+  /** Suggested monthly ad spend (paid to Meta, not to CCOLA), e.g. "$300+ a month". */
+  adBudget?: string;
   summary: string;
   includes: string[];
   /** Gets the red outline and a "Most popular" tag. */
@@ -132,6 +134,7 @@ export const MARKETING_BUNDLES: Bundle[] = [
     price: "$650",
     cadence: "per month",
     priceNote: "+ $300 one-time setup",
+    adBudget: "$300+ a month",
     summary: "4 fresh ads every month to get you going.",
     includes: [
       "3 video ads every month",
@@ -151,6 +154,7 @@ export const MARKETING_BUNDLES: Bundle[] = [
     price: "$1,200",
     cadence: "per month",
     priceNote: "+ $500 one-time setup",
+    adBudget: "$600+ a month",
     summary: "8 fresh ads every month, fully managed.",
     includes: [
       "6 video ads every month",

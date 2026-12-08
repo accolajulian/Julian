@@ -1170,6 +1170,15 @@ textarea {
   font-size: 13px;
   color: var(--muted);
 }
+.bundle__ad-budget {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.bundle__ad-budget strong {
+  font-weight: 600;
+  color: var(--ink);
+}
 .bundle__price-note {
   margin-top: 10px;
   font-size: 15px;
