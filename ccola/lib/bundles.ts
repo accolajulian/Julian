@@ -44,7 +44,7 @@ export const MUSIC_VIDEO_PROCESS: ProcessStep[] = [
   {
     icon: "/media/steps/shoot.webp",
     title: "Shoot day",
-    text: "Up to 5 hours filming the shots we planned together. Once the plan is done, we wrap.",
+    text: "Up to 5 hours filming every shot we planned together. When the shot list is done, the shoot is done.",
   },
   {
     icon: "/media/steps/deliver.webp",
