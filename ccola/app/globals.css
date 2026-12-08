@@ -2614,8 +2614,10 @@ textarea {
 }
 
 /* Prices as glass tubes (components/TubeText.tsx), like the letters of the logo.
-   Off: clear glass. On (hovering the card, or .is-lit): the tubes glow CCOLA red. */
+   The clear-glass copy sits underneath; the lit copy on top is hidden until the card gets
+   .is-lit, then it flickers on like the intro (on, off, on, off, on, off, on) and stays. */
 .tube-text {
+  position: relative;
   display: inline-block;
   line-height: 0;
 }
@@ -2623,13 +2625,58 @@ textarea {
   height: 1.25em;
   width: auto;
   overflow: visible;
-  transition: filter 0.4s var(--ease);
+}
+.tube-text__on {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  filter: drop-shadow(0 0 2px rgba(246, 6, 1, 0.7)) drop-shadow(0 0 9px rgba(246, 6, 1, 0.45));
+}
+.tube-host.is-lit .tube-text__on {
+  opacity: 1;
+  animation: tube-flicker 0.75s linear;
+}
+/* Hard cuts, two to four video frames each, like the intro's flicker. */
+@keyframes tube-flicker {
+  0%,
+  13% {
+    opacity: 1;
+  }
+  13.01%,
+  27% {
+    opacity: 0;
+  }
+  27.01%,
+  38% {
+    opacity: 1;
+  }
+  38.01%,
+  56% {
+    opacity: 0;
+  }
+  56.01%,
+  67% {
+    opacity: 1;
+  }
+  67.01%,
+  80% {
+    opacity: 0;
+  }
+  80.01%,
+  100% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tube-host.is-lit .tube-text__on {
+    animation: none;
+  }
 }
 .tube-text path {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: stroke 0.35s var(--ease), opacity 0.35s var(--ease);
 }
 .tube__edge path {
   stroke: #8c8c8c;
@@ -2659,44 +2706,21 @@ textarea {
   stroke-dashoffset: -30;
   opacity: 0.85;
 }
-.tube-host:hover .tube-text svg,
-.tube-host:focus-within .tube-text svg,
-.tube-host.is-lit .tube-text svg {
-  filter: drop-shadow(0 0 2px rgba(246, 6, 1, 0.7)) drop-shadow(0 0 9px rgba(246, 6, 1, 0.45));
-  animation: neon-on 0.55s linear;
-}
-.tube-host:hover .tube__edge path,
-.tube-host:focus-within .tube__edge path,
-.tube-host.is-lit .tube__edge path {
+.tube-text__on .tube__edge path {
   stroke: #b80000;
 }
-.tube-host:hover .tube__glass path,
-.tube-host:focus-within .tube__glass path,
-.tube-host.is-lit .tube__glass path {
+.tube-text__on .tube__glass path {
   stroke: var(--red);
 }
-.tube-host:hover .tube__core path,
-.tube-host:focus-within .tube__core path,
-.tube-host.is-lit .tube__core path {
+.tube-text__on .tube__core path {
   stroke: #ff8a7e;
 }
-.tube-host:hover .tube__shade path,
-.tube-host:focus-within .tube__shade path,
-.tube-host.is-lit .tube__shade path {
+.tube-text__on .tube__shade path {
   stroke: #c00000;
 }
-.tube-host:hover .tube__glint path,
-.tube-host:focus-within .tube__glint path,
-.tube-host.is-lit .tube__glint path {
+.tube-text__on .tube__glint path {
   stroke: #ffd9d4;
 }
-.tube-host:hover .tube__clamps path,
-.tube-host:focus-within .tube__clamps path,
-.tube-host.is-lit .tube__clamps path {
+.tube-text__on .tube__clamps path {
   stroke: #5a0a08;
-}
-@media (prefers-reduced-motion: reduce) {
-  .tube-host .tube-text svg {
-    animation: none !important;
-  }
 }

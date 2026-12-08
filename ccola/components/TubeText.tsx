@@ -1,7 +1,7 @@
 /**
  * Prices drawn as glass tubes, like the letters of the CCOLA logo: clear glass with a
- * grey edge, a white glint and small dark clamps. Inside anything with the class
- * "tube-host", hovering (or .is-lit) switches the tubes on: they glow CCOLA red.
+ * grey edge, a white glint and small dark clamps. A lit copy (glowing CCOLA red) sits on
+ * top; when the card gets .is-lit (see TubeLights) it flickers on like the intro and stays.
  *
  * Each character is a single-stroke path in a 100-unit-tall box; the layers below
  * stroke that same path at different widths and colours.
@@ -33,23 +33,41 @@ export function TubeText({ text, className }: { text: string; className?: string
     return { c, at, d: g.d };
   });
   const width = Math.max(x - gap, 1);
-  const paths = (cls: string, extra?: React.SVGProps<SVGGElement>) => (
-    <g className={cls} {...extra}>
-      {placed.map((p, i) => (
-        <path key={i} d={p.d} transform={`translate(${p.at} 0)`} />
+  const layers = (
+    <>
+      {["tube__edge", "tube__glass", "tube__core"].map((cls) => (
+        <g key={cls} className={cls}>
+          {placed.map((p, i) => (
+            <path key={i} d={p.d} transform={`translate(${p.at} 0)`} />
+          ))}
+        </g>
       ))}
-    </g>
+      <g className="tube__shade" transform="translate(1.4 2)">
+        {placed.map((p, i) => (
+          <path key={i} d={p.d} transform={`translate(${p.at} 0)`} />
+        ))}
+      </g>
+      <g className="tube__glint" transform="translate(-1.8 -2)">
+        {placed.map((p, i) => (
+          <path key={i} d={p.d} transform={`translate(${p.at} 0)`} />
+        ))}
+      </g>
+      <g className="tube__clamps">
+        {placed.map((p, i) => (
+          <path key={i} d={p.d} transform={`translate(${p.at} 0)`} />
+        ))}
+      </g>
+    </>
   );
+  const viewBox = `-8 -6 ${width + 16} 114`;
   return (
     <span className={`tube-text${className ? ` ${className}` : ""}`}>
       <span className="visually-hidden">{text}</span>
-      <svg viewBox={`-8 -6 ${width + 16} 114`} aria-hidden="true" focusable="false">
-        {paths("tube__edge")}
-        {paths("tube__glass")}
-        {paths("tube__core")}
-        {paths("tube__shade", { transform: "translate(1.4 2)" })}
-        {paths("tube__glint", { transform: "translate(-1.8 -2)" })}
-        {paths("tube__clamps")}
+      <svg className="tube-text__off" viewBox={viewBox} aria-hidden="true" focusable="false">
+        {layers}
+      </svg>
+      <svg className="tube-text__on" viewBox={viewBox} aria-hidden="true" focusable="false">
+        {layers}
       </svg>
     </span>
   );
