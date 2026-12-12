@@ -155,9 +155,9 @@ export const MARKETING_BUNDLES: Bundle[] = [
     cadence: "per month",
     priceNote: "+ $500 one-time setup",
     adBudget: "$1,600 a month",
-    summary: "8 fresh ads every month, fully managed.",
+    summary: "10 fresh ads every month, fully managed.",
     includes: [
-      "6 video ads every month",
+      "8 video ads every month",
       "2 static image ads every month",
       "Up to 6 hours on set each month, depending on the job",
       "Each month builds on last month’s best ad",
