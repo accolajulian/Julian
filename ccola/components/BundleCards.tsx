@@ -34,7 +34,10 @@ export function BundleCards({
             data-tube-hold={b.lightSeconds}
           >
             {b.featured ? <p className="bundle__tag">Most popular</p> : null}
-            <h3 className="bundle__name">{b.name}</h3>
+            <h3 className="bundle__name">
+              {b.name}
+              {b.launch ? <span className="bundle__launch">Launch price</span> : null}
+            </h3>
             <p className="bundle__price">
               <TubeText text={b.price} className="bundle__amount" />
               <span className="bundle__cadence">{b.cadence}</span>

@@ -18,6 +18,8 @@ export type Bundle = {
   adBudget?: string;
   summary: string;
   includes: string[];
+  /** Shows a small "Launch price" tag next to the name. */
+  launch?: boolean;
   /** Gets the red outline and a "Most popular" tag. */
   featured?: boolean;
   /**
@@ -128,6 +130,7 @@ export const PLAN_MONTH_LABELS = ["Month 1", "Month 2", "Month 3", "After that"]
 export const MARKETING_BUNDLES: Bundle[] = [
   {
     id: "starter",
+    launch: true,
     lightSeconds: 9,
     name: "Starter",
     processHref: "/bundles/marketing",
@@ -149,6 +152,7 @@ export const MARKETING_BUNDLES: Bundle[] = [
   },
   {
     id: "growth",
+    launch: true,
     name: "Growth",
     processHref: "/bundles/marketing",
     price: "$1,200",
@@ -187,7 +191,7 @@ export const RETAINER_CYCLE: { title: string; text: string }[] = [
 ];
 
 export const RETAINER_TERMS =
-  "3-month minimum, since ads need a few weeks of data to find their winners. Billing starts the day you sign, then monthly on that date, and each month is paid in advance. We aim to shoot within 2 weeks of signing. After the 3 months, cancel anytime by letting us know in writing at least 14 days before your next billing date. Setup is $300 on Starter or $500 on Growth, waived if you prepay all 3 months. Ad spend never goes through us: your card is connected to your Meta ads account, and Meta charges it directly each month.";
+  "Launch pricing is for our first clients. 3-month minimum, since ads need a few weeks of data to find their winners. Billing starts the day you sign, then monthly on that date, and each month is paid in advance. We aim to shoot within 2 weeks of signing. After the 3 months, cancel anytime by letting us know in writing at least 14 days before your next billing date. Setup is $300 on Starter or $500 on Growth, waived if you prepay all 3 months. Ad spend never goes through us: your card is connected to your Meta ads account, and Meta charges it directly each month.";
 
 /** Shown under the marketing bundles. */
 export const AD_SPEND_NOTE =
